@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c7myx32h4ufoj"]
+
+[node name="Player" type="CharacterBody2D" unique_id=29682525]
+
+[node name="Label" type="Label" parent="." unique_id=1134818952]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Placeholder"

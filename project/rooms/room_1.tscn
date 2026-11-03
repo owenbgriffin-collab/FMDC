@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c4nxt5cx1v50n"]
+
+[node name="Room1" type="Node2D" unique_id=1568520222]
+
+[node name="Label" type="Label" parent="." unique_id=2698799]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Placeholder"
