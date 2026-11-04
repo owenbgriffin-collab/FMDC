@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://c7myx32h4ufoj"]
 
-[node name="Player" type="CharacterBody2D" unique_id=29682525]
+[ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://objects/player.gd" id="1_ykyjo"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_uxov2"]
 
-[node name="Label" type="Label" parent="." unique_id=1134818952]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Placeholder"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
+size = Vector2(58, 58)
+
+[node name="Player" type="CharacterBody2D" unique_id=29682525]
+motion_mode = 1
+script = ExtResource("1_ykyjo")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1011905256]
+shape = SubResource("RectangleShape2D_8lgx1")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1744524239]
+scale = Vector2(0.45312497, 0.45312497)
+texture = ExtResource("2_uxov2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1583835789]
+position_smoothing_enabled = true
