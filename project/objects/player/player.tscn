@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c7myx32h4ufoj"]
 
-[ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://objects/player.gd" id="1_ykyjo"]
+[ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://objects/player/player.gd" id="1_ykyjo"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_uxov2"]
-[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player_attack.gd" id="3_uxov2"]
-[ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player_attack_projectile.tscn" id="4_jnjyq"]
+[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player/player_attack.gd" id="3_uxov2"]
+[ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player/player_attack_projectile.tscn" id="4_jnjyq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5v4m7rmjnn08"]
 
-[ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://objects/player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://objects/player/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://c4nxt5cx1v50n" path="res://rooms/room_1.tscn" id="2_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=13861949]
