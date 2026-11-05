@@ -7,10 +7,11 @@
 size = Vector2(58, 58)
 
 [node name="Player" type="CharacterBody2D" unique_id=29682525]
+collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_ykyjo")
 
-[node name="Collider" type="CollisionShape2D" parent="." unique_id=1011905256]
+[node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1011905256]
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1744524239]
