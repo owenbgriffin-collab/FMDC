@@ -1,8 +1,7 @@
 @icon("res://addons/at-icons/node2d/heart_broken.svg")
 class_name Hurtbox
 extends Area2D
-
-# An Area2D that represents an area that can be damaged by Hitboxes.
+## Detects incoming damage from a hitbox.
 
 signal on_hit_by_something(hitbox: Hitbox)
 

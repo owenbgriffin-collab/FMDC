@@ -1,9 +1,8 @@
 @icon("res://addons/at-icons/node2d/binoculars.svg")
 class_name BodyDetector
 extends Node2D
-
-# Detects bodies that come within the NoticeArea,
-# and remembers them until they leave the ForgetArea.
+## Detects bodies that come within the NoticeArea,
+## and remembers them until they leave the ForgetArea.
 
 @export_flags_2d_physics var _layers_to_detect := 0
 

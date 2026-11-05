@@ -1,8 +1,7 @@
 @icon("res://addons/at-icons/node2d/dagger.svg")
 class_name Hitbox
 extends Area2D
-
-# An Area2D that represents an area that should deal damage to Hurtboxes.
+## Area that can cause damage to a hurtbox.
 
 signal on_hit_something(hurtbox: Hurtbox)
 
