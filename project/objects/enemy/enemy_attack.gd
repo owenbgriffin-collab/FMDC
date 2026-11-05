@@ -2,8 +2,7 @@
 extends Node2D
 
 @export var projectile_scene: PackedScene
-
-@onready var body_detector: BodyDetector = %BodyDetector
+@export var body_detector: BodyDetector
 
 
 func _ready() -> void:

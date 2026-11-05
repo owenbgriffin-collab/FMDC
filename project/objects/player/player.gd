@@ -2,7 +2,7 @@
 class_name Player
 extends CharacterBody2D
 
-const SPEED = 300.0
+@export var speed := 300.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -10,10 +10,10 @@ func _physics_process(_delta: float) -> void:
 			.get_vector("move_left", "move_right", "move_up", "move_down") \
 			.normalized()
 	if direction:
-		velocity = direction * SPEED
+		velocity = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.y = move_toward(velocity.y, 0, speed)
 
 	move_and_slide()
 

@@ -8,8 +8,9 @@ extends Node2D
 
 var _detected_bodies: Array[Node2D]
 
-@onready var _notice_area: Area2D = %NoticeArea
-@onready var _forget_area: Area2D = %ForgetArea
+@export_group("Children")
+@export var _notice_area: Area2D
+@export var _forget_area: Area2D
 
 
 func _ready() -> void:

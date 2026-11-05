@@ -26,9 +26,10 @@ modulate = Color(1, 0, 0, 1)
 scale = Vector2(0.45312497, 0.45312497)
 texture = ExtResource("2_c38me")
 
-[node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310]
+[node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310 node_paths=PackedStringArray("body_detector")]
 script = ExtResource("4_ecd4o")
 projectile_scene = ExtResource("4_c38me")
+body_detector = NodePath("BodyDetector")
 
 [node name="BodyDetector" parent="EnemyAttack" unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true

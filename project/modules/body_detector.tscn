@@ -8,8 +8,10 @@ radius = 226.71568
 [sub_resource type="CircleShape2D" id="CircleShape2D_pv8h8"]
 radius = 496.22678
 
-[node name="BodyDetector" type="Node2D" unique_id=187534455]
+[node name="BodyDetector" type="Node2D" unique_id=187534455 node_paths=PackedStringArray("_notice_area", "_forget_area")]
 script = ExtResource("1_omr36")
+_notice_area = NodePath("NoticeArea")
+_forget_area = NodePath("ForgetArea")
 metadata/_custom_type_script = "uid://dqsnlhfrpbylg"
 
 [node name="NoticeArea" type="Area2D" parent="." unique_id=1540516445]
