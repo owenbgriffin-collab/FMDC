@@ -5,9 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://modules/body_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/enemy_attack_projectile.tscn" id="4_c38me"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/enemy_attack.gd" id="4_ecd4o"]
+[ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://modules/hurtbox_enemy.tscn" id="6_gnbxk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(50, 50)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=866390931]
 collision_layer = 0
@@ -28,9 +32,16 @@ projectile_scene = ExtResource("4_c38me")
 
 [node name="BodyDetector" parent="EnemyAttack" unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true
+visible = false
 _layers_to_detect = 2
 
 [node name="AttackTimer" type="Timer" parent="EnemyAttack" unique_id=1994455670]
 autostart = true
 
+[node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
+shape = SubResource("RectangleShape2D_x31un")
+
 [connection signal="timeout" from="EnemyAttack/AttackTimer" to="EnemyAttack" method="_on_attack_timer_timeout"]
+[connection signal="on_hit_by_something" from="EnemyHurtbox" to="." method="_on_hurtbox_hit"]

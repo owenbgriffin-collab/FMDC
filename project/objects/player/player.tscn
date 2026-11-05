@@ -4,9 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_uxov2"]
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player/player_attack.gd" id="3_uxov2"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player/player_attack_projectile.tscn" id="4_jnjyq"]
+[ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://modules/hurtbox_player.tscn" id="5_gnkmh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnbxk"]
+size = Vector2(50, 50)
 
 [node name="Player" type="CharacterBody2D" unique_id=1768207621]
 collision_layer = 2
@@ -27,3 +31,10 @@ position_smoothing_enabled = true
 [node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573]
 script = ExtResource("3_uxov2")
 projectile_scene = ExtResource("4_jnjyq")
+
+[node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
+shape = SubResource("RectangleShape2D_gnbxk")
+
+[connection signal="on_hit_by_something" from="PlayerHurtbox" to="." method="_on_hurtbox_hit"]

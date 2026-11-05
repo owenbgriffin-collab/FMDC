@@ -15,3 +15,7 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	move_and_slide()
+
+
+func _on_hurtbox_hit() -> void:
+	print(self, ": i got hit!")
