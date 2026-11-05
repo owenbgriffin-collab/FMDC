@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b8eer18kvyvo" path="res://objects/enemy/enemy_attack_projectile.gd" id="1_m08cu"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_d76ii"]
+[ext_resource type="PackedScene" uid="uid://3wru0pptn7ap" path="res://modules/hitbox_enemy.tscn" id="3_d76ii"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(30, 30)
 
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 script = ExtResource("1_m08cu")
@@ -16,4 +20,10 @@ texture = ExtResource("2_d76ii")
 wait_time = 10.0
 autostart = true
 
+[node name="EnemyHitbox" parent="." unique_id=796630720 instance=ExtResource("3_d76ii")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHitbox" unique_id=1066110045]
+shape = SubResource("RectangleShape2D_x31un")
+
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
+[connection signal="on_hit_something" from="EnemyHitbox" to="." method="_on_hitbox_hit"]

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://objects/player/player_attack_projectile.gd" id="1_f1shx"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ym8rb"]
+[ext_resource type="PackedScene" uid="uid://clcdfg23tiiiv" path="res://modules/hitbox_player.tscn" id="3_5fyk5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(30, 30)
 
 [node name="PlayerAttackProjectile" type="Node2D" unique_id=1756090076]
 top_level = true
@@ -15,4 +19,10 @@ texture = ExtResource("1_ym8rb")
 wait_time = 10.0
 autostart = true
 
+[node name="PlayerHitbox" parent="." unique_id=796630720 instance=ExtResource("3_5fyk5")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHitbox" unique_id=363779700]
+shape = SubResource("RectangleShape2D_x31un")
+
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
+[connection signal="on_hit_something" from="PlayerHitbox" to="." method="_on_hitbox_hit"]

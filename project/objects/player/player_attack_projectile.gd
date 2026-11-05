@@ -10,3 +10,7 @@ func _physics_process(_delta: float) -> void:
 
 func _on_life_timer_timeout() -> void:
 	queue_free()
+
+
+func _on_hitbox_hit() -> void:
+	queue_free()
