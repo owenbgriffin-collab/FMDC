@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c4nxt5cx1v50n"]
 
 [ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/gray_floor.png" id="1_2otyv"]
-[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy.tscn" id="2_j6sld"]
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6sld"]
 texture = ExtResource("1_2otyv")
