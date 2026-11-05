@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c718xagr6gudk"]
+
+[ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://objects/player_attack_projectile.gd" id="1_f1shx"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ym8rb"]
+
+[node name="PlayerAttackProjectile" type="Node2D" unique_id=1756090076]
+top_level = true
+script = ExtResource("1_f1shx")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1385918173]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_ym8rb")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=894073594]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
