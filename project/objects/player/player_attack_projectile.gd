@@ -12,5 +12,5 @@ func _on_life_timer_timeout() -> void:
 	queue_free()
 
 
-func _on_hitbox_hit() -> void:
+func _on_hit_something(_hurtbox: Hurtbox) -> void:
 	queue_free()

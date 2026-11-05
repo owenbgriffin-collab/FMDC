@@ -26,4 +26,4 @@ autostart = true
 shape = SubResource("RectangleShape2D_x31un")
 
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
-[connection signal="on_hit_something" from="EnemyHitbox" to="." method="_on_hitbox_hit"]
+[connection signal="on_hit_something" from="EnemyHitbox" to="." method="_on_hit_something"]

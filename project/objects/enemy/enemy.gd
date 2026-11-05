@@ -6,5 +6,5 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func _on_hurtbox_hit() -> void:
-	print(self, ": i got hit!")
+func _on_hurtbox_hit(hitbox: Hitbox) -> void:
+	print(self, ": i got hit by ", hitbox, "!")

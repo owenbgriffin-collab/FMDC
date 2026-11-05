@@ -1,8 +1,11 @@
 @icon("res://addons/at-icons/node2d/dagger.svg")
 class_name Hitbox extends Area2D
 
-signal on_hit_something
 
 
-func on_hit() -> void:
-	on_hit_something.emit()
+signal on_hit_something(hurtbox: Hurtbox)
+
+
+# Called by the Hurtbox when we hit it
+func on_hit(hurtbox: Hurtbox) -> void:
+	on_hit_something.emit(hurtbox)
