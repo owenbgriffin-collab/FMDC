@@ -77,6 +77,8 @@ attack={
 2d_physics/layer_2="Players"
 2d_physics/layer_3="Player Hitboxes"
 2d_physics/layer_4="Enemy Hitboxes"
+2d_physics/layer_5="Player Hurtboxes"
+2d_physics/layer_6="Enemy Hurtboxes"
 
 [physics]
 

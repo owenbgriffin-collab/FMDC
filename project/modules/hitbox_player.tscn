@@ -4,8 +4,9 @@
 
 [node name="PlayerHitbox" type="Area2D" unique_id=2038206425]
 collision_layer = 4
-collision_mask = 0
+collision_mask = 32
 input_pickable = false
-monitoring = false
 script = ExtResource("1_220ee")
 metadata/_custom_type_script = "uid://bymwobcypvnec"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
