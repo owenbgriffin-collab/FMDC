@@ -1,3 +1,4 @@
+@icon("res://addons/at-icons/node2d/flintlock.svg")
 extends Node2D
 
 @export var projectile_scene: PackedScene
