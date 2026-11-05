@@ -6,10 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
 
-[node name="Player" type="CharacterBody2D" unique_id=29682525]
+[node name="Player" type="CharacterBody2D" unique_id=1768207621]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_ykyjo")
+metadata/_custom_type_script = "uid://ddyfko7nmftln"
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1011905256]
 shape = SubResource("RectangleShape2D_8lgx1")
