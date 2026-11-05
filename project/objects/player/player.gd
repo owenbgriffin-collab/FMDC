@@ -1,5 +1,6 @@
 @icon("res://addons/at-icons/node2d/cat.svg")
-class_name Player extends CharacterBody2D
+class_name Player
+extends CharacterBody2D
 
 const SPEED = 300.0
 
