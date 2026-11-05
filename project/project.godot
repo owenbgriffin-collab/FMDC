@@ -34,6 +34,7 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", 
 
 folder_colors={
 "res://addons/": "gray",
+"res://modules/": "teal",
 "res://objects/": "yellow",
 "res://rooms/": "red"
 }
@@ -73,6 +74,7 @@ attack={
 [layer_names]
 
 2d_physics/layer_1="World"
+2d_physics/layer_2="Players"
 
 [physics]
 
