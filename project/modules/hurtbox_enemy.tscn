@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://clqxjl3ar6gin"]
+
+[ext_resource type="Script" uid="uid://ctddk0f0pu6f0" path="res://modules/hurtbox.gd" id="1_0558r"]
+
+[node name="EnemyHurtbox" type="Area2D" unique_id=1049874577]
+collision_layer = 0
+collision_mask = 4
+input_pickable = false
+monitorable = false
+script = ExtResource("1_0558r")
+metadata/_custom_type_script = "uid://ctddk0f0pu6f0"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

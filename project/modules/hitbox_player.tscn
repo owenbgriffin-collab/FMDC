@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clcdfg23tiiiv"]
+
+[ext_resource type="Script" uid="uid://bymwobcypvnec" path="res://modules/hitbox.gd" id="1_220ee"]
+
+[node name="PlayerHitbox" type="Area2D" unique_id=2038206425]
+collision_layer = 4
+collision_mask = 0
+input_pickable = false
+monitoring = false
+script = ExtResource("1_220ee")
+metadata/_custom_type_script = "uid://bymwobcypvnec"
