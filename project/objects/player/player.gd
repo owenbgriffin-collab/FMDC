@@ -17,6 +17,6 @@ func _physics_process(_delta: float) -> void:
 
 	move_and_slide()
 
-
+#testing commit :3
 func _on_hurtbox_hit(hitbox: Hitbox) -> void:
 	print(self, ": i got hit by ", hitbox, "!")
