@@ -3,20 +3,30 @@ class_name Player
 extends CharacterBody2D
 
 @export var speed := 300.0
+@export var rolling_speed := 600.0
+@export var rolling_duration := 0.5
 
+var _state := _LocomotionState.new(self)
 
 func _physics_process(_delta: float) -> void:
-	var direction := Input \
-			.get_vector("move_left", "move_right", "move_up", "move_down") \
-			.normalized()
-	if direction:
-		velocity = direction * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.y = move_toward(velocity.y, 0, speed)
-
+	_state.process(_delta)
 	move_and_slide()
 
-#testing commit :3
 func _on_hurtbox_hit(hitbox: Hitbox) -> void:
 	print(self, ": i got hit by ", hitbox, "!")
+
+class _LocomotionState extends RefCounted:
+	var _player: CharacterBody2D
+
+	func _init(player: CharacterBody2D) -> void:
+		_player = player
+
+	func process(_delta: float) -> void:
+		var direction := Input \
+			.get_vector("move_left", "move_right", "move_up", "move_down") \
+			.normalized()
+		if direction:
+			_player.velocity = direction * _player.speed
+		else:
+			_player.velocity.x = move_toward(_player.velocity.x, 0, _player.speed)
+			_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
