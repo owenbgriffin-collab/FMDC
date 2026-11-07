@@ -1,4 +1,5 @@
 @icon("res://addons/at-icons/node2d/bullet.svg")
+class_name EnemyAttackProjectile
 extends Node2D
 
 @export var travel_speed := 5.0

@@ -12,18 +12,31 @@ extends CharacterBody2D
 
 var _state := _LocomotionState.new(self)
 
+@onready var player_hurtbox : Hurtbox = $PlayerHurtbox
+
+
+func _ready() -> void:
+	player_hurtbox.area_entered.connect(_on_hurtbox_hit)
+
+
 func _physics_process(_delta: float) -> void:
 	_state.process(_delta)
 	move_and_slide()
 
+
+# This triggers twice. Why? No clue
 func _on_hurtbox_hit(hitbox: Hitbox) -> void:
-	print(self, ": i got hit by ", hitbox, "!")
+	if hitbox is EnemyHitbox:
+		print("Hit by enemy attack")
+
 
 class _LocomotionState extends RefCounted:
 	var _player: CharacterBody2D
 
+
 	func _init(player: CharacterBody2D) -> void:
 		_player = player
+
 
 	func process(_delta: float) -> void:
 		if Input.is_action_just_pressed("roll"):
@@ -37,11 +50,14 @@ class _LocomotionState extends RefCounted:
 			_player.velocity.x = move_toward(_player.velocity.x, 0, _player.speed)
 			_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
 
+
 class _RollingState extends RefCounted:
 	var _player: CharacterBody2D
 
+
 	func _init(player: CharacterBody2D) -> void:
 		_player = player
+
 
 	func process(_delta: float) -> void:
 		print("IM ROLLING!!!!")

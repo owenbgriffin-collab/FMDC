@@ -8,4 +8,5 @@ signal on_hit_something(hurtbox: Hurtbox)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is Hurtbox:
+		print("Bang")
 		on_hit_something.emit(area)

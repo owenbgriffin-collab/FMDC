@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export_category("Healht")
 @export var health : int = 3
 
+
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
