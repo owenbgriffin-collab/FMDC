@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://3wru0pptn7ap"]
 
-[ext_resource type="Script" uid="uid://bymwobcypvnec" path="res://modules/hitbox.gd" id="1_0nmo2"]
+[ext_resource type="Script" uid="uid://by0asjkvm3jor" path="res://modules/hitbox_enemy.gd" id="1_0nmo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(1, 1)
 
 [node name="EnemyHitbox" type="Area2D" unique_id=90236532]
 collision_layer = 8
@@ -8,5 +11,8 @@ collision_mask = 16
 input_pickable = false
 script = ExtResource("1_0nmo2")
 metadata/_custom_type_script = "uid://bymwobcypvnec"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255778535]
+shape = SubResource("RectangleShape2D_jk5xl")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

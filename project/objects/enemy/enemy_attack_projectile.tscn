@@ -22,7 +22,7 @@ autostart = true
 
 [node name="EnemyHitbox" parent="." unique_id=796630720 instance=ExtResource("3_d76ii")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHitbox" unique_id=1066110045]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyHitbox" unique_id=1066110045]
 shape = SubResource("RectangleShape2D_x31un")
 
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
