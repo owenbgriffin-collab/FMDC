@@ -1,8 +1,7 @@
-@icon("res://addons/at-icons/node2d/flintlock.svg")
+@icon("res://addons/at-icons/node2d/swords.svg")
 extends Node2D
 
 @export var projectile_scene: PackedScene
-
 
 func _ready() -> void:
 	assert(projectile_scene, "projectile_scene must not be null")

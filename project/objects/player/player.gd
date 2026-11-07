@@ -1,4 +1,4 @@
-@icon("res://addons/at-icons/node2d/cat.svg")
+@icon("res://addons/at-icons/node2d/joypad.svg")
 class_name Player
 extends CharacterBody2D
 
