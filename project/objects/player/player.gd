@@ -2,9 +2,13 @@
 class_name Player
 extends CharacterBody2D
 
+@export_category("Movement")
 @export var speed := 300.0
 @export var rolling_speed := 600.0
 @export var rolling_duration := 0.5
+
+@export_category("Health")
+@export var health : int = 3
 
 var _state := _LocomotionState.new(self)
 
