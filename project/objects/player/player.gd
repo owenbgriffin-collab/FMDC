@@ -24,11 +24,16 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-# This triggers twice. Why? No clue
 func _on_hurtbox_hit(hitbox: Hitbox) -> void:
-	if hitbox is EnemyHitbox:
-		print("Hit by enemy attack")
-		_state = _HurtState.new(self)
+	# I bet there is a better way to do this.
+	if _state is _HurtState or hitbox is not EnemyHitbox:
+		return
+	
+	health -= 1
+	if health == 0:
+		queue_free()
+	
+	_state = _HurtState.new(self)
 
 
 class _LocomotionState extends RefCounted:
