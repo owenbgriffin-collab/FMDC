@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/gray_floor.png" id="1_2otyv"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/breakable_box.tscn" id="3_31r0r"]
+[ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6sld"]
 texture = ExtResource("1_2otyv")
@@ -88,3 +89,6 @@ position = Vector2(-328, -235)
 
 [node name="BreakableBox" parent="." unique_id=273349378 instance=ExtResource("3_31r0r")]
 position = Vector2(-442, 2)
+
+[node name="Spike" parent="." unique_id=1331428161 instance=ExtResource("4_h00nm")]
+position = Vector2(298, 349)
