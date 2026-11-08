@@ -2,7 +2,7 @@
 extends Node2D
 
 @export var projectile_scene: PackedScene
-@export var body_detector: BodyDetector
+@export var player_detector: PlayerDetector
 
 
 func _ready() -> void:
@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _on_attack_timer_timeout() -> void:
-	var nearest_player := body_detector.get_nearest_body()
+	var nearest_player := player_detector.get_nearest_player()
 	if nearest_player:
 		var fire_angle := global_position.angle_to_point(nearest_player.global_position)
 		var projectile: Node2D = projectile_scene.instantiate()

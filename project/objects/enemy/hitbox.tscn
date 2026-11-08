@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3wru0pptn7ap"]
 
-[ext_resource type="Script" uid="uid://by0asjkvm3jor" path="res://modules/hitbox_enemy.gd" id="1_0nmo2"]
+[ext_resource type="Script" uid="uid://by0asjkvm3jor" path="res://objects/enemy/hitbox.gd" id="1_0nmo2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
 size = Vector2(1, 1)

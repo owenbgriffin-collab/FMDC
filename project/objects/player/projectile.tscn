@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c718xagr6gudk"]
 
-[ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://objects/player/player_attack_projectile.gd" id="1_f1shx"]
+[ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://objects/player/projectile.gd" id="1_f1shx"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ym8rb"]
-[ext_resource type="PackedScene" uid="uid://clcdfg23tiiiv" path="res://modules/hitbox_player.tscn" id="3_5fyk5"]
+[ext_resource type="PackedScene" uid="uid://clcdfg23tiiiv" path="res://objects/player/hitbox.tscn" id="3_5fyk5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(30, 30)
