@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://objects/player/projectile.gd" id="1_f1shx"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ym8rb"]
 [ext_resource type="PackedScene" uid="uid://clcdfg23tiiiv" path="res://objects/player/hitbox.tscn" id="3_5fyk5"]
+[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage.gd" id="4_ltc2s"]
+
+[sub_resource type="Resource" id="Resource_xkryw"]
+script = ExtResource("4_ltc2s")
+metadata/_custom_type_script = "uid://dvpqyqkae61xo"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(30, 30)
@@ -20,9 +25,10 @@ wait_time = 10.0
 autostart = true
 
 [node name="PlayerHitbox" parent="." unique_id=796630720 instance=ExtResource("3_5fyk5")]
+damage = SubResource("Resource_xkryw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHitbox" unique_id=363779700]
 shape = SubResource("RectangleShape2D_x31un")
 
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
-[connection signal="on_hit_something" from="PlayerHitbox" to="." method="_on_hit_something"]
+[connection signal="hit_something" from="PlayerHitbox" to="." method="_on_hit_something"]

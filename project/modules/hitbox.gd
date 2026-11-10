@@ -3,10 +3,15 @@ class_name Hitbox
 extends Area2D
 ## Area that can cause damage to a hurtbox.
 
-signal on_hit_something(hurtbox: Hurtbox)
+signal hit_something()
+
+@export var damage: Damage
+
+
+func _ready() -> void:
+	assert(damage, "Damage property must not be null")
 
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is Hurtbox:
-		print("Bang")
-		on_hit_something.emit(area)
+		hit_something.emit()

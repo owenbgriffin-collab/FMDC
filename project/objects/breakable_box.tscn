@@ -30,4 +30,4 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainCollider" unique_id=1813347100]
 shape = SubResource("RectangleShape2D_og2yv")
 
-[connection signal="on_hit_by_something" from="Hurtbox" to="." method="_on_hurtbox_on_hit_by_something"]
+[connection signal="hit_by_something" from="Hurtbox" to="." method="_on_hit"]
