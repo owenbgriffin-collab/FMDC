@@ -8,6 +8,10 @@ func _init(player: CharacterBody2D) -> void:
 	_player = player
 
 
+func on_enter():
+	_player.been_hit.connect(on_been_hit, CONNECT_ONE_SHOT)
+
+
 func process(_delta: float) -> void:
 	if Input.is_action_just_pressed("roll"):
 		_player._state = RollingState.new(_player)
@@ -22,7 +26,7 @@ func process(_delta: float) -> void:
 		_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
 
 
-func take_damage(damage_amount: float):
+func on_been_hit(damage_amount: float):
 	_player.health -= damage_amount
 	if _player.health <= 0.0:
 		_player._state = DeathState.new(_player)

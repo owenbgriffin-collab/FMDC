@@ -2,6 +2,8 @@
 class_name Player
 extends CharacterBody2D
 
+signal been_hit(damage_amount: float)
+
 @export_category("Movement")
 @export var speed := 300.0
 @export var rolling_speed := 600.0
@@ -10,11 +12,17 @@ extends CharacterBody2D
 @export_category("Health")
 @export var health: int = 3
 
-var _state = LocomotionState.new(self):
+var _state = RefCounted.new:
 	set(value):
 		_state = value
 		if _state.has_method("on_enter"):
 			_state.on_enter()
+
+
+## State setting moved to ready to ensure that 
+## been_hit is connected in starting LocomotionState.
+func _ready() -> void:
+	_state = LocomotionState.new(self)
 
 
 func _physics_process(_delta: float) -> void:
@@ -23,7 +31,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-# Damage is only taken in locomotion and attacking states
+## Only states capible of taking damage will recognize damage.
+## Roll, hurt, and death will not detect signal.
 func _on_hit(damage_amount: float) -> void:
-	if _state.has_method("take_damage"):
-		_state.take_damage(damage_amount)
+	been_hit.emit(damage_amount)
