@@ -10,11 +10,16 @@ extends CharacterBody2D
 @export_category("Health")
 @export var health: int = 3
 
-var _state = _LocomotionState.new(self)
+var _state = _LocomotionState.new(self):
+	set(value):
+		_state = value
+		if _state.has_method("on_enter"):
+			_state.on_enter()
 
 
 func _physics_process(_delta: float) -> void:
-	_state.process(_delta)
+	if _state.has_method("process"):
+		_state.process(_delta)
 	move_and_slide()
 
 
@@ -38,6 +43,7 @@ class _LocomotionState extends RefCounted:
 	func process(_delta: float) -> void:
 		if Input.is_action_just_pressed("roll"):
 			_player._state = _RollingState.new(_player)
+			return
 		var direction := Input \
 				.get_vector("move_left", "move_right", "move_up", "move_down") \
 				.normalized()
@@ -56,8 +62,11 @@ class _RollingState extends RefCounted:
 		_player = player
 
 
-	func process(_delta: float) -> void:
+	func on_enter() -> void:
 		print("IM ROLLING!!!!")
+		_player.velocity = _player.velocity.normalized() * _player.rolling_speed
+		await _player.get_tree().create_timer(_player.rolling_duration).timeout
+		_player._state = _LocomotionState.new(_player)
 
 
 class _HurtState extends RefCounted:
