@@ -10,27 +10,20 @@ var _player: CharacterBody2D
 
 func _init(player: CharacterBody2D) -> void:
 	_player = player
-	_start_hit()
 
 
-# Main class requires this to exist.
-func process(_delta: float) -> void:
-	pass
-
-
-func _start_hit():
-	_player.health -= 1
+func on_enter():
 	print(_player.health)
-	if _player.health <= 0:
-		_player._state = DeathState.new(_player)
-		return
+	_apply_hit()
 
+
+func _apply_hit():
 	_player.modulate = _HIT_COLOR
 	_player.velocity = Vector2.ZERO
+	await _player.get_tree().create_timer(_TIME_TO_WAIT).timeout
 	_end_hit()
 
 
 func _end_hit():
-	await _player.get_tree().create_timer(_TIME_TO_WAIT).timeout
 	_player.modulate = Color("ffffff")
 	_player._state = LocomotionState.new(_player)

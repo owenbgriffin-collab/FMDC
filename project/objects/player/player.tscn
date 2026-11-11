@@ -37,6 +37,4 @@ projectile_scene = ExtResource("4_jnjyq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
 shape = SubResource("RectangleShape2D_gnbxk")
 
-[node name="States" type="Node" parent="." unique_id=1176783914]
-
 [connection signal="hit_by_something" from="PlayerHurtbox" to="." method="_on_hit"]

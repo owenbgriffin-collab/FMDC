@@ -20,3 +20,11 @@ func process(_delta: float) -> void:
 	else:
 		_player.velocity.x = move_toward(_player.velocity.x, 0, _player.speed)
 		_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
+
+
+func take_damage(damage_amount: float):
+	_player.health -= damage_amount
+	if _player.health <= 0.0:
+		_player._state = DeathState.new(_player)
+	else:
+		_player._state = HurtState.new(_player)

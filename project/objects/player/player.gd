@@ -23,10 +23,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-# This function is called from a Signal connection and thus will execute
-# regardless of the player's current state (intentional!)
+# Damage is only taken in locomotion and attacking states
 func _on_hit(damage_amount: float) -> void:
-	print(self, ": i just got hit for ", damage_amount, " damage!")
-	# No need to handle i-frames, DoT, or damage pre-processing here,
-	# since that is handled inside of the Hurtbox script.
-	_state = HurtState.new(self)
+	if _state.has_method("take_damage"):
+		_state.take_damage(damage_amount)
