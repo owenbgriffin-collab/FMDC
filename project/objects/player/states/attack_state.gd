@@ -8,9 +8,9 @@ func _init(player: CharacterBody2D) -> void:
 	_player = player
 
 
-func _on_enter():
+func on_enter():
 	_attack()
 
 
 func _attack():
-	_player.player_attack.attack()
+	_player.player_attack.on_enter()

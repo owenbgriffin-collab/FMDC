@@ -7,7 +7,11 @@ func _ready() -> void:
 	assert(projectile_scene, "projectile_scene must not be null")
 
 
-func attack():
+func on_enter():
+	_attack()
+
+
+func _attack():
 	var fire_angle := global_position.angle_to_point(get_global_mouse_position())
 	var projectile: Node2D = projectile_scene.instantiate()
 	add_child(projectile)
