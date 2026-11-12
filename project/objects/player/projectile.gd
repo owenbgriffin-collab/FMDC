@@ -1,4 +1,4 @@
-@icon("res://addons/at-icons/node2d/bullet.svg")
+@icon("res://addons/at-icons/node2d/beaker.svg")
 extends Node2D
 
 @export var travel_speed := 5.0
