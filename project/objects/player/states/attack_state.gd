@@ -8,6 +8,9 @@ func _init(player: CharacterBody2D) -> void:
 	_player = player
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_enter():
+	_attack()
+
+
+func _attack():
+	_player.player_attack.attack()

@@ -17,13 +17,13 @@ func get_nearest_player() -> Node2D:
 	var players := get_players()
 	var nearest_player: Node2D
 	var nearest_player_dist := -1.0
-
+	
 	for player in players:
 		var player_dist := player.global_position.distance_to(global_position)
 		if player_dist < nearest_player_dist or nearest_player_dist == -1.0:
 			nearest_player = player
 			nearest_player_dist = player_dist
-
+	
 	return nearest_player
 
 

@@ -18,6 +18,8 @@ var _state = RefCounted.new:
 		if _state.has_method("on_enter"):
 			_state.on_enter()
 
+@onready var player_attack = $PlayerAttack
+
 
 ## State setting moved to ready to ensure that 
 ## been_hit is connected in starting LocomotionState.
