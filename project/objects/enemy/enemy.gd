@@ -3,7 +3,7 @@ class_name Enemy
 extends CharacterBody2D
 
 @export_category("Healht")
-@export var health: int = 3
+@export var _health: float = 3.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -11,4 +11,6 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_hit(damage_amount: float) -> void:
-	print(self, ": i got hit for ", damage_amount, " damage!")
+	_health -= damage_amount
+	if _health <= 0.0:
+		queue_free()
