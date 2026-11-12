@@ -14,3 +14,6 @@ func on_enter():
 
 func _attack():
 	_player.player_attack.on_enter()
+	# TODO figure out what should happen between attacking
+	# and returning to locomotion.
+	_player._state = LocomotionState.new(_player)
