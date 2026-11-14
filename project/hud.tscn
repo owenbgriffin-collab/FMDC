@@ -12,9 +12,9 @@ grow_vertical = 2
 script = ExtResource("1_37p78")
 
 [node name="HelpButton" type="Button" parent="." unique_id=1763923603]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+layout_mode = 1
+offset_right = 100.0
+offset_bottom = 31.0
 text = "How to play"
 
 [node name="Window" type="Window" parent="." unique_id=289728034]
