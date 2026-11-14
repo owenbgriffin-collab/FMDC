@@ -42,5 +42,9 @@ autostart = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
 shape = SubResource("RectangleShape2D_x31un")
 
+[node name="WanderTimer" type="Timer" parent="." unique_id=1275786346]
+autostart = true
+
 [connection signal="timeout" from="EnemyAttack/AttackTimer" to="EnemyAttack" method="_on_attack_timer_timeout"]
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
+[connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]

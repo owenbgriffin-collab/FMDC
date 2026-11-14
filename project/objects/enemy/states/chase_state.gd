@@ -1,3 +1,4 @@
+class_name ChaseState
 extends RefCounted
 
 var _enemy: CharacterBody2D
