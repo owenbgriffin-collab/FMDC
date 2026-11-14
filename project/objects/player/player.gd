@@ -19,12 +19,14 @@ var _state = RefCounted.new:
 			_state.on_enter()
 
 @onready var player_attack = $PlayerAttack
+@onready var win = $Camera2D/WinScreen
 
 
-## State setting moved to ready to ensure that 
+## State setting moved to ready to ensure that
 ## been_hit is connected in starting LocomotionState.
 func _ready() -> void:
 	_state = LocomotionState.new(self)
+	win.visible = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -37,3 +39,4 @@ func _physics_process(_delta: float) -> void:
 ## Roll, hurt, and death will not detect signal.
 func _on_hit(damage_amount: float) -> void:
 	been_hit.emit(damage_amount)
+	win.visible
