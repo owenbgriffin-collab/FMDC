@@ -42,7 +42,7 @@ func process(_delta: float) -> void:
 		elif _player.velocity.x < 0 :
 			_player.get_node("Sprite").flip_h = false
 	else:
-		_animation.stop()
+		_animation.pause()
 		
 
 
