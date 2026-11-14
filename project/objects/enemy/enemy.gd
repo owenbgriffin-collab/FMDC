@@ -30,7 +30,3 @@ func _on_hit(damage_amount: float) -> void:
 	health -= damage_amount
 	if health <= 0.0:
 		queue_free()
-
-
-func _on_wander_timer_timeout() -> void:
-	print("wandering")

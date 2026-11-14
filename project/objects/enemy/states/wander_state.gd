@@ -12,10 +12,10 @@ func _init(enemy: CharacterBody2D) -> void:
 
 
 func on_enter():
-	print("entered")
 	_wander_timer.start()
 
 
 
 func _on_wander_timer_timeout():
-	print("wander")
+	_enemy.velocity.x = randi_range(-1, 1) * _enemy.wander_speed
+	_enemy.velocity.y = randi_range(-1, 1) * _enemy.wander_speed
