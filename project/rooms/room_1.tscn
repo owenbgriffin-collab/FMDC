@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c4nxt5cx1v50n"]
 
-[ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/gray_floor.png" id="1_2otyv"]
+[ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/temp_wall.png" id="1_2otyv"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
@@ -35,7 +35,7 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.15956932, 0.17487302, 0.25171265, 1)
+color = Color(0.53333336, 0.7529412, 0.4392157, 1)
 
 [node name="DarkRect2" type="ColorRect" parent="Bg" unique_id=974691285]
 anchors_preset = 8
@@ -49,7 +49,7 @@ offset_right = 192.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.15956932, 0.17487302, 0.25171265, 1)
+color = Color(0.53333336, 0.7529412, 0.4392157, 1)
 
 [node name="LightRect1" type="ColorRect" parent="Bg" unique_id=34516770]
 anchors_preset = 8
@@ -63,7 +63,7 @@ offset_right = 192.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.17713904, 0.19197312, 0.2751646, 1)
+color = Color(0.8784314, 0.972549, 0.8156863, 1)
 
 [node name="LightRect2" type="ColorRect" parent="Bg" unique_id=167825735]
 anchors_preset = 8
@@ -77,7 +77,7 @@ offset_right = 64.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.17713904, 0.19197312, 0.2751646, 1)
+color = Color(0.8784314, 0.972549, 0.8156863, 1)
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1759984893]
 texture_filter = 1
