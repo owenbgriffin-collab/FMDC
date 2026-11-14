@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b7w4oons8lhcf"]
+
+[ext_resource type="Script" uid="uid://bttq7ad3x4f8t" path="res://hud.gd" id="1_37p78"]
+
+[node name="Hud" type="Control" unique_id=1193888292]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_37p78")
+
+[node name="HelpButton" type="Button" parent="." unique_id=1763923603]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "How to play"
+
+[node name="Window" type="Window" parent="." unique_id=289728034]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]

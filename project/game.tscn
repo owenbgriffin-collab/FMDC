@@ -2,9 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://objects/player/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://c4nxt5cx1v50n" path="res://rooms/room_1.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://hud.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=13861949]
 
 [node name="Room1" parent="." unique_id=1568520222 instance=ExtResource("2_e2o6t")]
 
 [node name="Player" parent="Room1" unique_id=29682525 instance=ExtResource("1_80nbo")]
+
+[node name="Hud" parent="." unique_id=1193888292 instance=ExtResource("3_feb5d")]
+offset_left = 70.0
+offset_top = 120.0
+offset_right = 70.0
+offset_bottom = 120.0
