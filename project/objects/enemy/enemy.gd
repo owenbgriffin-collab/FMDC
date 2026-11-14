@@ -4,6 +4,11 @@ extends CharacterBody2D
 
 @export_category("Healht")
 @export var _health: float = 3.0
+@export var health_bar: ProgressBar
+
+
+func _ready():
+	health_bar.visible = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -12,5 +17,8 @@ func _physics_process(_delta: float) -> void:
 
 func _on_hit(damage_amount: float) -> void:
 	_health -= damage_amount
-	if _health <= 0.0:
+	health_bar.visible = true
+	if health_bar:
+		health_bar.value = _health
+	if _health <= 0:
 		queue_free()
