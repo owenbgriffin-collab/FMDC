@@ -1,8 +1,114 @@
-[gd_scene format=3 uid="uid://cvrfunckca3hp"]
+[gd_scene format=4 uid="uid://cvrfunckca3hp"]
+
+[ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/temp_wall.png" id="1_secxv"]
+[ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://objects/room_transition_zone.tscn" id="2_wuvbf"]
+[ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://rooms/room_1.tres" id="3_bylct"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wuvbf"]
+texture = ExtResource("1_secxv")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[sub_resource type="TileSet" id="TileSet_bylct"]
+tile_size = Vector2i(48, 48)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_wuvbf")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
+size = Vector2(235, 162)
 
 [node name="Room2" type="Node2D" unique_id=1961417609]
 
-[node name="Label" type="Label" parent="." unique_id=347463544]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Placeholder"
+[node name="Bg" type="Parallax2D" parent="." unique_id=897595738]
+scroll_offset = Vector2(-116, 235)
+repeat_size = Vector2(256, 256)
+repeat_times = 24
+
+[node name="BackRect" type="ColorRect" parent="Bg" unique_id=1972711507]
+offset_right = 256.0
+offset_bottom = 256.0
+color = Color(0.37149855, 0.48417997, 0.34143737, 1)
+
+[node name="DarkRect1" type="ColorRect" parent="Bg" unique_id=1316018925]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.49033
+offset_top = -14.0
+offset_right = -13.490326
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+color = Color(0.53333336, 0.7529412, 0.4392157, 1)
+
+[node name="DarkRect2" type="ColorRect" parent="Bg" unique_id=1782660387]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.490326
+offset_top = 114.0
+offset_right = 114.509674
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+color = Color(0.53333336, 0.7529412, 0.4392157, 1)
+
+[node name="LightRect1" type="ColorRect" parent="Bg" unique_id=509404322]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = -55.490326
+offset_right = 150.0
+offset_bottom = 72.509674
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.7853982
+color = Color(0.8784314, 0.972549, 0.8156863, 1)
+
+[node name="LightRect2" type="ColorRect" parent="Bg" unique_id=1455386075]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = 72.509674
+offset_right = 22.0
+offset_bottom = 200.50967
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.7853982
+color = Color(0.8784314, 0.972549, 0.8156863, 1)
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=759434006]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAMAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAAAAAAMAP3/AQAAAAAAAAAMAPz/AQAAAAAAAAAMAPv/AQAAAAAAAAAMAPr/AQAAAAAAAAAMAPn/AQAAAAAAAAAMAPj/AQAAAAAAAAAMAPf/AQAAAAAAAAAMAPb/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPT/AQAAAAAAAAAMAPP/AQAAAAAAAAAMAPL/AQAAAAAAAAALAPL/AQAAAAAAAAAKAPL/AQAAAAAAAAAJAPL/AQAAAAAAAAAIAPL/AQAAAAAAAAAHAPL/AQAAAAAAAAAGAPL/AQAAAAAAAAAFAPL/AQAAAAAAAAAEAPL/AQAAAAAAAAADAPL/AQAAAAAAAAACAPL/AQAAAAAAAAABAPL/AQAAAAAAAAAAAPL/AQAAAAAAAAD///L/AQAAAAAAAAD+//L/AQAAAAAAAAD9//L/AQAAAAAAAAD8//L/AQAAAAAAAAD7//L/AQAAAAAAAAD6//L/AQAAAAAAAAD5//L/AQAAAAAAAAD4//L/AQAAAAAAAAD3//L/AQAAAAAAAAD2//L/AQAAAAAAAAD1//L/AQAAAAAAAAD0//L/AQAAAAAAAADz//L/AQAAAAAAAADz//X/AQAAAAAAAADz//T/AQAAAAAAAADz//P/AQAAAAAAAADz//b/AQAAAAAAAADz//f/AQAAAAAAAADz//j/AQAAAAAAAADz//n/AQAAAAAAAADz//r/AQAAAAAAAADz//v/AQAAAAAAAADz//z/AQAAAAAAAADz//3/AQAAAAAAAADz//7/AQAAAAAAAADz////AQAAAAAAAADz/wAAAQAAAAAAAADz/wEAAQAAAAAAAADz/wIAAQAAAAAAAADz/wMAAQAAAAAAAADz/wQAAQAAAAAAAADz/wUAAQAAAAAAAADz/wYAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAMAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAAkAAQAAAAAAAAAMAAoAAQAAAAAAAAAMAAsAAQAAAAAAAAALAAsAAQAAAAAAAAAKAAsAAQAAAAAAAAAJAAsAAQAAAAAAAAAIAAsAAQAAAAAAAAAHAAsAAQAAAAAAAAAGAAsAAQAAAAAAAAAFAAsAAQAAAAAAAAAEAAsAAQAAAAAAAAADAAsAAQAAAAAAAAACAAsAAQAAAAAAAAABAAsAAQAAAAAAAAAAAAsAAQAAAAAAAAD//wsAAQAAAAAAAAD+/wsAAQAAAAAAAAD9/wsAAQAAAAAAAAD8/wsAAQAAAAAAAAD7/wsAAQAAAAAAAAD6/wsAAQAAAAAAAAD5/wsAAQAAAAAAAAD4/wsAAQAAAAAAAAD3/wsAAQAAAAAAAAD2/wsAAQAAAAAAAAD1/wsAAQAAAAAAAAD0/wsAAQAAAAAAAADz/wsAAQAAAAAAAADz/woAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_bylct")
+
+[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos", "enter_pos") instance=ExtResource("2_wuvbf")]
+position = Vector2(-601, 407)
+id = "west"
+emerge_pos = NodePath("EmergePos")
+_room_to_move_to = ExtResource("3_bylct")
+_id_to_move_to = "east"
+enter_pos = NodePath("EnterPos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=589704229]
+position = Vector2(-107.5, 0)
+shape = SubResource("RectangleShape2D_8lgx1")
+
+[node name="EnterPos" type="Marker2D" parent="RoomTransitionZone" unique_id=675242734]
+position = Vector2(-288, 0)
+
+[node name="EmergePos" type="Marker2D" parent="RoomTransitionZone" unique_id=1473646970]
+position = Vector2(61, 0)

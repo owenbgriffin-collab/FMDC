@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b5v4m7rmjnn08"]
 
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://objects/player/player.tscn" id="1_80nbo"]
-[ext_resource type="PackedScene" uid="uid://c4nxt5cx1v50n" path="res://rooms/room_1.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://5q6lsntrng64" path="res://game.gd" id="1_e2o6t"]
+[ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://rooms/room_1.tres" id="2_feb5d"]
 
-[node name="Game" type="Node2D" unique_id=13861949]
-
-[node name="Room1" parent="." unique_id=1568520222 instance=ExtResource("2_e2o6t")]
-
-[node name="Player" parent="Room1" unique_id=29682525 instance=ExtResource("1_80nbo")]
+[node name="Game" type="Node2D" unique_id=13861949 groups=["game"]]
+script = ExtResource("1_e2o6t")
+_initial_room = ExtResource("2_feb5d")
+_player_scene = ExtResource("1_80nbo")
