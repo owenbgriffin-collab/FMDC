@@ -6,8 +6,8 @@ extends CharacterBody2D
 @export var health: float = 3.0
 
 @export_category("Movement")
-@export var wander_speed: float = 100.0
-@export var chase_speed: float = 250.0
+@export var wander_speed: float = 50.0
+@export var chase_speed: float = 150.0
 
 var _state = RefCounted.new:
 	set(value):
@@ -16,6 +16,7 @@ var _state = RefCounted.new:
 			_state.on_enter()
 
 @onready var wander_timer := $WanderTimer
+@onready var enemy_attack := $EnemyAttack
 
 
 func _ready() -> void:
@@ -30,3 +31,9 @@ func _on_hit(damage_amount: float) -> void:
 	health -= damage_amount
 	if health <= 0.0:
 		queue_free()
+
+
+## Godot does not see the timer being used in the wander state.
+## The timer is never on unless it is actively being detected in that state.
+func _on_wander_timer_timeout() -> void:
+	pass

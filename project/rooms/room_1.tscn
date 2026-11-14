@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c4nxt5cx1v50n"]
 
-[ext_resource type="Texture2D" uid="uid://der4a1ri6moai" path="res://rooms/temp_wall.png" id="1_2otyv"]
+[ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://rooms/gray_floor.png" id="1_2otyv"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
@@ -84,7 +84,7 @@ tile_map_data = PackedByteArray("AAAMAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAA
 tile_set = SubResource("TileSet_8lgx1")
 
 [node name="Enemy" parent="." unique_id=861155627 instance=ExtResource("2_j6sld")]
-position = Vector2(-328, -235)
+position = Vector2(-538, -587)
 
 [node name="BreakableBox" parent="." unique_id=273349378 instance=ExtResource("3_31r0r")]
 position = Vector2(-442, 2)
