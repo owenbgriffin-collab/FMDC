@@ -26,7 +26,6 @@ scale = Vector2(0.45312497, 0.45312497)
 texture = ExtResource("2_uxov2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1583835789]
-position_smoothing_enabled = true
 
 [node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573]
 script = ExtResource("3_uxov2")
