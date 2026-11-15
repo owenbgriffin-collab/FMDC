@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
-[ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://objects/room_transition_zone.tscn" id="5_1j48i"]
+[ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://rooms/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://rooms/room_2.tres" id="6_ttp18"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6sld"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ttp18"]
 texture = ExtResource("1_2otyv")
 texture_region_size = Vector2i(48, 48)
 0:0/0 = 0
@@ -16,7 +16,7 @@ texture_region_size = Vector2i(48, 48)
 [sub_resource type="TileSet" id="TileSet_8lgx1"]
 tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_j6sld")
+sources/1 = SubResource("TileSetAtlasSource_ttp18")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(217, 156)

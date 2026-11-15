@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2jgexnl48m27"]
 
-[ext_resource type="Script" uid="uid://x41t0k6yo5ge" path="res://objects/room_transition_zone.gd" id="1_v6dhr"]
+[ext_resource type="Script" uid="uid://x41t0k6yo5ge" path="res://rooms/room_transition_zone.gd" id="1_v6dhr"]
 
 [node name="RoomTransitionZone" type="Area2D" unique_id=1493960095]
 collision_layer = 0

@@ -12,6 +12,8 @@ signal been_hit(damage_amount: float)
 @export_category("Health")
 @export var health: int = 3
 
+@export var strength := 50
+
 var _state = RefCounted.new:
 	set(value):
 		_state = value
@@ -31,6 +33,12 @@ func _physics_process(_delta: float) -> void:
 	if _state.has_method("process"):
 		_state.process(_delta)
 	move_and_slide()
+	
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var body := collision.get_collider()
+		if body is RigidBody2D:
+			body.apply_central_impulse(-collision.get_normal() * strength)
 
 
 ## Only states capible of taking damage will recognize damage.
