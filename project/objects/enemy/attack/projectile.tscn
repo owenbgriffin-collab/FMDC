@@ -14,7 +14,6 @@ size = Vector2(40, 16)
 
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 script = ExtResource("1_jv1hg")
-travel_speed = 3.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=140910669]
 texture_filter = 1
