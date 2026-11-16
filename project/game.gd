@@ -62,6 +62,11 @@ func _spawn_player(room_transition_zone_id_to_emerge_from: String = "") -> void:
 		var zone := _get_first_zone_with_id(room_transition_zone_id_to_emerge_from)
 		if zone:
 			new_player.global_position = zone.emerge_pos.global_position
+		else:
+			push_warning(
+				"Pointed to an ID that does not exist in the destination room: ",
+				room_transition_zone_id_to_emerge_from,
+			)
 	else:
 		new_player.global_position = PLAYER_SPAWN_LOCATION
 
