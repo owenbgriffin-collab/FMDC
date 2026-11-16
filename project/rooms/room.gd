@@ -1,3 +1,4 @@
+@icon("res://addons/at-icons/node2d/tablet.svg")
 extends Node2D
 
 @onready var enemies := $Enemies
