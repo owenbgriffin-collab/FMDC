@@ -4,6 +4,9 @@ extends Node2D
 ## Detects players that come within the NoticeArea,
 ## and remembers them until they leave the ForgetArea.
 
+signal player_detected(Node2D)
+signal no_player_detected
+
 var _detected_players: Array[Node2D]
 
 
@@ -24,6 +27,10 @@ func get_nearest_player() -> Node2D:
 			nearest_player = player
 			nearest_player_dist = player_dist
 	
+	if nearest_player == null:
+		no_player_detected.emit()
+	else:
+		player_detected.emit(nearest_player)
 	return nearest_player
 
 

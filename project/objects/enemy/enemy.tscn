@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bm5qw3nrjpinp"]
 
-[ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://objects/enemy/enemy.gd" id="1_esv4w"]
+[ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://objects/enemy/attack/enemy.gd" id="1_esv4w"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_c38me"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://objects/enemy/player_detector.tscn" id="3_gnbxk"]
-[ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/projectile.tscn" id="4_c38me"]
-[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/attack.gd" id="4_ecd4o"]
+[ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/attack/projectile.tscn" id="4_c38me"]
+[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/attack/attack.gd" id="4_ecd4o"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://objects/enemy/hurtbox.tscn" id="6_gnbxk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
@@ -26,13 +26,13 @@ modulate = Color(1, 0, 0, 1)
 scale = Vector2(0.45312497, 0.45312497)
 texture = ExtResource("2_c38me")
 
+[node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
+visible = false
+
 [node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310 node_paths=PackedStringArray("player_detector")]
 script = ExtResource("4_ecd4o")
 projectile_scene = ExtResource("4_c38me")
-player_detector = NodePath("PlayerDetector")
-
-[node name="PlayerDetector" parent="EnemyAttack" unique_id=1002238468 instance=ExtResource("3_gnbxk")]
-visible = false
+player_detector = NodePath("../PlayerDetector")
 
 [node name="AttackTimer" type="Timer" parent="EnemyAttack" unique_id=1994455670]
 autostart = true
