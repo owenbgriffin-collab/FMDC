@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://rooms/gray_floor.png" id="1_2otyv"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="2_j6sld"]
-[ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/breakable_box.tscn" id="3_31r0r"]
+[ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/box/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://rooms/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://rooms/room_2.tres" id="6_ttp18"]
@@ -122,19 +122,16 @@ position = Vector2(492, 431)
 position = Vector2(550, -219)
 
 [node name="BreakableBox2" parent="." unique_id=1344242145 instance=ExtResource("3_31r0r")]
-position = Vector2(551, -268)
-
-[node name="BreakableBox3" parent="." unique_id=223423064 instance=ExtResource("3_31r0r")]
-position = Vector2(551, -312)
+position = Vector2(550, -294)
 
 [node name="BreakableBox4" parent="." unique_id=1593666657 instance=ExtResource("3_31r0r")]
-position = Vector2(-30, -140)
+position = Vector2(-151, -236)
 
 [node name="BreakableBox5" parent="." unique_id=397392341 instance=ExtResource("3_31r0r")]
-position = Vector2(-149, -497)
+position = Vector2(-228, -279)
 
 [node name="BreakableBox6" parent="." unique_id=156989841 instance=ExtResource("3_31r0r")]
-position = Vector2(-550, -231)
+position = Vector2(-145, -157)
 
 [node name="Spike" parent="." unique_id=1331428161 instance=ExtResource("4_h00nm")]
 modulate = Color(0.20080861, 0.20080861, 0.20080861, 1)
