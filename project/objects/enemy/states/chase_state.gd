@@ -2,7 +2,7 @@ class_name ChaseState
 extends RefCounted
 
 var _enemy: CharacterBody2D
-var _enemy_attack: Node2D
+var _player_detector: PlayerDetector
 
 
 func _init(enemy: CharacterBody2D) -> void:
@@ -11,9 +11,9 @@ func _init(enemy: CharacterBody2D) -> void:
 
 func on_enter():
 	print("Hunting")
-	_enemy_attack = _enemy.enemy_attack
-	_enemy_attack.player_detected.connect(_on_player_detected)
-	_enemy_attack.no_player_detected.connect(_on_no_player_detected)
+	_player_detector = _enemy.player_detector
+	_player_detector.player_detected.connect(_on_player_detected)
+	_player_detector.no_player_detected.connect(_on_no_player_detected)
 
 
 func _on_player_detected(player: Node2D):

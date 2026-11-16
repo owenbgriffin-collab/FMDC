@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfwea8t75e264"
-path="res://.godot/imported/arrow.png-f1c64a5400f5c18ad3bec92bdc2525b3.ctex"
+path="res://.godot/imported/arrow.png-4aea411d354c8db5f5754c4ecb264c48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://objects/enemy/arrow.png"
-dest_files=["res://.godot/imported/arrow.png-f1c64a5400f5c18ad3bec92bdc2525b3.ctex"]
+source_file="res://objects/enemy/attack/arrow.png"
+dest_files=["res://.godot/imported/arrow.png-4aea411d354c8db5f5754c4ecb264c48.ctex"]
 
 [params]
 

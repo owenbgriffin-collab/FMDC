@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8ctk6dq5i1cj"]
 
 [ext_resource type="Script" uid="uid://b8eer18kvyvo" path="res://objects/enemy/attack/projectile.gd" id="1_jv1hg"]
-[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://objects/enemy/arrow.png" id="2_ln8bs"]
+[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://objects/enemy/attack/arrow.png" id="2_ln8bs"]
 [ext_resource type="PackedScene" uid="uid://3wru0pptn7ap" path="res://objects/enemy/attack/hitbox.tscn" id="3_4ef2x"]
 [ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage.gd" id="4_7ftxr"]
 

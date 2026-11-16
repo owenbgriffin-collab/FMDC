@@ -18,7 +18,6 @@ func on_enter():
 	_player_detector.player_detected.connect(_on_player_detected)
 
 
-
 func _on_wander_timer_timeout():
 	_enemy.velocity.x = randi_range(-1, 1) * _enemy.wander_speed
 	_enemy.velocity.y = randi_range(-1, 1) * _enemy.wander_speed
