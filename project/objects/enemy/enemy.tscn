@@ -35,6 +35,7 @@ projectile_scene = ExtResource("4_c38me")
 player_detector = NodePath("../PlayerDetector")
 
 [node name="AttackTimer" type="Timer" parent="EnemyAttack" unique_id=1994455670]
+autostart = true
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
 

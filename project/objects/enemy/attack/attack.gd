@@ -1,6 +1,11 @@
 @icon("res://addons/at-icons/node2d/flintlock.svg")
 extends Node2D
 
+signal projectile_fired(
+		projectile: Node2D, 
+		location: Vector2, 
+		fire_angle: float)
+
 @export var projectile_scene: PackedScene
 @export var player_detector: PlayerDetector
 
@@ -21,7 +26,4 @@ func _ready() -> void:
 
 
 func _on_projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float):
-	add_child(projectile)
-	projectile.global_position = location
-	projectile.rotation = fire_angle
-	
+	projectile_fired.emit(projectile, location, fire_angle)

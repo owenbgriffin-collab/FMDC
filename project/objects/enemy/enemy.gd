@@ -2,6 +2,11 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal projectile_fired(
+		projectile: Node2D, 
+		location: Vector2, 
+		fire_angle: float)
+
 @export_category("Health")
 @export var health: float = 3.0
 
@@ -22,6 +27,7 @@ var _state = RefCounted.new:
 
 func _ready() -> void:
 	_state = WanderState.new(self)
+	enemy_attack.projectile_fired.connect(_on_projectile_fired)
 
 
 func _physics_process(_delta: float) -> void:
@@ -38,3 +44,7 @@ func _on_hit(damage_amount: float) -> void:
 ## The timer is never on unless it is actively being detected in that state.
 func _on_wander_timer_timeout() -> void:
 	pass
+
+
+func _on_projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float):
+	projectile_fired.emit(projectile, location, fire_angle)

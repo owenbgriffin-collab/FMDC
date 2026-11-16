@@ -10,9 +10,10 @@ func _init(enemy: CharacterBody2D) -> void:
 	_enemy = enemy
 
 
-func on_enter():
+func on_enter() -> void:
 	_wander_timer = _enemy.wander_timer
-	_wander_timer.start()
+	if _wander_timer == null:
+		return
 	_wander_timer.timeout.connect(_on_wander_timer_timeout)
 	_player_detector = _enemy.player_detector
 	_player_detector.player_detected.connect(_on_player_detected)
