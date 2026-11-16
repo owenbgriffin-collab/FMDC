@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b88ocobiyuc5q"
-path="res://.godot/imported/walk_anim1.png-3f904b0e677f2b6ccd65f4b18f98026a.ctex"
+uid="uid://bfwea8t75e264"
+path="res://.godot/imported/arrow.png-f1c64a5400f5c18ad3bec92bdc2525b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://objects/walk_anim1.png"
-dest_files=["res://.godot/imported/walk_anim1.png-3f904b0e677f2b6ccd65f4b18f98026a.ctex"]
+source_file="res://objects/enemy/arrow.png"
+dest_files=["res://.godot/imported/arrow.png-f1c64a5400f5c18ad3bec92bdc2525b3.ctex"]
 
 [params]
 
