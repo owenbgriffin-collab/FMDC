@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://rooms/room_1.tres" id="3_bylct"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/box/breakable_box.tscn" id="4_13qvk"]
 [ext_resource type="PackedScene" uid="uid://b20c20d2774mq" path="res://objects/bookshelf/bookshelf.tscn" id="5_qgqlj"]
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="6_1kamh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(249, 162)
@@ -166,3 +167,12 @@ position = Vector2(124, -441)
 position = Vector2(264, 480)
 rotation = 1.5707964
 physics_material_override = SubResource("PhysicsMaterial_e3hkc")
+
+[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("6_1kamh")]
+position = Vector2(379, -448)
+
+[node name="Enemy2" parent="." unique_id=661554589 instance=ExtResource("6_1kamh")]
+position = Vector2(360, 0)
+
+[node name="Enemy3" parent="." unique_id=188163232 instance=ExtResource("6_1kamh")]
+position = Vector2(-304, -232)
