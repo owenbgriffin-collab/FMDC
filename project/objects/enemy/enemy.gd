@@ -20,7 +20,7 @@ var _state = RefCounted.new:
 		if _state.has_method("on_enter"):
 			_state.on_enter()
 
-@onready var wander_timer := $WanderTimer
+@onready var movement_timer := $MovementTimer
 @onready var enemy_attack := $EnemyAttack
 @onready var player_detector := $PlayerDetector
 

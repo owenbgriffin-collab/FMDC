@@ -3,6 +3,7 @@ extends RefCounted
 
 var _enemy: CharacterBody2D
 var _player_detector: PlayerDetector
+var _movement_timer: Timer
 
 
 func _init(enemy: CharacterBody2D) -> void:
@@ -12,12 +13,15 @@ func _init(enemy: CharacterBody2D) -> void:
 func on_enter():
 	print("Hunting")
 	_player_detector = _enemy.player_detector
-	_player_detector.player_detected.connect(_on_player_detected)
 	_player_detector.no_player_detected.connect(_on_no_player_detected)
+	
+	_movement_timer = _enemy.movement_timer
+	_movement_timer.timeout.connect(_on_movement_timer_timeout)
 
 
-func _on_player_detected(player: Node2D):
-	var direction: Vector2 = _enemy.global_position.direction_to(player.global_position)
+func _on_movement_timer_timeout():
+	var _closest_player = _player_detector.get_nearest_player()
+	var direction: Vector2 = _enemy.global_position.direction_to(_closest_player.global_position)
 	_enemy.velocity = direction * _enemy.chase_speed
 
 

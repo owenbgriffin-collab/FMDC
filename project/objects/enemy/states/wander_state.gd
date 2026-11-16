@@ -2,7 +2,7 @@ class_name WanderState
 extends RefCounted
 
 var _enemy: Enemy
-var _wander_timer: Timer
+var _movement_timer: Timer
 var _player_detector : PlayerDetector
 
 
@@ -11,15 +11,15 @@ func _init(enemy: CharacterBody2D) -> void:
 
 
 func on_enter() -> void:
-	_wander_timer = _enemy.wander_timer
-	if _wander_timer == null:
+	_movement_timer = _enemy.movement_timer
+	if _movement_timer == null:
 		return
-	_wander_timer.timeout.connect(_on_wander_timer_timeout)
+	_movement_timer.timeout.connect(_on_movement_timer_timeout)
 	_player_detector = _enemy.player_detector
 	_player_detector.player_detected.connect(_on_player_detected)
 
 
-func _on_wander_timer_timeout():
+func _on_movement_timer_timeout():
 	_enemy.velocity.x = randi_range(-1, 1) * _enemy.wander_speed
 	_enemy.velocity.y = randi_range(-1, 1) * _enemy.wander_speed
 
