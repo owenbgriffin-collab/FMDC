@@ -1,6 +1,7 @@
+@icon("res://addons/at-icons/node2d/arrow_right_arrow_left.svg")
 extends Node2D
 
-const PLAYER_SPAWN_LOCATION := Vector2(-500, 500)
+const PLAYER_DEFAULT_SPAWN_LOCATION := Vector2(-500, 500)
 
 @export var _initial_room: RoomResource
 @export var _player_scene: PackedScene
@@ -68,12 +69,13 @@ func _spawn_player(room_transition_zone_id_to_emerge_from: String = "") -> void:
 				room_transition_zone_id_to_emerge_from,
 			)
 	else:
-		new_player.global_position = PLAYER_SPAWN_LOCATION
+		new_player.global_position = PLAYER_DEFAULT_SPAWN_LOCATION
 
 
 func _despawn_player() -> void:
 	if not _current_player:
 		push_warning("Attempted to despawn the player while it is not spawned")
+		return
 	_current_player.queue_free()
 
 
