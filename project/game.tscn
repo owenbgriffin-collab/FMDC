@@ -7,7 +7,7 @@
 
 [node name="Game" type="Node2D" unique_id=13861949]
 
-[node name="RoomSwitcher" type="Node2D" parent="." unique_id=119977143 groups=["room_switcher"]]
+[node name="RoomSwitcher" type="Node2D" parent="." unique_id=119977143]
 script = ExtResource("1_e2o6t")
 _initial_room = ExtResource("2_fc0e3")
 _player_scene = ExtResource("1_80nbo")

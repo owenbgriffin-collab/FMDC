@@ -24,10 +24,6 @@ func _ready() -> void:
 	assert(enter_pos, "enter_pos must not be null")
 	assert(emerge_pos, "emerge_pos must not be null")
 
-	var room_switcher := get_tree().get_first_node_in_group("room_switcher")
-	if room_switcher:
-		entered.connect(room_switcher.switch_to_room)
-
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
