@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b88ku5iapu1um"]
 
 [ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://modules/hitbox.tscn" id="1_ipc3j"]
-[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage.gd" id="3_ghi2j"]
+[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage_resource.gd" id="3_ghi2j"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_kc0ek"]
 
