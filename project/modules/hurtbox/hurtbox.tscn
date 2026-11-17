@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5hqk2td5vnl6"]
 
-[ext_resource type="Script" uid="uid://ctddk0f0pu6f0" path="res://modules/hurtbox.gd" id="1_7im42"]
+[ext_resource type="Script" uid="uid://ctddk0f0pu6f0" path="res://modules/hurtbox/hurtbox.gd" id="1_7im42"]
 
 [node name="Hurtbox" type="Area2D" unique_id=1049874577]
 collision_layer = 48

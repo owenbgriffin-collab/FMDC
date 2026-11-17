@@ -55,5 +55,4 @@ func _on_retry_pressed() -> void:
 
 
 func _on_player_health_changed() -> void:
-	print(_player.health)
 	_health_bar.value = _player.health
