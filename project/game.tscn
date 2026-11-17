@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://5q6lsntrng64" path="res://room_switcher.gd" id="1_e2o6t"]
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://rooms/room_1.tres" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dt6g76f67fwev" path="res://shader.tscn" id="3_feb5d"]
+[ext_resource type="AudioStream" uid="uid://do6mtj2aqsf2d" path="res://music/dungeon_theme.wav" id="5_7jktm"]
 
 [node name="Game" type="Node2D" unique_id=13861949]
 
@@ -15,3 +16,8 @@ _player_scene = ExtResource("1_80nbo")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=153391656]
 
 [node name="ColorRect" parent="CanvasLayer" unique_id=1225072896 instance=ExtResource("3_feb5d")]
+
+[node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1504993213]
+stream = ExtResource("5_7jktm")
+volume_db = -20.0
+autoplay = true
