@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cu7er5an8nv07"]
 
-[ext_resource type="Script" uid="uid://d13h4sefbya30" path="res://controller.gd" id="1_n1geg"]
-[ext_resource type="PackedScene" uid="uid://b5v4m7rmjnn08" path="res://game.tscn" id="2_cp7gx"]
-[ext_resource type="PackedScene" uid="uid://df0kux77cvg6u" path="res://rooms/title_screen.tscn" id="2_dd4ha"]
-[ext_resource type="PackedScene" uid="uid://dihmai6gc1fb6" path="res://credits.tscn" id="4_cp7gx"]
+[ext_resource type="Script" uid="uid://d13h4sefbya30" path="res://main_scenes/controller/controller.gd" id="1_n1geg"]
+[ext_resource type="PackedScene" uid="uid://b5v4m7rmjnn08" path="res://main_scenes/gameplay_controller/game.tscn" id="2_cp7gx"]
+[ext_resource type="PackedScene" uid="uid://df0kux77cvg6u" path="res://main_scenes/title_screen/title_screen.tscn" id="2_dd4ha"]
+[ext_resource type="PackedScene" uid="uid://dihmai6gc1fb6" path="res://main_scenes/credits/credits.tscn" id="4_cp7gx"]
 [ext_resource type="AudioStream" uid="uid://do6mtj2aqsf2d" path="res://music/dungeon_theme.wav" id="5_nclek"]
 
 [node name="Controller" type="Control" unique_id=1067537076]

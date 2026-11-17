@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dihmai6gc1fb6"]
 
-[ext_resource type="Script" uid="uid://ddskimt0ea1dp" path="res://credits.gd" id="1_c1t8d"]
-[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://title_screen.svg" id="1_nm7lk"]
+[ext_resource type="Script" uid="uid://ddskimt0ea1dp" path="res://main_scenes/credits/credits.gd" id="1_c1t8d"]
+[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://main_scenes/title_screen/title_screen.svg" id="1_nm7lk"]
 
 [sub_resource type="SystemFont" id="SystemFont_wmdqh"]
 font_names = PackedStringArray("Monospace")
