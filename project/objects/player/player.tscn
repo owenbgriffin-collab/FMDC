@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://objects/player/hurtbox.tscn" id="5_gnkmh"]
-[ext_resource type="AudioStream" uid="uid://dfng0kfuli3vr" path="res://objects/player/sound-effects/player_hurt.ogg" id="9_xgwla"]
-[ext_resource type="AudioStream" uid="uid://d2f5c8q3tyrid" path="res://objects/player/sound-effects/player_death.ogg" id="10_bi5m7"]
+[ext_resource type="AudioStream" uid="uid://dfng0kfuli3vr" path="res://objects/player/sound_effects/player_hurt.ogg" id="9_xgwla"]
+[ext_resource type="AudioStream" uid="uid://d2f5c8q3tyrid" path="res://objects/player/sound_effects/player_death.ogg" id="10_bi5m7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)

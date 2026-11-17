@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de4i3lwillv67"
-path="res://.godot/imported/slime_sprite_on_fire.png-f66de26e30180df15c829ef49970a1c8.ctex"
+path="res://.godot/imported/slime_sprite_on_fire.png-c0904aba2f947eb0af4f145ca6c77f08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://objects/enemy/slime_sprite_on_fire.png"
-dest_files=["res://.godot/imported/slime_sprite_on_fire.png-f66de26e30180df15c829ef49970a1c8.ctex"]
+source_file="res://objects/enemy/sprites/slime_sprite_on_fire.png"
+dest_files=["res://.godot/imported/slime_sprite_on_fire.png-c0904aba2f947eb0af4f145ca6c77f08.ctex"]
 
 [params]
 
