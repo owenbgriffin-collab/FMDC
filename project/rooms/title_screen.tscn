@@ -57,7 +57,7 @@ offset_bottom = 460.0
 theme = SubResource("Theme_jk5xl")
 text = "EXIT"
 
-[node name="FakeCopyright" type="Label" parent="." unique_id=1514791129]
+[node name="Copyright" type="Label" parent="." unique_id=1514791129]
 editor_description = "This is meant to help sell the idea of this being a game from the early 90s, similar to what Inscryption does. It should be obvious this is not real."
 offset_left = 187.0
 offset_top = 548.0

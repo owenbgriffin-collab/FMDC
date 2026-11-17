@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c2v8dddj33odk" path="res://objects/box/breakable_box.gd" id="1_reviw"]
 [ext_resource type="Texture2D" uid="uid://bsb1000gr2u5o" path="res://objects/box/box.png" id="2_byyig"]
 [ext_resource type="PackedScene" uid="uid://5hqk2td5vnl6" path="res://modules/hurtbox.tscn" id="2_reviw"]
+[ext_resource type="AudioStream" uid="uid://clgicivgopxs0" path="res://objects/box/box_break.wav" id="4_7kk5f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kc0ek"]
 size = Vector2(38, 38)
@@ -29,5 +30,9 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainCollider" unique_id=1813347100]
 shape = SubResource("RectangleShape2D_og2yv")
+
+[node name="BreakSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1176058219]
+stream = ExtResource("4_7kk5f")
+max_distance = 400.0
 
 [connection signal="hit_by_something" from="Hurtbox" to="." method="_on_hit"]
