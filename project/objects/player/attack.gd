@@ -3,6 +3,7 @@ extends Node2D
 
 @export var projectile_scene: PackedScene
 
+
 func _ready() -> void:
 	assert(projectile_scene, "projectile_scene must not be null")
 

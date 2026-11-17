@@ -1,7 +1,7 @@
 extends Node2D
 
-signal exit_credits
+signal exit_requested
 
 
 func _on_exit_button_pressed() -> void:
-	exit_credits.emit()
+	exit_requested.emit()

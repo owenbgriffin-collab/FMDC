@@ -5,7 +5,7 @@ extends Node2D
 ## and remembers them until they leave the ForgetArea.
 
 signal player_detected(Node2D)
-signal no_player_detected
+signal player_not_detected
 
 var _detected_players: Array[Node2D]
 
@@ -20,7 +20,7 @@ func get_nearest_player() -> Node2D:
 	var players := get_players()
 	var nearest_player: Node2D
 	var nearest_player_dist := -1.0
-	
+
 	for player in players:
 		var player_dist := player.global_position.distance_to(global_position)
 		if player_dist < nearest_player_dist or nearest_player_dist == -1.0:
@@ -44,9 +44,9 @@ func _on_player_exited_forget_area(player: Node2D) -> void:
 
 
 func _emit_signal() -> void:
-	var nearest_player = get_nearest_player()
-	
+	var nearest_player := get_nearest_player()
+
 	if nearest_player == null:
-		no_player_detected.emit()
+		player_not_detected.emit()
 	else:
 		player_detected.emit(nearest_player)

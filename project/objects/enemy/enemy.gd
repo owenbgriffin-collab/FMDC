@@ -2,44 +2,35 @@
 class_name Enemy
 extends CharacterBody2D
 
-signal died
+signal projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float)
 
 const FIRE_TIME := 0.25 # seconds on fire
 
-@export_category("Health")
-@export var _health: float = 3.0
 @export var health_bar: ProgressBar
-
-@onready var _hit_sound_player := $HitSoundPlayer
-
-
-signal projectile_fired(
-		projectile: Node2D, 
-		location: Vector2, 
-		fire_angle: float)
-
+@export var death_fx: PackedScene
 @export_category("Movement")
 @export var wander_speed: float = 50.0
 @export var chase_speed: float = 150.0
+@export_category("Health")
+@export var _health: float = 3.0
 
-
-var _state = RefCounted.new():
+var state := RefCounted.new():
 	set(value):
-		_state = value
-		if _state.has_method("on_enter"):
-			_state.on_enter()
+		state = value
+		if state.has_method("on_enter"):
+			state.on_enter()
 
-@onready var movement_timer := $MovementTimer
-@onready var enemy_attack := $EnemyAttack
-@onready var player_detector := $PlayerDetector
-@onready var sprite := $Sprite
-@onready var sprite_on_fire := $SpriteOnFire
+@onready var movement_timer: Timer = %MovementTimer
+@onready var enemy_attack: Node2D = %EnemyAttack
+@onready var player_detector: PlayerDetector = %PlayerDetector
+@onready var _sprite: Sprite2D = %Sprite
+@onready var _sprite_on_fire: Sprite2D = %SpriteOnFire
+@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 
 
 func _ready() -> void:
 	health_bar.visible = false
-	_state = WanderState.new(self)
-	enemy_attack.projectile_fired.connect(_on_projectile_fired)
+	state = WanderState.new(self)
 	health_bar.visible = false
 
 
@@ -54,14 +45,16 @@ func _on_hit(damage_amount: float) -> void:
 	if health_bar:
 		health_bar.value = _health
 	if _health <= 0:
-			died.emit()
-			queue_free()
+		var fx: Node2D = death_fx.instantiate()
+		add_sibling(fx)
+		fx.global_position = global_position
+		queue_free()
 	else:
-		sprite.hide()
-		sprite_on_fire.show()
+		_sprite.hide()
+		_sprite_on_fire.show()
 		await get_tree().create_timer(FIRE_TIME).timeout
-		sprite.show()
-		sprite_on_fire.hide()
+		_sprite.show()
+		_sprite_on_fire.hide()
 
 
 ## Godot does not see the timer being used in the wander state.

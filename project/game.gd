@@ -1,37 +1,30 @@
 extends Node2D
 
-signal quit
-signal retry
+signal quit_requested
+signal retry_requested
 
 var _player: Player
 
-@onready var room_switcher := $RoomSwitcher
-@onready var hud := $HudLayer/Hud
-
-
-func _ready():
-	room_switcher.player_spawned.connect(_on_player_spawned)
-	room_switcher.win.connect(_on_win)
-	hud.quit.connect(_on_quit)
-	hud.retry.connect(_on_retry)
+@onready var _hud: Control = %Hud
 
 
 func _on_player_spawned(player: Node2D):
 	_player = player
+	_hud.assign_player(player)
 	_player.lost.connect(_on_lost)
 
 
 func _on_lost():
-	hud.show_loss()
+	_hud.show_loss()
 
 
 func _on_win():
-	hud.show_win()
+	_hud.show_win()
 
 
 func _on_retry():
-	retry.emit()
+	retry_requested.emit()
 
 
 func _on_quit():
-	quit.emit()
+	quit_requested.emit()

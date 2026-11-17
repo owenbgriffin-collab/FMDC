@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/box/breakable_box.tscn" id="4_13qvk"]
 [ext_resource type="PackedScene" uid="uid://b20c20d2774mq" path="res://objects/bookshelf/bookshelf.tscn" id="5_qgqlj"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="6_1kamh"]
-[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://objects/enemy/sound_effects/enemy_death.wav" id="8_6k83b"]
 [ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://rooms/win_area.tscn" id="9_t3ehk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
@@ -107,20 +106,16 @@ offset_right = 2544.0
 offset_bottom = 576.0
 color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 
-[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("enter_pos", "emerge_pos") instance=ExtResource("2_wuvbf")]
+[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos") instance=ExtResource("2_wuvbf")]
 position = Vector2(-601, 407)
 _room_to_move_to = ExtResource("3_bylct")
 _id_to_move_to = "east"
-enter_pos = NodePath("EnterPos")
 id = "west"
 emerge_pos = NodePath("EmergePos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=589704229]
 position = Vector2(-100.5, 0)
 shape = SubResource("RectangleShape2D_8lgx1")
-
-[node name="EnterPos" type="Marker2D" parent="RoomTransitionZone" unique_id=675242734]
-position = Vector2(-288, 0)
 
 [node name="EmergePos" type="Marker2D" parent="RoomTransitionZone" unique_id=1473646970]
 position = Vector2(61, 0)
@@ -174,6 +169,7 @@ rotation = 1.5707964
 physics_material_override = SubResource("PhysicsMaterial_e3hkc")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=881965829]
+unique_name_in_owner = true
 
 [node name="Enemy" parent="Enemies" unique_id=866390931 instance=ExtResource("6_1kamh")]
 position = Vector2(379, -448)
@@ -183,9 +179,6 @@ position = Vector2(360, 0)
 
 [node name="Enemy3" parent="Enemies" unique_id=188163232 instance=ExtResource("6_1kamh")]
 position = Vector2(-304, -232)
-
-[node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=276983737]
-stream = ExtResource("8_6k83b")
 
 [node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("9_t3ehk")]
 position = Vector2(264, 553)

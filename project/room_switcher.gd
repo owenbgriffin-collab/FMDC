@@ -3,7 +3,7 @@ class_name RoomSwitcher
 extends Node2D
 
 signal player_spawned(player: Node2D)
-signal win
+signal win_zone_entered
 
 const PLAYER_DEFAULT_SPAWN_LOCATION := Vector2(-500, 500)
 
@@ -17,7 +17,7 @@ var _current_player: Node
 func _ready() -> void:
 	assert(_initial_room, "initial_room must not be null")
 	assert(_player_scene, "_player_scene must not be null")
-	
+
 	# Wait until Game connects to player_spawned signal
 	switch_to_room.call_deferred(_initial_room)
 
@@ -33,7 +33,7 @@ func switch_to_room(
 		# We defer until after that to spawn the new scene that is replacing it.
 		# Else, the old and new scenes might crash into one another in unexpected ways.
 		await get_tree().create_timer(0).timeout
-		# The above line is equvalent to call_deferred(), but for the entire rest
+		# The above line is equivalent to call_deferred(), but for the entire rest
 		# of this function call.
 
 		# Code to play a room transition animation can go here (inside this block.)
@@ -51,9 +51,9 @@ func _spawn_new_room(room_resource: RoomResource) -> void:
 
 	for zone in _get_all_room_transition_zones():
 		zone.entered.connect(switch_to_room)
-	
+
 	if _current_room.has_node("WinArea"):
-		_current_room.get_node("WinArea").win.connect(_on_win)
+		_current_room.get_node("WinArea").entered.connect(_on_win)
 
 
 func _despawn_current_room() -> void:
@@ -72,7 +72,7 @@ func _spawn_player(room_transition_zone_id_to_emerge_from: String = "") -> void:
 	_current_room.add_child(_current_player)
 	player_spawned.emit(_current_player)
 	print("New player spawned")
-	
+
 	if room_transition_zone_id_to_emerge_from:
 		var zone := _get_first_zone_with_id(room_transition_zone_id_to_emerge_from)
 		if zone:
@@ -103,7 +103,7 @@ func _get_all_children_recursively(node: Node = self) -> Array:
 
 
 func _get_all_room_transition_zones() -> Array[RoomTransitionZone]:
-	var children = _get_all_children_recursively()
+	var children := _get_all_children_recursively()
 	var zones := []
 	for zone in children:
 		if zone is RoomTransitionZone:
@@ -119,4 +119,4 @@ func _get_first_zone_with_id(id: String) -> RoomTransitionZone:
 
 
 func _on_win():
-	win.emit()
+	win_zone_entered.emit()

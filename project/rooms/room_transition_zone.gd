@@ -8,8 +8,6 @@ signal entered(room_resource: RoomResource, trigger_id: String)
 @export var _room_to_move_to: RoomResource
 ## The ID of the RoomTransitionZone that this zone should lead to, inside the Room.
 @export_enum("north", "south", "east", "west", "a", "b", "c", "d") var _id_to_move_to: String
-## The point that the player should walk toward when they enter this zone.
-@export var enter_pos: Marker2D
 
 @export_subgroup("Coming Out")
 ## An ID for this RoomTransitionZone. No other zones in this Room should share the same ID.
@@ -21,7 +19,6 @@ signal entered(room_resource: RoomResource, trigger_id: String)
 func _ready() -> void:
 	assert(id, "id must not be null")
 	assert(_room_to_move_to, "room_to_move_to must not be null")
-	assert(enter_pos, "enter_pos must not be null")
 	assert(emerge_pos, "emerge_pos must not be null")
 
 

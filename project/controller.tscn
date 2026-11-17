@@ -13,8 +13,10 @@ script = ExtResource("1_n1geg")
 game_scene = ExtResource("2_cp7gx")
 
 [node name="TitleScreen" parent="." unique_id=5945598 instance=ExtResource("2_dd4ha")]
+unique_name_in_owner = true
 
 [node name="Credits" parent="." unique_id=249014537 instance=ExtResource("4_cp7gx")]
+unique_name_in_owner = true
 visible = false
 
 [node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1241037767]
@@ -22,3 +24,8 @@ stream = ExtResource("5_nclek")
 volume_db = -10.0
 autoplay = true
 max_distance = 10000.0
+
+[connection signal="credits_requested" from="TitleScreen" to="." method="_on_credits"]
+[connection signal="exit_requested" from="TitleScreen" to="." method="_on_exit"]
+[connection signal="play_requested" from="TitleScreen" to="." method="_on_play"]
+[connection signal="exit_requested" from="Credits" to="." method="_on_exit_credits"]

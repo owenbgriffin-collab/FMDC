@@ -11,6 +11,7 @@
 script = ExtResource("1_eow3j")
 
 [node name="RoomSwitcher" type="Node2D" parent="." unique_id=119977143]
+unique_name_in_owner = true
 script = ExtResource("1_e2o6t")
 _initial_room = ExtResource("2_fc0e3")
 _player_scene = ExtResource("1_80nbo")
@@ -18,9 +19,13 @@ _player_scene = ExtResource("1_80nbo")
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=153391656]
 
 [node name="Hud" parent="HudLayer" unique_id=1193888292 instance=ExtResource("6_ryrav")]
+unique_name_in_owner = true
 
 [node name="ScreenEffectLayer" type="CanvasLayer" parent="." unique_id=1521430074]
 
 [node name="ScreenEffect" parent="ScreenEffectLayer" unique_id=1225072896 instance=ExtResource("3_feb5d")]
 
-[connection signal="retry" from="HudLayer/Hud" to="." method="_on_hud_retry"]
+[connection signal="player_spawned" from="RoomSwitcher" to="." method="_on_player_spawned"]
+[connection signal="win_zone_entered" from="RoomSwitcher" to="." method="_on_win"]
+[connection signal="quit_requested" from="HudLayer/Hud" to="." method="_on_quit"]
+[connection signal="retry_requested" from="HudLayer/Hud" to="." method="_on_retry"]

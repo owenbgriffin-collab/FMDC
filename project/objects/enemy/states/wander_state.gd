@@ -3,7 +3,7 @@ extends RefCounted
 
 var _enemy: Enemy
 var _movement_timer: Timer
-var _player_detector : PlayerDetector
+var _player_detector: PlayerDetector
 
 
 func _init(enemy: CharacterBody2D) -> void:
@@ -25,4 +25,4 @@ func _on_movement_timer_timeout():
 
 
 func _on_player_detected(_player_location: Node2D):
-	_enemy._state = ChaseState.new(_enemy)
+	_enemy.state = ChaseState.new(_enemy)

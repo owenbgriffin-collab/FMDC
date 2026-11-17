@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://t30sn27r7e2w"]
+
+[ext_resource type="AudioStream" uid="uid://clgicivgopxs0" path="res://objects/box/box_break.wav" id="1_6hd8b"]
+[ext_resource type="Script" uid="uid://08m1lxx4hi5n" path="res://objects/box/break_fx.gd" id="1_mj4xv"]
+
+[node name="BreakFx" type="Node2D" unique_id=963514602]
+script = ExtResource("1_mj4xv")
+
+[node name="BreakSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1040978088]
+unique_name_in_owner = true
+stream = ExtResource("1_6hd8b")
+autoplay = true
+max_distance = 400.0
+
+[connection signal="finished" from="BreakSoundPlayer" to="." method="_on_sound_finished"]

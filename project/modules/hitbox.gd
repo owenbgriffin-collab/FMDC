@@ -3,7 +3,7 @@ class_name Hitbox
 extends Area2D
 ## Area that can cause damage to a hurtbox.
 
-signal hit_something()
+signal hit_something
 
 @export var damage: Damage
 

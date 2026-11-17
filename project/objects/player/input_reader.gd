@@ -1,4 +1,5 @@
-class_name InputReader extends Node
+class_name InputReader
+extends Node
 
 # Advanced things, like input buffering and mixed input handling can be handled here.
 

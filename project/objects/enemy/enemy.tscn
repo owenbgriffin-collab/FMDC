@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://objects/enemy/enemy.gd" id="1_esv4w"]
 [ext_resource type="Texture2D" uid="uid://cireymtn48vt8" path="res://objects/enemy/sprites/slime_sprite.png" id="2_gnbxk"]
+[ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://objects/enemy/death_fx.tscn" id="2_itxuh"]
 [ext_resource type="Texture2D" uid="uid://de4i3lwillv67" path="res://objects/enemy/sprites/slime_sprite_on_fire.png" id="3_ecd4o"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://objects/enemy/player_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/attack/projectile.tscn" id="4_c38me"]
@@ -18,6 +19,7 @@ size = Vector2(50, 29.5)
 
 [sub_resource type="SystemFont" id="SystemFont_5umcj"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="Theme" id="Theme_2ghy8"]
 default_font = SubResource("SystemFont_5umcj")
@@ -26,6 +28,7 @@ default_font = SubResource("SystemFont_5umcj")
 collision_layer = 0
 script = ExtResource("1_esv4w")
 health_bar = NodePath("EnemyHealth")
+death_fx = ExtResource("2_itxuh")
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
@@ -33,25 +36,30 @@ position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
+unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("2_gnbxk")
 
 [node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
+unique_name_in_owner = true
 visible = false
 texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("3_ecd4o")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
+unique_name_in_owner = true
 visible = false
 
 [node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310 node_paths=PackedStringArray("player_detector")]
+unique_name_in_owner = true
 script = ExtResource("4_ecd4o")
 projectile_scene = ExtResource("4_c38me")
 player_detector = NodePath("../PlayerDetector")
 
 [node name="ShootSoundPlayer" type="AudioStreamPlayer2D" parent="EnemyAttack" unique_id=89395741]
+unique_name_in_owner = true
 stream = ExtResource("7_5umcj")
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
@@ -73,13 +81,14 @@ size_flags_horizontal = 4
 theme = SubResource("Theme_2ghy8")
 max_value = 3.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=48066885]
-
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
+unique_name_in_owner = true
 autostart = true
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=880562590]
+unique_name_in_owner = true
 stream = ExtResource("8_2ghy8")
 
+[connection signal="projectile_fired" from="EnemyAttack" to="." method="_on_projectile_fired"]
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]

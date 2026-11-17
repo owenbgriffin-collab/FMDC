@@ -1,17 +1,17 @@
 extends Node2D
 
-signal play
-signal credits
-signal exit
+signal play_requested
+signal credits_requested
+signal exit_requested
 
 
 func _on_play_button_pressed() -> void:
-	play.emit()
+	play_requested.emit()
 
 
 func _on_credits_button_pressed() -> void:
-	credits.emit()
+	credits_requested.emit()
 
 
 func _on_exit_button_pressed() -> void:
-	exit.emit()
+	exit_requested.emit()

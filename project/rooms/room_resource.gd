@@ -1,7 +1,7 @@
 class_name RoomResource extends Resource
 
 # Every Room is paired with a RoomResource, which other Rooms should reference
-# intead of referencing this Room directly.
+# instead of referencing this Room directly.
 # This allows access to information about that room,
 # without necessarily needing to instantiate it.
 

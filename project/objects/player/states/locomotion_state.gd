@@ -1,9 +1,9 @@
-class_name LocomotionState 
+class_name LocomotionState
 extends RefCounted
 
+var input_reader: InputReader
 var _player: CharacterBody2D
 var _animation: AnimationPlayer
-var input_reader: InputReader
 
 
 func _init(player: CharacterBody2D) -> void:
@@ -12,18 +12,13 @@ func _init(player: CharacterBody2D) -> void:
 	input_reader = _player.get_node("InputReader")
 
 
-func on_enter():
-	_player.been_hit.connect(on_been_hit, CONNECT_ONE_SHOT)
-
-
 func process(_delta: float) -> void:
 	if input_reader.get_attack_input():
-		_player._state = AttackState.new(_player)
+		_player.state = AttackState.new(_player)
 		return
-	
 
 	if input_reader.get_roll_input():
-		_player._state = RollingState.new(_player)
+		_player.state = RollingState.new(_player)
 		return
 
 	var direction := input_reader.get_walk_direction()
@@ -46,9 +41,9 @@ func process(_delta: float) -> void:
 		_animation.pause()
 
 
-func on_been_hit(damage_amount: float):
+func on_hit(damage_amount: float):
 	_player.health -= damage_amount
 	if _player.health <= 0.0:
-		_player._state = DeathState.new(_player)
+		_player.state = DeathState.new(_player)
 	else:
-		_player._state = HurtState.new(_player)
+		_player.state = HurtState.new(_player)
