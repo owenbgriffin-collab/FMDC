@@ -71,7 +71,6 @@ func _spawn_player(room_transition_zone_id_to_emerge_from: String = "") -> void:
 	_current_player = new_player
 	_current_room.add_child(_current_player)
 	player_spawned.emit(_current_player)
-	print("New player spawned")
 
 	if room_transition_zone_id_to_emerge_from:
 		var zone := _get_first_zone_with_id(room_transition_zone_id_to_emerge_from)
