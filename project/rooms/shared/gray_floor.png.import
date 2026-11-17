@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm7wcr386ckqp"
-path="res://.godot/imported/title_screen.svg-24c8152a5f6a3c94092de240bf6436db.ctex"
+uid="uid://byf0wrjxjti00"
+path="res://.godot/imported/gray_floor.png-b281cf16662da991bc7e74b450638f9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://title_screen.svg"
-dest_files=["res://.godot/imported/title_screen.svg-24c8152a5f6a3c94092de240bf6436db.ctex"]
+source_file="res://rooms/shared/gray_floor.png"
+dest_files=["res://.godot/imported/gray_floor.png-b281cf16662da991bc7e74b450638f9c.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

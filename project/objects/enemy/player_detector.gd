@@ -30,7 +30,6 @@ func get_nearest_player() -> Node2D:
 
 
 func _on_player_entered_notice_area(player: Node2D) -> void:
-	print(global_position.x)
 	if player not in _detected_players:
 		_detected_players.append(player)
 	_emit_signal()
