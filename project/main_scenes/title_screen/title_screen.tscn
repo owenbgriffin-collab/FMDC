@@ -63,7 +63,7 @@ offset_left = 187.0
 offset_top = 548.0
 offset_right = 461.0
 offset_bottom = 571.0
-text = "(C) Full Metal Games, 1992"
+text = "(C) Full Metal Games, 1999"
 label_settings = SubResource("LabelSettings_jk5xl")
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
