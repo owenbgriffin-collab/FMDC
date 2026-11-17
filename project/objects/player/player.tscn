@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://objects/player/hurtbox.tscn" id="5_gnkmh"]
+[ext_resource type="AudioStream" uid="uid://dfng0kfuli3vr" path="res://objects/player/sound-effects/player_hurt.ogg" id="9_xgwla"]
+[ext_resource type="AudioStream" uid="uid://d2f5c8q3tyrid" path="res://objects/player/sound-effects/player_death.ogg" id="10_bi5m7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
@@ -172,5 +174,11 @@ projectile_scene = ExtResource("4_jnjyq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
 shape = SubResource("RectangleShape2D_gnbxk")
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1048446267]
+stream = ExtResource("9_xgwla")
+
+[node name="DeathSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1185844863]
+stream = ExtResource("10_bi5m7")
 
 [connection signal="hit_by_something" from="PlayerHurtbox" to="." method="_on_hit"]
