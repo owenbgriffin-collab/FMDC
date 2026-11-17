@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://objects/player/player.gd" id="1_ykyjo"]
 [ext_resource type="Texture2D" uid="uid://b88ocobiyuc5q" path="res://objects/player/sprites/walk_anim1.png" id="2_gnkmh"]
 [ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://objects/player/sprites/walk_anim2.png" id="2_m4kly"]
+[ext_resource type="Script" uid="uid://crjc02867xlly" path="res://objects/player/input_reader.gd" id="2_psowp"]
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player/attack.gd" id="3_uxov2"]
-[ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://objects/player/item.gdshader" id="3_xkryw"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player/projectile.tscn" id="4_jnjyq"]
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
@@ -15,8 +15,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wqkn"]
-shader = ExtResource("3_xkryw")
 [sub_resource type="Animation" id="Animation_xkryw"]
 length = 0.001
 tracks/0/type = "value"
@@ -151,6 +149,10 @@ motion_mode = 1
 script = ExtResource("1_ykyjo")
 health_bar = NodePath("Camera2D/ProgressBar")
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
+
+[node name="InputReader" type="Node" parent="." unique_id=681356039]
+unique_name_in_owner = true
+script = ExtResource("2_psowp")
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1011905256]
 shape = SubResource("RectangleShape2D_8lgx1")
