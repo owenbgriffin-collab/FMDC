@@ -1,6 +1,7 @@
 class_name AttackState 
 extends RefCounted
 
+@export var attack_time := 0.5 # Seconds pause after attack
 var _player: CharacterBody2D
 
 
@@ -13,7 +14,8 @@ func on_enter():
 
 
 func _attack():
+	_player.velocity.x = 0
+	_player.velocity.y = 0
 	_player.player_attack.on_enter()
-	# TODO figure out what should happen between attacking
-	# and returning to locomotion.
+	await _player.get_tree().create_timer(attack_time).timeout
 	_player._state = LocomotionState.new(_player)
