@@ -6,6 +6,7 @@ const _HIT_COLOR := Color("a90000ff")
 const _HEALTHY_COLOR := Color("ffffff")
 
 var _player: CharacterBody2D
+var _hit_sound_player: AudioStreamPlayer2D
 
 
 func _init(player: CharacterBody2D) -> void:
@@ -13,13 +14,14 @@ func _init(player: CharacterBody2D) -> void:
 
 
 func on_enter():
-	print(_player.health)
+	_hit_sound_player = _player.hit_sound_player
 	_apply_hit()
 
 
 func _apply_hit():
 	_player.modulate = _HIT_COLOR
 	_player.velocity = Vector2.ZERO
+	_hit_sound_player.play()
 	await _player.get_tree().create_timer(_TIME_TO_WAIT).timeout
 	_end_hit()
 

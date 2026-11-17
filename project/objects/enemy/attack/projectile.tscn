@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b8eer18kvyvo" path="res://objects/enemy/attack/projectile.gd" id="1_jv1hg"]
 [ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://objects/enemy/attack/arrow.png" id="2_ln8bs"]
 [ext_resource type="PackedScene" uid="uid://3wru0pptn7ap" path="res://objects/enemy/attack/hitbox.tscn" id="3_4ef2x"]
-[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage.gd" id="4_7ftxr"]
+[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage_resource.gd" id="4_7ftxr"]
 
 [sub_resource type="Resource" id="Resource_v5k2y"]
 script = ExtResource("4_7ftxr")

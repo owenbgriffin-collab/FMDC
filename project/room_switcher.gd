@@ -44,6 +44,9 @@ func _spawn_new_room(room_resource: RoomResource) -> void:
 	_current_room = new_room
 	add_child(new_room)
 
+	for zone in _get_all_room_transition_zones():
+		zone.entered.connect(switch_to_room)
+
 
 func _despawn_current_room() -> void:
 	if not _current_room:
@@ -88,7 +91,7 @@ func _get_all_children_recursively(node: Node = self) -> Array:
 	return all_children
 
 
-func _get_all_room_transition_zones() -> Array:
+func _get_all_room_transition_zones() -> Array[RoomTransitionZone]:
 	var children = _get_all_children_recursively()
 	var zones := []
 	for zone in children:

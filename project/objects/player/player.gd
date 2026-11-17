@@ -11,6 +11,7 @@ signal been_hit(damage_amount: float)
 
 @export_category("Health")
 @export var health: int = 3
+@export var health_bar: ProgressBar
 
 @export var strength := 50
 
@@ -21,12 +22,16 @@ var _state = RefCounted.new:
 			_state.on_enter()
 
 @onready var player_attack = $PlayerAttack
+@onready var win = $Camera2D/WinScreen
+@onready var hit_sound_player = $HitSoundPlayer
+@onready var death_sound_player = $DeathSoundPlayer
 
 
-## State setting moved to ready to ensure that 
+## State setting moved to ready to ensure that
 ## been_hit is connected in starting LocomotionState.
 func _ready() -> void:
 	_state = LocomotionState.new(self)
+	win.visible = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -43,5 +48,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Only states capible of taking damage will recognize damage.
 ## Roll, hurt, and death will not detect signal.
-func _on_hit(damage_amount: float) -> void:
+func _on_hit(damage_amount: int) -> void:
 	been_hit.emit(damage_amount)
+	if health_bar:
+		health_bar.value = health
