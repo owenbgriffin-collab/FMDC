@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b5v4m7rmjnn08" path="res://main_scenes/gameplay_controller/game.tscn" id="2_cp7gx"]
 [ext_resource type="PackedScene" uid="uid://df0kux77cvg6u" path="res://main_scenes/title_screen/title_screen.tscn" id="2_dd4ha"]
 [ext_resource type="PackedScene" uid="uid://dihmai6gc1fb6" path="res://main_scenes/credits/credits.tscn" id="4_cp7gx"]
-[ext_resource type="AudioStream" uid="uid://do6mtj2aqsf2d" path="res://music/dungeon_theme.wav" id="5_nclek"]
+[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://music/dungeon_theme.ogg" id="5_qs8bg"]
 
 [node name="Controller" type="Control" unique_id=1067537076]
 layout_mode = 3
@@ -20,7 +20,7 @@ unique_name_in_owner = true
 visible = false
 
 [node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1241037767]
-stream = ExtResource("5_nclek")
+stream = ExtResource("5_qs8bg")
 volume_db = -10.0
 autoplay = true
 max_distance = 10000.0
