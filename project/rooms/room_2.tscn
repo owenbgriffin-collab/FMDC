@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b20c20d2774mq" path="res://objects/bookshelf/bookshelf.tscn" id="5_qgqlj"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="6_1kamh"]
 [ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://objects/enemy/sound_effects/enemy_death.wav" id="8_6k83b"]
+[ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://rooms/win_area.tscn" id="9_t3ehk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(249, 162)
@@ -21,6 +22,7 @@ texture_region_size = Vector2i(48, 48)
 [sub_resource type="TileSet" id="TileSet_1kamh"]
 tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 3
 sources/1 = SubResource("TileSetAtlasSource_qgqlj")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_e3hkc"]
@@ -184,3 +186,7 @@ position = Vector2(-304, -232)
 
 [node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=276983737]
 stream = ExtResource("8_6k83b")
+
+[node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("9_t3ehk")]
+position = Vector2(264, 553)
+collision_mask = 2

@@ -8,6 +8,7 @@ var _player: Player
 
 func _ready():
 	room_switcher.player_spawned.connect(_on_player_spawned)
+	room_switcher.win.connect(_on_win)
 
 
 func _on_player_spawned(player: Node2D) :

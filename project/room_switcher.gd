@@ -3,6 +3,7 @@ class_name RoomSwitcher
 extends Node2D
 
 signal player_spawned(player: Node2D)
+signal win
 
 const PLAYER_DEFAULT_SPAWN_LOCATION := Vector2(-500, 500)
 
@@ -50,6 +51,9 @@ func _spawn_new_room(room_resource: RoomResource) -> void:
 
 	for zone in _get_all_room_transition_zones():
 		zone.entered.connect(switch_to_room)
+	
+	if _current_room.has_node("WinArea"):
+		_current_room.get_node("WinArea").win.connect(_on_win)
 
 
 func _despawn_current_room() -> void:
@@ -112,3 +116,7 @@ func _get_first_zone_with_id(id: String) -> RoomTransitionZone:
 		if zone.id == id:
 			return zone
 	return null
+
+
+func _on_win():
+	win.emit()

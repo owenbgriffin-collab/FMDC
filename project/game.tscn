@@ -26,5 +26,6 @@ _player_scene = ExtResource("1_80nbo")
 
 [node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1504993213]
 stream = ExtResource("5_7jktm")
-volume_db = -20.0
+volume_db = -10.0
 autoplay = true
+max_distance = 10000.0
