@@ -1,5 +1,5 @@
 /project/.idea
 /.idea
 
-/build/*/*
-!/build/*/.gitkeep
+/export/*/*
+!/export/*/.gitkeep
