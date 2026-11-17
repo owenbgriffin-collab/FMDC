@@ -26,6 +26,8 @@ var state := RefCounted.new():
 @onready var _sprite: Sprite2D = %Sprite
 @onready var _sprite_on_fire: Sprite2D = %SpriteOnFire
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
+@onready var animation_player: AnimationPlayer = %Sprite/AnimationPlayer
+
 
 
 func _ready() -> void:
@@ -35,6 +37,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	animation_player.play("walk")
 	move_and_slide()
 
 

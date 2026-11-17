@@ -7,12 +7,51 @@
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://objects/enemy/player_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/attack/projectile.tscn" id="4_c38me"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/attack/attack.gd" id="4_ecd4o"]
+[ext_resource type="Texture2D" uid="uid://cis27ispwssmn" path="res://objects/enemy/sprites/slime_sprite2.png" id="4_n3yu5"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://objects/enemy/hurtbox.tscn" id="6_gnbxk"]
 [ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://objects/enemy/sound_effects/enemy_shoot.wav" id="7_5umcj"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://objects/enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 31)
+
+[sub_resource type="Animation" id="Animation_ph7lu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gnbxk")]
+}
+
+[sub_resource type="Animation" id="Animation_n8k0w"]
+resource_name = "walk"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_gnbxk"), ExtResource("4_n3yu5")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srcs2"]
+_data = {
+&"RESET": SubResource("Animation_ph7lu"),
+&"walk": SubResource("Animation_n8k0w")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(50, 29.5)
@@ -40,6 +79,9 @@ unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("2_gnbxk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=43763183]
+libraries/ = SubResource("AnimationLibrary_srcs2")
 
 [node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
 unique_name_in_owner = true
