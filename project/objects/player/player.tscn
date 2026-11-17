@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://objects/player/hurtbox.tscn" id="5_gnkmh"]
-[ext_resource type="AudioStream" uid="uid://dfng0kfuli3vr" path="res://objects/player/sound_effects/player_hurt.ogg" id="9_xgwla"]
-[ext_resource type="AudioStream" uid="uid://d2f5c8q3tyrid" path="res://objects/player/sound_effects/player_death.ogg" id="10_bi5m7"]
+[ext_resource type="AudioStream" uid="uid://cw0l8a7n72amk" path="res://objects/player/sound_effects/player_hurt.wav" id="10_psowp"]
+[ext_resource type="AudioStream" uid="uid://c0dub4wr2aljr" path="res://objects/player/sound_effects/player_death.wav" id="11_45urx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
@@ -183,11 +183,11 @@ shape = SubResource("RectangleShape2D_gnbxk")
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1048446267]
 unique_name_in_owner = true
-stream = ExtResource("9_xgwla")
+stream = ExtResource("10_psowp")
 
 [node name="DeathSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1185844863]
 unique_name_in_owner = true
-stream = ExtResource("10_bi5m7")
+stream = ExtResource("11_45urx")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=118549237]
 
