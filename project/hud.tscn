@@ -168,4 +168,5 @@ offset_bottom = -117.224
 [connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="HelpWindow/CloseHelpButton" to="." method="_on_close_help_button_pressed"]
 [connection signal="pressed" from="LoseScreen/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="LoseScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="WinScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

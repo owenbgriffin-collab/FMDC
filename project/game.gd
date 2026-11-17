@@ -1,5 +1,7 @@
 extends Node2D
 
+signal quit
+
 var _player: Player
 
 @onready var room_switcher := $RoomSwitcher
@@ -9,6 +11,7 @@ var _player: Player
 func _ready():
 	room_switcher.player_spawned.connect(_on_player_spawned)
 	room_switcher.win.connect(_on_win)
+	hud.quit.connect(_on_quit)
 
 
 func _on_player_spawned(player: Node2D) :
@@ -27,3 +30,11 @@ func _on_win():
 
 func _on_retry():
 	get_tree().reload_current_scene()
+
+
+func _on_hud_retry() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_quit():
+	quit.emit()

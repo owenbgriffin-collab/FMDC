@@ -1,6 +1,7 @@
 extends Control
 
 signal retry
+signal quit
 
 @onready var controls := $HelpWindow
 @onready var lose := $LoseScreen
@@ -32,7 +33,7 @@ func show_win():
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	quit.emit()
 
 
 func _on_retry_pressed() -> void:
