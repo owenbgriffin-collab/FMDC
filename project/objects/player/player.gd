@@ -13,6 +13,8 @@ signal been_hit(damage_amount: float)
 @export var health: int = 2
 @export var health_bar: ProgressBar
 
+@export var strength := 50
+
 var _state = RefCounted.new:
 	set(value):
 		_state = value
@@ -21,6 +23,8 @@ var _state = RefCounted.new:
 
 @onready var player_attack = $PlayerAttack
 @onready var win = $Camera2D/WinScreen
+@onready var hit_sound_player = $HitSoundPlayer
+@onready var death_sound_player = $DeathSoundPlayer
 
 
 ## State setting moved to ready to ensure that
@@ -34,6 +38,12 @@ func _physics_process(_delta: float) -> void:
 	if _state.has_method("process"):
 		_state.process(_delta)
 	move_and_slide()
+	
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var body := collision.get_collider()
+		if body is RigidBody2D:
+			body.apply_central_impulse(-collision.get_normal() * strength)
 
 
 ## Only states capible of taking damage will recognize damage.

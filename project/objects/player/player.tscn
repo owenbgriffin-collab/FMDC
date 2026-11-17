@@ -1,17 +1,146 @@
 [gd_scene format=3 uid="uid://c7myx32h4ufoj"]
 
 [ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://objects/player/player.gd" id="1_ykyjo"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_uxov2"]
+[ext_resource type="Texture2D" uid="uid://b88ocobiyuc5q" path="res://objects/player/sprites/walk_anim1.png" id="2_gnkmh"]
+[ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://objects/player/sprites/walk_anim2.png" id="2_m4kly"]
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player/attack.gd" id="3_uxov2"]
 [ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://objects/player/item.gdshader" id="3_xkryw"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player/projectile.tscn" id="4_jnjyq"]
+[ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
+[ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://objects/player/hurtbox.tscn" id="5_gnkmh"]
+[ext_resource type="AudioStream" uid="uid://dfng0kfuli3vr" path="res://objects/player/sound-effects/player_hurt.ogg" id="9_xgwla"]
+[ext_resource type="AudioStream" uid="uid://d2f5c8q3tyrid" path="res://objects/player/sound-effects/player_death.ogg" id="10_bi5m7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0wqkn"]
 shader = ExtResource("3_xkryw")
+[sub_resource type="Animation" id="Animation_xkryw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_m4kly")]
+}
+
+[sub_resource type="Animation" id="Animation_psowp"]
+resource_name = "walk_b"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_m4kly")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(3, 3), Vector2(-3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_ow0dq"]
+resource_name = "walk_f"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(3, 3), Vector2(-3, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gnkmh")]
+}
+
+[sub_resource type="Animation" id="Animation_45urx"]
+resource_name = "walk_s"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("4_xgwla"), ExtResource("5_bi5m7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(3, 3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m4kly"]
+_data = {
+&"RESET": SubResource("Animation_xkryw"),
+&"walk_b": SubResource("Animation_psowp"),
+&"walk_f": SubResource("Animation_ow0dq"),
+&"walk_s": SubResource("Animation_45urx")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnbxk"]
 size = Vector2(56, 56)
@@ -26,11 +155,19 @@ metadata/_custom_type_script = "uid://ddyfko7nmftln"
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1744524239]
-scale = Vector2(0.45312497, 0.45312497)
-texture = ExtResource("2_uxov2")
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_m4kly")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=534022132]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_m4kly")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1583835789]
-position_smoothing_enabled = true
+limit_left = -800
+limit_top = -800
+limit_right = 800
+limit_bottom = 800
 
 [node name="WinScreen" type="ColorRect" parent="Camera2D" unique_id=1414564361]
 anchors_preset = 8
@@ -163,5 +300,11 @@ projectile_scene = ExtResource("4_jnjyq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
 shape = SubResource("RectangleShape2D_gnbxk")
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1048446267]
+stream = ExtResource("9_xgwla")
+
+[node name="DeathSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1185844863]
+stream = ExtResource("10_bi5m7")
 
 [connection signal="hit_by_something" from="PlayerHurtbox" to="." method="_on_hit"]

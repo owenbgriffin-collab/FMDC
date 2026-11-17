@@ -22,6 +22,9 @@ DebugMenu="*uid://cggqb75a8w8r"
 
 [display]
 
+window/size/viewport_width=640
+window/size/viewport_height=576
+window/size/resizable=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
@@ -35,6 +38,7 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", 
 folder_colors={
 "res://addons/": "gray",
 "res://modules/": "teal",
+"res://music/": "orange",
 "res://objects/": "yellow",
 "res://rooms/": "red"
 }

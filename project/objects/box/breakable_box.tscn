@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://bi7ivg7palr6a"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_jlmfc"]
-[ext_resource type="Script" uid="uid://c2v8dddj33odk" path="res://objects/breakable_box.gd" id="1_reviw"]
+[ext_resource type="Script" uid="uid://c2v8dddj33odk" path="res://objects/box/breakable_box.gd" id="1_reviw"]
+[ext_resource type="Texture2D" uid="uid://bsb1000gr2u5o" path="res://objects/box/box.png" id="2_byyig"]
 [ext_resource type="PackedScene" uid="uid://5hqk2td5vnl6" path="res://modules/hurtbox.tscn" id="2_reviw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kc0ek"]
 size = Vector2(38, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_og2yv"]
-size = Vector2(38, 38)
+size = Vector2(72, 72)
 
 [node name="BreakableBox" type="Node2D" unique_id=273349378]
 script = ExtResource("1_reviw")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1427450423]
-modulate = Color(0.9513579, 0.64012516, 0, 1)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_jlmfc")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1427450423]
+texture_filter = 1
+scale = Vector2(8, 8)
+texture = ExtResource("2_byyig")
 
 [node name="Hurtbox" parent="." unique_id=1049874577 instance=ExtResource("2_reviw")]
 visible = false
