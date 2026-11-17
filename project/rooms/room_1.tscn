@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://objects/spike.tscn" id="4_h00nm"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://rooms/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://rooms/room_2.tres" id="6_ttp18"]
+[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://objects/enemy/sound_effects/enemy_death.wav" id="8_f0357"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ttp18"]
 texture = ExtResource("1_2otyv")
@@ -138,13 +139,13 @@ modulate = Color(0.20080861, 0.20080861, 0.20080861, 1)
 position = Vector2(120, 192)
 rotation = 3.1415927
 
-[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos", "enter_pos") instance=ExtResource("5_1j48i")]
+[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("enter_pos", "emerge_pos") instance=ExtResource("5_1j48i")]
 position = Vector2(620, -260)
-id = "east"
-emerge_pos = NodePath("EmergePos")
 _room_to_move_to = ExtResource("6_ttp18")
 _id_to_move_to = "west"
 enter_pos = NodePath("EnterPos")
+id = "east"
+emerge_pos = NodePath("EmergePos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=83945490]
 position = Vector2(93.5, -3)
@@ -163,3 +164,6 @@ position = Vector2(-538, -587)
 
 [node name="Enemy2" parent="Enemies" unique_id=866390931 instance=ExtResource("2_j6sld")]
 position = Vector2(492, 431)
+
+[node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1101931594]
+stream = ExtResource("8_f0357")

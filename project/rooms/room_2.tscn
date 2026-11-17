@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://objects/box/breakable_box.tscn" id="4_13qvk"]
 [ext_resource type="PackedScene" uid="uid://b20c20d2774mq" path="res://objects/bookshelf/bookshelf.tscn" id="5_qgqlj"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://objects/enemy/enemy.tscn" id="6_1kamh"]
+[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://objects/enemy/sound_effects/enemy_death.wav" id="8_6k83b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(249, 162)
@@ -104,13 +105,13 @@ offset_right = 2544.0
 offset_bottom = 576.0
 color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 
-[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos", "enter_pos") instance=ExtResource("2_wuvbf")]
+[node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("enter_pos", "emerge_pos") instance=ExtResource("2_wuvbf")]
 position = Vector2(-601, 407)
-id = "west"
-emerge_pos = NodePath("EmergePos")
 _room_to_move_to = ExtResource("3_bylct")
 _id_to_move_to = "east"
 enter_pos = NodePath("EnterPos")
+id = "west"
+emerge_pos = NodePath("EmergePos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=589704229]
 position = Vector2(-100.5, 0)
@@ -180,3 +181,6 @@ position = Vector2(360, 0)
 
 [node name="Enemy3" parent="Enemies" unique_id=188163232 instance=ExtResource("6_1kamh")]
 position = Vector2(-304, -232)
+
+[node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=276983737]
+stream = ExtResource("8_6k83b")

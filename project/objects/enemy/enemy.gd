@@ -2,21 +2,21 @@
 class_name Enemy
 extends CharacterBody2D
 
-@export_category("Healht")
-@export var _health: float = 3.0
-@export var health_bar: ProgressBar
+signal died
 
-
-func _ready():
-	health_bar.visible = false
-signal projectile_fired(
-		projectile: Node2D, 
-		location: Vector2, 
-		fire_angle: float)
+const FIRE_TIME := 0.25 # seconds on fire
 
 @export_category("Health")
 @export var _health: float = 3.0
 @export var health_bar: ProgressBar
+
+@onready var _hit_sound_player := $HitSoundPlayer
+
+
+signal projectile_fired(
+		projectile: Node2D, 
+		location: Vector2, 
+		fire_angle: float)
 
 @export_category("Movement")
 @export var wander_speed: float = 50.0
@@ -32,9 +32,12 @@ var _state = RefCounted.new:
 @onready var movement_timer := $MovementTimer
 @onready var enemy_attack := $EnemyAttack
 @onready var player_detector := $PlayerDetector
+@onready var sprite := $Sprite
+@onready var sprite_on_fire := $SpriteOnFire
 
 
 func _ready() -> void:
+	health_bar.visible = false
 	_state = WanderState.new(self)
 	enemy_attack.projectile_fired.connect(_on_projectile_fired)
 	health_bar.visible = false
@@ -47,12 +50,18 @@ func _physics_process(_delta: float) -> void:
 func _on_hit(damage_amount: float) -> void:
 	_health -= damage_amount
 	health_bar.visible = true
+	_hit_sound_player.play()
 	if health_bar:
 		health_bar.value = _health
 	if _health <= 0:
-		_health -= damage_amount
-		if _health <= 0.0:
+			died.emit()
 			queue_free()
+	else:
+		sprite.hide()
+		sprite_on_fire.show()
+		await get_tree().create_timer(FIRE_TIME).timeout
+		sprite.show()
+		sprite_on_fire.hide()
 
 
 ## Godot does not see the timer being used in the wander state.

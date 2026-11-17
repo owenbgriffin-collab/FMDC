@@ -1,31 +1,47 @@
 [gd_scene format=3 uid="uid://bm5qw3nrjpinp"]
 
 [ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://objects/enemy/enemy.gd" id="1_esv4w"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_c38me"]
+[ext_resource type="Texture2D" uid="uid://cireymtn48vt8" path="res://objects/enemy/sprites/slime_sprite.png" id="2_gnbxk"]
+[ext_resource type="Texture2D" uid="uid://de4i3lwillv67" path="res://objects/enemy/sprites/slime_sprite_on_fire.png" id="3_ecd4o"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://objects/enemy/player_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/attack/projectile.tscn" id="4_c38me"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/attack/attack.gd" id="4_ecd4o"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://objects/enemy/hurtbox.tscn" id="6_gnbxk"]
+[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://objects/enemy/sound_effects/enemy_shoot.wav" id="7_5umcj"]
+[ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://objects/enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
-size = Vector2(58, 58)
+size = Vector2(52, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
-size = Vector2(50, 50)
+size = Vector2(50, 29.5)
+
+[sub_resource type="SystemFont" id="SystemFont_5umcj"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="Theme" id="Theme_2ghy8"]
+default_font = SubResource("SystemFont_5umcj")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("health_bar") groups=["enemies"]]
 collision_layer = 0
 script = ExtResource("1_esv4w")
-health_bar = NodePath("CanvasLayer/EnemyHealth")
+health_bar = NodePath("EnemyHealth")
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
+position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(0.45312497, 0.45312497)
-texture = ExtResource("2_c38me")
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_gnbxk")
+
+[node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
+visible = false
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("3_ecd4o")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 visible = false
@@ -35,24 +51,35 @@ script = ExtResource("4_ecd4o")
 projectile_scene = ExtResource("4_c38me")
 player_detector = NodePath("../PlayerDetector")
 
+[node name="ShootSoundPlayer" type="AudioStreamPlayer2D" parent="EnemyAttack" unique_id=89395741]
+stream = ExtResource("7_5umcj")
+
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
+position = Vector2(0, 9.75)
 shape = SubResource("RectangleShape2D_x31un")
+
+[node name="EnemyHealth" type="ProgressBar" parent="." unique_id=359505060]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -37.0
+offset_top = -42.0
+offset_right = 38.0
+offset_bottom = -15.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_2ghy8")
+max_value = 3.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=48066885]
 
-[node name="EnemyHealth" type="ProgressBar" parent="CanvasLayer" unique_id=359505060]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 27.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-max_value = 3.0
-
-[connection signal="timeout" from="EnemyAttack/AttackTimer" to="EnemyAttack" method="_on_attack_timer_timeout"]
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 autostart = true
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=880562590]
+stream = ExtResource("8_2ghy8")
 
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]

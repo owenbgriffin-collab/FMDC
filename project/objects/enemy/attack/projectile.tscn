@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8ctk6dq5i1cj"]
 
 [ext_resource type="Script" uid="uid://b8eer18kvyvo" path="res://objects/enemy/attack/projectile.gd" id="1_jv1hg"]
-[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://objects/enemy/attack/arrow.png" id="2_ln8bs"]
+[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://objects/enemy/attack/projectile.png" id="2_ln8bs"]
 [ext_resource type="PackedScene" uid="uid://3wru0pptn7ap" path="res://objects/enemy/attack/hitbox.tscn" id="3_4ef2x"]
 [ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://modules/damage_resource.gd" id="4_7ftxr"]
 
@@ -9,15 +9,15 @@
 script = ExtResource("4_7ftxr")
 metadata/_custom_type_script = "uid://dvpqyqkae61xo"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
-size = Vector2(40, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gnbxk"]
+radius = 8.0
 
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 script = ExtResource("1_jv1hg")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=140910669]
 texture_filter = 1
-scale = Vector2(5, 5)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_ln8bs")
 
 [node name="LifeTimer" type="Timer" parent="." unique_id=1013301800]
@@ -28,7 +28,7 @@ autostart = true
 damage = SubResource("Resource_v5k2y")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyHitbox" unique_id=1066110045]
-shape = SubResource("RectangleShape2D_x31un")
+shape = SubResource("CircleShape2D_gnbxk")
 
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
 [connection signal="hit_something" from="EnemyHitbox" to="." method="_on_hit_something"]
