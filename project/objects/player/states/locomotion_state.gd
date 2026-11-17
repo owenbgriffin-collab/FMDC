@@ -3,11 +3,13 @@ extends RefCounted
 
 var _player: CharacterBody2D
 var _animation: AnimationPlayer
+var input_reader: InputReader
 
 
 func _init(player: CharacterBody2D) -> void:
 	_player = player
 	_animation = _player.get_node("Sprite/AnimationPlayer")
+	input_reader = _player.get_node("InputReader")
 
 
 func on_enter():
@@ -15,17 +17,16 @@ func on_enter():
 
 
 func process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attack"):
+	if input_reader.get_attack_input():
 		_player._state = AttackState.new(_player)
 		return
 	
-	if Input.is_action_just_pressed("roll"):
+
+	if input_reader.get_roll_input():
 		_player._state = RollingState.new(_player)
 		return
-	
-	var direction := Input \
-			.get_vector("move_left", "move_right", "move_up", "move_down") \
-			.normalized()
+
+	var direction := input_reader.get_walk_direction()
 	if direction:
 		_player.velocity = direction * _player.speed
 	else:
@@ -39,11 +40,10 @@ func process(_delta: float) -> void:
 		_animation.play("walk_s")
 		if _player.velocity.x > 0:
 			_player.get_node("Sprite").flip_h = true
-		elif _player.velocity.x < 0 :
+		elif _player.velocity.x < 0:
 			_player.get_node("Sprite").flip_h = false
 	else:
 		_animation.pause()
-		
 
 
 func on_been_hit(damage_amount: float):

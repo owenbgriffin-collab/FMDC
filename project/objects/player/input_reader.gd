@@ -1,0 +1,15 @@
+class_name InputReader extends Node
+
+# Advanced things, like input buffering and mixed input handling can be handled here.
+
+
+func get_walk_direction() -> Vector2:
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down").normalized()
+
+
+func get_attack_input() -> bool:
+	return Input.is_action_just_pressed("attack")
+
+
+func get_roll_input() -> bool:
+	return Input.is_action_just_pressed("roll")
