@@ -2,6 +2,13 @@
 class_name Enemy
 extends CharacterBody2D
 
+@export_category("Healht")
+@export var _health: float = 3.0
+@export var health_bar: ProgressBar
+
+
+func _ready():
+	health_bar.visible = false
 signal projectile_fired(
 		projectile: Node2D, 
 		location: Vector2, 
