@@ -13,9 +13,10 @@ size = Vector2(58, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(50, 50)
 
-[node name="Enemy" type="CharacterBody2D" unique_id=866390931]
+[node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("health_bar") groups=["enemies"]]
 collision_layer = 0
 script = ExtResource("1_esv4w")
+health_bar = NodePath("CanvasLayer/EnemyHealth")
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
@@ -39,6 +40,17 @@ player_detector = NodePath("../PlayerDetector")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
 shape = SubResource("RectangleShape2D_x31un")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=48066885]
+
+[node name="EnemyHealth" type="ProgressBar" parent="CanvasLayer" unique_id=359505060]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+max_value = 3.0
+
+[connection signal="timeout" from="EnemyAttack/AttackTimer" to="EnemyAttack" method="_on_attack_timer_timeout"]
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 autostart = true
 

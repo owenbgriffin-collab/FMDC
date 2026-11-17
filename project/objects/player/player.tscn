@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b88ocobiyuc5q" path="res://objects/player/sprites/walk_anim1.png" id="2_gnkmh"]
 [ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://objects/player/sprites/walk_anim2.png" id="2_m4kly"]
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://objects/player/attack.gd" id="3_uxov2"]
+[ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://objects/player/item.gdshader" id="3_xkryw"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://objects/player/projectile.tscn" id="4_jnjyq"]
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://objects/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://objects/player/sprites/walk_anim4.png" id="5_bi5m7"]
@@ -14,6 +15,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wqkn"]
+shader = ExtResource("3_xkryw")
 [sub_resource type="Animation" id="Animation_xkryw"]
 length = 0.001
 tracks/0/type = "value"
@@ -165,6 +168,129 @@ limit_left = -800
 limit_top = -800
 limit_right = 800
 limit_bottom = 800
+
+[node name="WinScreen" type="ColorRect" parent="Camera2D" unique_id=1414564361]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/WinScreen" unique_id=1980113923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -46.5
+offset_right = 44.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Camera2D/WinScreen/VBoxContainer" unique_id=781702413]
+layout_mode = 2
+text = "YOU WIN!"
+
+[node name="Retry" type="Button" parent="Camera2D/WinScreen/VBoxContainer" unique_id=383502349]
+layout_mode = 2
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="Camera2D/WinScreen/VBoxContainer" unique_id=1047650375]
+layout_mode = 2
+text = "Quit"
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=1961510977]
+offset_left = -740.0
+offset_top = 146.0
+offset_right = 741.0
+offset_bottom = 442.0
+color = Color(0.3799868, 0.58437884, 0.22312774, 1)
+
+[node name="Item1" type="ColorRect" parent="Camera2D/ColorRect" unique_id=180092422]
+material = SubResource("ShaderMaterial_0wqkn")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.88600004
+anchor_bottom = 0.869
+offset_left = 230.0
+offset_top = 51.0
+offset_right = -995.166
+offset_bottom = -117.224
+
+[node name="Item2" type="ColorRect" parent="Camera2D/ColorRect" unique_id=2130010561]
+material = SubResource("ShaderMaterial_0wqkn")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.88600004
+anchor_bottom = 0.869
+offset_left = 362.0
+offset_top = 51.0
+offset_right = -863.166
+offset_bottom = -117.224
+
+[node name="Item3" type="ColorRect" parent="Camera2D/ColorRect" unique_id=522507603]
+material = SubResource("ShaderMaterial_0wqkn")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.88600004
+anchor_bottom = 0.869
+offset_left = 504.0
+offset_top = 51.0
+offset_right = -721.166
+offset_bottom = -117.224
+
+[node name="Label" type="Label" parent="Camera2D/ColorRect" unique_id=198460757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 325.0
+offset_top = 54.0
+offset_right = -1116.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "+
+"
+
+[node name="Label2" type="Label" parent="Camera2D/ColorRect" unique_id=803807655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 457.0
+offset_top = 54.0
+offset_right = -984.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "=
+"
+
+[node name="ProgressBar" type="ProgressBar" parent="Camera2D/ColorRect" unique_id=1228586007]
+layout_mode = 0
+offset_left = 936.0
+offset_top = 87.0
+offset_right = 1193.0
+offset_bottom = 114.0
+max_value = 3.0
+value = 3.0
+
+[node name="Label3" type="Label" parent="Camera2D/ColorRect" unique_id=439617592]
+layout_mode = 0
+offset_left = 936.0
+offset_top = 57.0
+offset_right = 1045.0
+offset_bottom = 80.0
+text = "Player Health:"
 
 [node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573]
 script = ExtResource("3_uxov2")

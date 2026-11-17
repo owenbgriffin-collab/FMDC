@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b7w4oons8lhcf"]
+
+[ext_resource type="Script" uid="uid://bttq7ad3x4f8t" path="res://hud.gd" id="1_37p78"]
+
+[node name="Hud" type="Control" unique_id=1193888292]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_37p78")
+
+[node name="HelpButton" type="Button" parent="." unique_id=1763923603]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 100.0
+grow_vertical = 0
+text = "How to play"
+
+[node name="Window" type="Window" parent="." unique_id=289728034]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(239, 100)
+
+[node name="Label" type="Label" parent="Window" unique_id=578121335]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "- WASD or arrow keys to move
+- Aim & fire with mouse"
+
+[node name="WinScreen" type="ColorRect" parent="." unique_id=1225876517]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinScreen" unique_id=1760692445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -46.5
+offset_right = 44.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="WinScreen/VBoxContainer" unique_id=969712045]
+layout_mode = 2
+text = "YOU WIN!"
+
+[node name="Retry" type="Button" parent="WinScreen/VBoxContainer" unique_id=1291516200]
+layout_mode = 2
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="WinScreen/VBoxContainer" unique_id=1383213600]
+layout_mode = 2
+text = "Quit"
+
+[node name="LoseScreen" type="ColorRect" parent="." unique_id=1228534021]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoseScreen" unique_id=1007547397]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -46.5
+offset_right = 44.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LoseScreen/VBoxContainer" unique_id=240978155]
+layout_mode = 2
+text = "YOU LOSE!"
+
+[node name="Retry" type="Button" parent="LoseScreen/VBoxContainer" unique_id=1422704975]
+layout_mode = 2
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="LoseScreen/VBoxContainer" unique_id=1228860561]
+layout_mode = 2
+text = "Quit"
+
+[node name="Timer" type="Timer" parent="." unique_id=2108952936]
+wait_time = 10.0
+autostart = true
+
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]
+[connection signal="pressed" from="WinScreen/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="WinScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
