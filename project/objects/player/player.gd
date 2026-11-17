@@ -18,7 +18,7 @@ const seconds_wait_after_death = 1.0
 
 @export var strength := 50
 
-var _state = RefCounted.new:
+var _state = RefCounted.new():
 	set(value):
 		_state = value
 		if _state.has_method("on_enter"):

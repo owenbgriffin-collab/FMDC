@@ -23,7 +23,7 @@ signal projectile_fired(
 @export var chase_speed: float = 150.0
 
 
-var _state = RefCounted.new:
+var _state = RefCounted.new():
 	set(value):
 		_state = value
 		if _state.has_method("on_enter"):
