@@ -15,3 +15,7 @@ func _on_life_timer_timeout() -> void:
 
 func _on_hit_something() -> void:
 	queue_free()
+
+
+func _on_terrain_collider_body_entered(_body: Node2D) -> void:
+	queue_free()

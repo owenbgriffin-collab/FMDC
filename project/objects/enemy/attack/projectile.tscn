@@ -12,6 +12,9 @@ metadata/_custom_type_script = "uid://dvpqyqkae61xo"
 [sub_resource type="CircleShape2D" id="CircleShape2D_gnbxk"]
 radius = 8.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x31un"]
+radius = 8.0
+
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 script = ExtResource("1_jv1hg")
 
@@ -30,5 +33,12 @@ damage = SubResource("Resource_v5k2y")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyHitbox" unique_id=1066110045]
 shape = SubResource("CircleShape2D_gnbxk")
 
+[node name="TerrainCollider" type="Area2D" parent="." unique_id=1745308768]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainCollider" unique_id=699224092]
+shape = SubResource("CircleShape2D_x31un")
+
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
 [connection signal="hit_something" from="EnemyHitbox" to="." method="_on_hit_something"]
+[connection signal="body_entered" from="TerrainCollider" to="." method="_on_terrain_collider_body_entered"]
