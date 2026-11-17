@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://5hqk2td5vnl6" path="res://modules/hurtbox.tscn" id="2_reviw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kc0ek"]
-size = Vector2(38, 38)
+size = Vector2(76, 76)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_og2yv"]
-size = Vector2(72, 72)
+size = Vector2(68, 68)
 
 [node name="BreakableBox" type="Node2D" unique_id=273349378]
 script = ExtResource("1_reviw")
@@ -22,7 +22,6 @@ scale = Vector2(8, 8)
 texture = ExtResource("2_byyig")
 
 [node name="Hurtbox" parent="." unique_id=1049874577 instance=ExtResource("2_reviw")]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1598112453]
 shape = SubResource("RectangleShape2D_kc0ek")
