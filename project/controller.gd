@@ -23,6 +23,12 @@ func _on_play():
 	_game.name = "Game"
 	add_child(_game)
 	_game.quit.connect(_on_quit)
+	_game.retry.connect(_on_retry)
+
+
+func _on_retry():
+	_game.queue_free()
+	_on_play()
 
 
 func _on_quit():
