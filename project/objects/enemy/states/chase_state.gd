@@ -12,7 +12,6 @@ func _init(enemy: CharacterBody2D) -> void:
 
 
 func on_enter():
-	print("Hunting")
 	_player_detector = _enemy.player_detector
 	_player_detector.player_not_detected.connect(_on_no_player_detected)
 

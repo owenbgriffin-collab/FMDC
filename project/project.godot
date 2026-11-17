@@ -40,7 +40,9 @@ folder_colors={
 "res://modules/": "teal",
 "res://music/": "orange",
 "res://objects/": "yellow",
-"res://rooms/": "red"
+"res://rooms/": "red",
+"res://shaders/": "pink",
+"res://ui/": "green"
 }
 
 [input]

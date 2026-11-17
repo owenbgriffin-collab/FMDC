@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df0kux77cvg6u"]
 
-[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://title_screen.svg" id="1_puy4s"]
-[ext_resource type="Script" uid="uid://p2js8x1igsnc" path="res://rooms/title_screen.gd" id="1_rgemh"]
+[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://main_scenes/title_screen/title_screen.svg" id="1_puy4s"]
+[ext_resource type="Script" uid="uid://p2js8x1igsnc" path="res://main_scenes/title_screen/title_screen.gd" id="1_rgemh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgemh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -63,7 +63,7 @@ offset_left = 187.0
 offset_top = 548.0
 offset_right = 461.0
 offset_bottom = 571.0
-text = "(C) Full Metal Games, 1992"
+text = "(C) Full Metal Games, 1999"
 label_settings = SubResource("LabelSettings_jk5xl")
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
