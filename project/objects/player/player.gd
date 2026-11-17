@@ -21,6 +21,8 @@ var _state = RefCounted.new:
 			_state.on_enter()
 
 @onready var player_attack = $PlayerAttack
+@onready var hit_sound_player = $HitSoundPlayer
+@onready var death_sound_player = $DeathSoundPlayer
 
 
 ## State setting moved to ready to ensure that 
