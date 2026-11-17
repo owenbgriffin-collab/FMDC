@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://objects/enemy/enemy.gd" id="1_esv4w"]
 [ext_resource type="Texture2D" uid="uid://cireymtn48vt8" path="res://objects/enemy/slime_sprite.png" id="2_gnbxk"]
+[ext_resource type="Texture2D" uid="uid://de4i3lwillv67" path="res://objects/enemy/slime_sprite_on_fire.png" id="3_ecd4o"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://objects/enemy/player_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://objects/enemy/attack/projectile.tscn" id="4_c38me"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://objects/enemy/attack/attack.gd" id="4_ecd4o"]
@@ -24,8 +25,15 @@ position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
+texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("2_gnbxk")
+
+[node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
+visible = false
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("3_ecd4o")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 visible = false
