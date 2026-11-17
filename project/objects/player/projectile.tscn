@@ -12,6 +12,8 @@ metadata/_custom_type_script = "uid://dvpqyqkae61xo"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(17, 17.5)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8lgx1"]
+
 [node name="PlayerAttackProjectile" type="Node2D" unique_id=1756090076]
 top_level = true
 z_index = 1
@@ -35,5 +37,11 @@ damage = SubResource("Resource_xkryw")
 position = Vector2(-3, -2.25)
 shape = SubResource("RectangleShape2D_x31un")
 
+[node name="TerrainCollider" type="Area2D" parent="." unique_id=537210896]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainCollider" unique_id=804898823]
+shape = SubResource("CircleShape2D_8lgx1")
+
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
 [connection signal="hit_something" from="PlayerHitbox" to="." method="_on_hit_something"]
+[connection signal="body_entered" from="TerrainCollider" to="." method="_on_terrain_collider_body_entered"]
