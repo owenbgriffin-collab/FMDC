@@ -10,7 +10,7 @@ signal been_hit(damage_amount: float)
 @export var rolling_duration := 0.5
 
 @export_category("Health")
-@export var health: int = 2
+@export var health: int = 3
 @export var health_bar: ProgressBar
 
 @export var strength := 50
@@ -50,8 +50,5 @@ func _physics_process(_delta: float) -> void:
 ## Roll, hurt, and death will not detect signal.
 func _on_hit(damage_amount: int) -> void:
 	been_hit.emit(damage_amount)
-	health -= damage_amount
 	if health_bar:
 		health_bar.value = health
-	if health <= 0:
-		queue_free()

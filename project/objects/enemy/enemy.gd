@@ -15,11 +15,13 @@ signal projectile_fired(
 		fire_angle: float)
 
 @export_category("Health")
-@export var health: float = 3.0
+@export var _health: float = 3.0
+@export var health_bar: ProgressBar
 
 @export_category("Movement")
 @export var wander_speed: float = 50.0
 @export var chase_speed: float = 150.0
+
 
 var _state = RefCounted.new:
 	set(value):
@@ -35,6 +37,7 @@ var _state = RefCounted.new:
 func _ready() -> void:
 	_state = WanderState.new(self)
 	enemy_attack.projectile_fired.connect(_on_projectile_fired)
+	health_bar.visible = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -47,9 +50,9 @@ func _on_hit(damage_amount: float) -> void:
 	if health_bar:
 		health_bar.value = _health
 	if _health <= 0:
-	health -= damage_amount
-	if health <= 0.0:
-		queue_free()
+		_health -= damage_amount
+		if _health <= 0.0:
+			queue_free()
 
 
 ## Godot does not see the timer being used in the wander state.

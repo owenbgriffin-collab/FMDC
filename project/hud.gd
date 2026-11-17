@@ -1,6 +1,6 @@
 extends Control
 
-@onready var controls := $Window
+@onready var controls := $HelpWindow
 @onready var lose := $LoseScreen
 
 
@@ -15,7 +15,7 @@ func _on_help_button_pressed() -> void:
 	controls.visible = true
 
 
-func _on_window_close_requested() -> void:
+func _on_close_help_button_pressed() -> void:
 	controls.visible = false
 
 

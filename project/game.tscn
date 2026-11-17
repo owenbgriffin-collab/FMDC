@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://rooms/room_1.tres" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dt6g76f67fwev" path="res://shader.tscn" id="3_feb5d"]
 [ext_resource type="AudioStream" uid="uid://do6mtj2aqsf2d" path="res://music/dungeon_theme.wav" id="5_7jktm"]
+[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://hud.tscn" id="6_ryrav"]
 
 [node name="Game" type="Node2D" unique_id=13861949]
 
@@ -15,7 +16,9 @@ _player_scene = ExtResource("1_80nbo")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=153391656]
 
-[node name="ColorRect" parent="CanvasLayer" unique_id=1225072896 instance=ExtResource("3_feb5d")]
+[node name="Hud" parent="CanvasLayer" unique_id=1193888292 instance=ExtResource("6_ryrav")]
+
+[node name="ScreenEffect" parent="CanvasLayer" unique_id=1225072896 instance=ExtResource("3_feb5d")]
 
 [node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1504993213]
 stream = ExtResource("5_7jktm")
