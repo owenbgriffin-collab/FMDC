@@ -3,6 +3,9 @@ class_name Player
 extends CharacterBody2D
 
 signal been_hit(damage_amount: float)
+signal lost
+
+const seconds_wait_after_death = 1.0
 
 @export_category("Movement")
 @export var speed := 300.0
@@ -52,3 +55,8 @@ func _on_hit(damage_amount: int) -> void:
 	been_hit.emit(damage_amount)
 	if health_bar:
 		health_bar.value = health
+	
+	if health <= 0.0:
+		await get_tree().create_timer(seconds_wait_after_death).timeout
+		lost.emit()
+		queue_free() # Prevent multiple calls of lost signal
