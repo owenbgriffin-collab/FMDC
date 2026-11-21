@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dt6g76f67fwev"]
+
+[ext_resource type="Shader" uid="uid://curad31jq0k0b" path="res://common/shaders/vhs.gdshader" id="1_s3gco"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2d4l"]
+shader = ExtResource("1_s3gco")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.13600000646
+shader_parameter/scanlines_width = 0.0290000013775
+shader_parameter/grille_opacity = 0.0
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = true
+shader_parameter/roll_speed = 6.0
+shader_parameter/roll_size = 19.298000916655
+shader_parameter/roll_variation = 0.27400000975512
+shader_parameter/distort_intensity = 0.0
+shader_parameter/noise_opacity = 0.0290000013775
+shader_parameter/noise_speed = 1.0
+shader_parameter/static_noise_intensity = 0.03200000152
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/brightness = 1.27
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 0.3430000162925
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
+[node name="ColorRect" type="ColorRect" unique_id=1225072896]
+material = SubResource("ShaderMaterial_u2d4l")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

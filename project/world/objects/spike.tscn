@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b88ku5iapu1um"]
+
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="1_ipc3j"]
+[ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://common/damage/damage_resource.gd" id="3_ghi2j"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_kc0ek"]
+
+[sub_resource type="Resource" id="Resource_gnkmh"]
+script = ExtResource("3_ghi2j")
+metadata/_custom_type_script = "uid://dvpqyqkae61xo"
+
+[node name="Spike" type="Node2D" unique_id=1331428161]
+
+[node name="Sprite" type="MeshInstance2D" parent="." unique_id=895301950]
+position = Vector2(5.0763833e-06, -58.06706)
+rotation = -3.1415925
+scale = Vector2(62.806637, 115.98796)
+mesh = SubResource("PrismMesh_kc0ek")
+
+[node name="Hitbox" parent="." unique_id=90236532 instance=ExtResource("1_ipc3j")]
+damage = SubResource("Resource_gnkmh")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=355233150]
+polygon = PackedVector2Array(31, 0, 0, -115, -31, 0)

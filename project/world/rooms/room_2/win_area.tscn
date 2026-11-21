@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2xy1o5vgwxsh"]
+
+[ext_resource type="Script" uid="uid://ndmw0f2ak0o2" path="res://world/rooms/room_2/win_area.gd" id="1_3ywsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(201.5, 47)
+
+[node name="WinArea" type="Area2D" unique_id=1903614177]
+script = ExtResource("1_3ywsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292506224]
+shape = SubResource("RectangleShape2D_jk5xl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

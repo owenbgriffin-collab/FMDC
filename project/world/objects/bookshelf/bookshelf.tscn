@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b20c20d2774mq"]
+
+[ext_resource type="Texture2D" uid="uid://dqc5j5xsa5cjl" path="res://world/objects/bookshelf/bookshelf.png" id="1_e3hkc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jk5xl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(90.87474, 174.76108)
+
+[node name="Bookshelf" type="RigidBody2D" unique_id=2514081]
+collision_layer = 65535
+collision_mask = 65535
+physics_material_override = SubResource("PhysicsMaterial_jk5xl")
+gravity_scale = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=146091572]
+texture_filter = 1
+scale = Vector2(7, 7)
+texture = ExtResource("1_e3hkc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=768811052]
+position = Vector2(0.09249306, 0.025108337)
+shape = SubResource("RectangleShape2D_jk5xl")

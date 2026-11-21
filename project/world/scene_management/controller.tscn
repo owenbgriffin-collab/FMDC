@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cu7er5an8nv07"]
+
+[ext_resource type="Script" uid="uid://d13h4sefbya30" path="res://world/scene_management/controller.gd" id="1_n1geg"]
+[ext_resource type="PackedScene" uid="uid://b5v4m7rmjnn08" path="res://world/scene_management/game.tscn" id="2_cp7gx"]
+[ext_resource type="PackedScene" uid="uid://df0kux77cvg6u" path="res://title/title_screen/title_screen.tscn" id="2_dd4ha"]
+[ext_resource type="PackedScene" uid="uid://dihmai6gc1fb6" path="res://title/credits/credits.tscn" id="4_cp7gx"]
+[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/music/dungeon_theme.ogg" id="5_qs8bg"]
+
+[node name="Controller" type="Control" unique_id=1067537076]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_n1geg")
+game_scene = ExtResource("2_cp7gx")
+
+[node name="TitleScreen" parent="." unique_id=5945598 instance=ExtResource("2_dd4ha")]
+unique_name_in_owner = true
+
+[node name="Credits" parent="." unique_id=249014537 instance=ExtResource("4_cp7gx")]
+unique_name_in_owner = true
+visible = false
+
+[node name="MainThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1241037767]
+stream = ExtResource("5_qs8bg")
+volume_db = -10.0
+autoplay = true
+max_distance = 10000.0
+
+[connection signal="credits_requested" from="TitleScreen" to="." method="_on_credits"]
+[connection signal="exit_requested" from="TitleScreen" to="." method="_on_exit"]
+[connection signal="play_requested" from="TitleScreen" to="." method="_on_play"]
+[connection signal="exit_requested" from="Credits" to="." method="_on_exit_credits"]

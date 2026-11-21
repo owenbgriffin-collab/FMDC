@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://df0kux77cvg6u"]
+
+[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://title/title_screen/title_screen.svg" id="1_puy4s"]
+[ext_resource type="Script" uid="uid://p2js8x1igsnc" path="res://title/title_screen/title_screen.gd" id="1_rgemh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgemh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_xsskv"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="Theme" id="Theme_jk5xl"]
+default_font = SubResource("SystemFont_xsskv")
+default_font_size = 32
+Button/styles/focus = SubResource("StyleBoxFlat_rgemh")
+Button/styles/hover = SubResource("StyleBoxFlat_rgemh")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_rgemh")
+Button/styles/normal = SubResource("StyleBoxFlat_rgemh")
+Button/styles/pressed = SubResource("StyleBoxFlat_rgemh")
+
+[sub_resource type="SystemFont" id="SystemFont_wmdqh"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jk5xl"]
+font = SubResource("SystemFont_wmdqh")
+font_color = Color(0.63866097, 0.638661, 0.63866097, 1)
+
+[node name="TitleScreen" type="Node2D" unique_id=5945598]
+script = ExtResource("1_rgemh")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1391809115]
+texture_filter = 1
+position = Vector2(320, 288)
+texture = ExtResource("1_puy4s")
+
+[node name="PlayButton" type="Button" parent="." unique_id=587407409]
+offset_left = 176.0
+offset_top = 320.0
+offset_right = 449.0
+offset_bottom = 357.0
+theme = SubResource("Theme_jk5xl")
+text = "PLAY"
+
+[node name="CreditsButton" type="Button" parent="." unique_id=321910797]
+offset_left = 184.0
+offset_top = 371.0
+offset_right = 457.0
+offset_bottom = 408.0
+theme = SubResource("Theme_jk5xl")
+text = "CREDITS"
+
+[node name="ExitButton" type="Button" parent="." unique_id=945002327]
+offset_left = 181.0
+offset_top = 423.0
+offset_right = 454.0
+offset_bottom = 460.0
+theme = SubResource("Theme_jk5xl")
+text = "EXIT"
+
+[node name="Copyright" type="Label" parent="." unique_id=1514791129]
+editor_description = "This is meant to help sell the idea of this being a game from the early 90s, similar to what Inscryption does. It should be obvious this is not real."
+offset_left = 187.0
+offset_top = 548.0
+offset_right = 461.0
+offset_bottom = 571.0
+text = "(C) Full Metal Games, 1999"
+label_settings = SubResource("LabelSettings_jk5xl")
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
