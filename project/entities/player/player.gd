@@ -2,10 +2,11 @@
 class_name Player
 extends CharacterBody2D
 
+# Signals sent to HUD
 signal lost
-signal player_health_changed(new_health: int) # Sent to HUD
+signal player_health_changed(new_health: int)
 
-const SECONDS_WAIT_AFTER_DEATH := 1.0
+const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
 
 @export_category("Movement")
 @export var speed := 300.0
@@ -20,26 +21,30 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0
 			health = new_health
 			player_health_changed.emit(new_health)
 
+## State in state machine.
+## Can be locomotion, attack, hurt, or death.
 var _state := State.new(self):
 	set(value):
 		_state = value
 		if _state.has_method("on_enter"):
 			_state.on_enter()
 
-# These are used by the state objects but the analyzer
-# can't tell that.
+# Vars used by state objects.
+# Analyzer doesn't know that.
 @warning_ignore("unused_private_class_variable")
-@onready var _player_attack: Node2D = %PlayerAttack
+@onready var _player_attack: Node2D = %PlayerAttack # AttackState
 @warning_ignore("unused_private_class_variable")
-@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
+@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer # HurtState
 @warning_ignore("unused_private_class_variable")
-@onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
+@onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer # DeathState
 @warning_ignore("unused_private_class_variable")
-@onready var _input_reader : InputReader = %InputReader
+# LocomotionState
+@onready var _input_reader : InputReader = %InputReader 
 @warning_ignore("unused_private_class_variable")
 @onready var _sprite : Sprite2D = $Sprite
 @warning_ignore("unused_private_class_variable")
 @onready var _animation : AnimationPlayer = $Sprite/AnimationPlayer
+
 
 ## State setting moved to ready to ensure that
 ## been_hit is connected in starting LocomotionState.
@@ -66,12 +71,14 @@ func _on_hit(damage_amount: int) -> void:
 		_state._on_hit(damage_amount)
 
 
+## Sends lost signal to HUD.
 func _lost() -> void:
 	await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
 	lost.emit()
 	queue_free() # Prevent multiple calls of lost signal
 
 
+## Helper for Attack and Hurt states.
 func _stop_movement() -> void:
 	velocity.x = 0
 	velocity.y = 0
@@ -81,12 +88,9 @@ func _stop_movement() -> void:
 class State extends RefCounted:
 	var _player : Player
 	
+	
 	func _init(player: Player):
 		_player = player
-	# Delegate from _process_physics.
-	# Subclasses can override this if they have custom behavior.
-	func process(_delta: float) -> void:
-		pass
 
 
 ## Class that controls WASD movement.
@@ -140,7 +144,7 @@ class LocomotionState extends State:
 class AttackingState extends State:
 	func on_enter() -> void:
 		_player._stop_movement()
-		_player._player_attack.attack_finished.connect(_on_attack_finished, "IS_ONE_SHOT")
+		_player._player_attack.attack_finished.connect(_on_attack_finished)
 		_player._player_attack.attack() # All attacks fire projectiles to root
 	
 	

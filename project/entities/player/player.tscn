@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b88ocobiyuc5q" path="res://entities/player/sprites/walk_anim1.png" id="2_gnkmh"]
 [ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://entities/player/sprites/walk_anim2.png" id="2_m4kly"]
 [ext_resource type="Script" uid="uid://crjc02867xlly" path="res://entities/player/input_reader.gd" id="2_psowp"]
-[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/attack.gd" id="3_uxov2"]
+[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/player_attack.gd" id="3_uxov2"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://entities/player/attack/projectile.tscn" id="4_jnjyq"]
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://entities/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://entities/player/sprites/walk_anim4.png" id="5_bi5m7"]
@@ -171,10 +171,11 @@ limit_top = -800
 limit_right = 800
 limit_bottom = 800
 
-[node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573]
+[node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
 unique_name_in_owner = true
 script = ExtResource("3_uxov2")
 projectile_scene = ExtResource("4_jnjyq")
+sound_effect = NodePath("../HitSoundPlayer")
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
 

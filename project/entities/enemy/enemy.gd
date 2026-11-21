@@ -2,7 +2,7 @@
 class_name Enemy
 extends CharacterBody2D
 
-signal projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float)
+signal projectile_fired(projectile: Node2D)
 
 const FIRE_TIME := 0.25 # seconds on fire
 
@@ -66,5 +66,5 @@ func _on_wander_timer_timeout() -> void:
 	pass
 
 
-func _on_projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float):
-	projectile_fired.emit(projectile, location, fire_angle)
+func _on_projectile_fired(projectile: Node2D):
+	projectile_fired.emit(projectile)
