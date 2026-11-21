@@ -3,7 +3,7 @@ class_name Player
 extends CharacterBody2D
 
 signal lost
-signal player_health_changed(new_health: int)
+signal player_health_changed(new_health: int) # Sent to HUD
 
 const SECONDS_WAIT_AFTER_DEATH := 1.0
 
@@ -64,14 +64,19 @@ func _physics_process(_delta: float) -> void:
 func _on_hit(damage_amount: int) -> void:
 	if _state.has_method("_on_hit"):
 		_state._on_hit(damage_amount)
-	
-	if health <= 0.0:
-		await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
-		lost.emit()
-		queue_free() # Prevent multiple calls of lost signal
 
 
-# --------------- STATES --------------- #
+func _lost() -> void:
+	await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
+	lost.emit()
+	queue_free() # Prevent multiple calls of lost signal
+
+
+func _stop_movement() -> void:
+	velocity.x = 0
+	velocity.y = 0
+
+# --------------- STATE MACHINE --------------- #
 
 class State extends RefCounted:
 	var _player : Player
@@ -84,33 +89,43 @@ class State extends RefCounted:
 		pass
 
 
+## Class that controls WASD movement.
+## Up/Down same speed as Left/Right.
+## Can move into Attack and Hurt states.
+## Attack and Hurt link back to Locomotion when finished.
 class LocomotionState extends State:
 	func process(_delta: float) -> void:
-		if _player._input_reader.get_attack_input():
+		var _player_input = _player._input_reader
+		
+		if _player_input.get_attack_input():
 			_player._state = AttackingState.new(_player)
 			return
 		
-		if _player._input_reader.get_roll_input():
+		if _player_input.get_roll_input():
 			#_player.state = RollingState.new(_player)
 			return
 		
+		# WASD movement
 		var direction: Vector2 = _player._input_reader.get_walk_direction()
 		if direction:
 			_player.velocity = direction * _player.speed
-		else:
+		else: # No input
 			_player.velocity.x = move_toward(_player.velocity.x, 0, _player.speed)
 			_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
-		if _player.velocity.y > 0:
+		
+		if _player.velocity.y > 0: # [W]
 			_player._animation.play("walk_f")
-		elif _player.velocity.y < 0:
+		elif _player.velocity.y < 0: # [S]
 			_player._animation.play("walk_b")
-		elif _player.velocity.x != 0:
+		elif _player.velocity.x != 0: # [A] [D]
 			_player._animation.play("walk_s")
 			if _player.velocity.x > 0:
 				_player._sprite.flip_h = true
 			elif _player.velocity.x < 0:
 				_player._sprite.flip_h = false
-		else:
+		else: # No velocity
+			# Different from no input since no input
+			# stop is not instantatious
 			_player._animation.pause()
 	
 	
@@ -119,44 +134,64 @@ class LocomotionState extends State:
 		_player._state._give_damage_amount(damage_amount)
 
 
-class AttackingState extends State:	
+## Calls the seperate attacking script.
+## Entered from and returns to LocomotionState.
+## Can go to HurtState.
+class AttackingState extends State:
 	func on_enter() -> void:
-		_player.velocity.x = 0
-		_player.velocity.y = 0
-		_player._player_attack.on_enter()
-		
-		var _attack_time : float = _player._player_attack.get_attack_time()
-		await _player.get_tree().create_timer(_attack_time).timeout
+		_player._stop_movement()
+		_player._player_attack.attack_finished.connect(_on_attack_finished, "IS_ONE_SHOT")
+		_player._player_attack.attack() # All attacks fire projectiles to root
+	
+	
+	# Only applies damage, does not change attack itself.
+	func _on_hit(damage_amount: int) -> void:
+		_player._player_attack.attack_finished.disconnect(_on_attack_finished)
+		_player._state = HurtState.new(_player)
+		_player._state._give_damage_amount(damage_amount)
+	
+	
+	func _on_attack_finished() -> void:
 		_player._state = LocomotionState.new(_player)
 
 
+## Takes damage and applies hit effects.
+## Can be accessed by Locomotion or Attack States.
+## Accesses DeathState.
+## By default, returns to LocomotionState,
 class HurtState extends State:
-	const _TIME_TO_WAIT: float = 0.25
 	const _HIT_COLOR := Color("a90000ff")
 	const _HEALTHY_COLOR := Color("ffffff")
+	const _STUN_TIME: float = 0.25
 	
 	var _damage_amount: int
 	
 	
+	## Previous state gives incoming projectile damage.
 	func _give_damage_amount(damage_amount: int) -> void:
 		_damage_amount = damage_amount
 		_take_damage()
 	
 	
+	## Subtracts health and finds outcome of attack.
 	func _take_damage() -> void:
+		_player._stop_movement()
+		
+		# Stay >=0 to ensure HUD displays properly.
+		# HUD detects changes from signal with health var.
 		_player.health = max(_player.health - _damage_amount, 0)
 		if _player.health > 0:
 			_show_hit()
-		else:
+			await _player.get_tree().create_timer(_STUN_TIME).timeout
+			_end_hit()
+		else: # Only connection to Death state
 			_player._state = DeathState.new(_player)
 	
-	
+	## Visual and auditory representation of attack.
 	func _show_hit():
 		_player.modulate = _HIT_COLOR
 		_player.velocity = Vector2.ZERO
 		_player._hit_sound_player.play()
-		await _player.get_tree().create_timer(_TIME_TO_WAIT).timeout
-		_end_hit()
 	
 	
 	func _end_hit():
@@ -164,10 +199,15 @@ class HurtState extends State:
 		_player._state = LocomotionState.new(_player)
 
 
+## Zero heatlh state for player.
+## Entered through Hit state.
+## Cannot be left.
 class DeathState extends State:
 	const _DEATH_COLOR := Color("000000ff")
+	const SECONDS_WAIT_AFTER_DEATH := 1.0
+	
 	
 	func on_enter() -> void:
 		_player.modulate = _DEATH_COLOR
-		_player.velocity = Vector2.ZERO
 		_player._death_sound_player.play()
+		_player._lost() # Initiate end game sequence
