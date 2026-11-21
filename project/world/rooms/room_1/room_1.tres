@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_yfrvg")
-scene_path = "res://rooms/room_1/room_1.tscn"
+scene_path = "res://world/rooms/room_1/room_1.tscn"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"
