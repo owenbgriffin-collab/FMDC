@@ -1,4 +1,4 @@
-class_name HurtState
+class_name HurtStateOutdated
 extends RefCounted
 
 const _TIME_TO_WAIT: float = 0.25
@@ -29,4 +29,4 @@ func _apply_hit():
 
 func _end_hit():
 	_player.modulate = Color("ffffff")
-	_player.state = LocomotionState.new(_player)
+	#_player.state = LocomotionState.new(_player)

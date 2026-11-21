@@ -1,4 +1,4 @@
-class_name DeathState
+class_name DeathStateOutdated
 extends RefCounted
 
 const _DEATH_COLOR := Color("000000ff")

@@ -60,14 +60,15 @@ func _physics_process(_delta: float) -> void:
 ## Only states capable of taking damage will recognize damage.
 ## Roll, hurt, and death will not detect signal.
 func _on_hit(damage_amount: int) -> void:
-	if _state.has_method("on_hit"):
-		_state.on_hit(damage_amount)
+	if _state.has_method("_on_hit"):
+		_state._on_hit(damage_amount)
 	
 	if health <= 0.0:
 		await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
 		lost.emit()
 		queue_free() # Prevent multiple calls of lost signal
 
+# --------------- STATES --------------- #
 
 class State extends RefCounted:
 	var _player : Player
@@ -78,6 +79,7 @@ class State extends RefCounted:
 	# Subclasses can override this if they have custom behavior.
 	func process(_delta: float) -> void:
 		pass
+
 
 class LocomotionState extends State:
 	func on_enter() -> void:
@@ -110,9 +112,14 @@ class LocomotionState extends State:
 				_player._sprite.flip_h = false
 		else:
 			_player._animation.pause()
+	
+	
+	func _on_hit(damage_amount: int) -> void:
+		_player._state = HurtState.new(_player)
+		_player._state._give_damage_amount(damage_amount)
 
 
-class AttackingState extends State:
+class AttackingState extends State:	
 	func on_enter() -> void:
 		_player.velocity.x = 0
 		_player.velocity.y = 0
@@ -121,3 +128,46 @@ class AttackingState extends State:
 		var _attack_time : float = _player._player_attack.get_attack_time()
 		await _player.get_tree().create_timer(_attack_time).timeout
 		_player._state = LocomotionState.new(_player)
+
+
+class HurtState extends State:
+	const _TIME_TO_WAIT: float = 0.25
+	const _HIT_COLOR := Color("a90000ff")
+	const _HEALTHY_COLOR := Color("ffffff")
+	
+	var _damage_amount: int
+	
+	
+	func _give_damage_amount(damage_amount: int) -> void:
+		_damage_amount = damage_amount
+		_take_damage()
+	
+	
+	func _take_damage() -> void:
+		_player.health = max(_player.health - _damage_amount, 0)
+		if _player.health > 0:
+			_show_hit()
+		else:
+			_player._state = DeathState.new(_player)
+	
+	
+	func _show_hit():
+		_player.modulate = _HIT_COLOR
+		_player.velocity = Vector2.ZERO
+		_player._hit_sound_player.play()
+		await _player.get_tree().create_timer(_TIME_TO_WAIT).timeout
+		_end_hit()
+	
+	
+	func _end_hit():
+		_player.modulate = Color("ffffff")
+		_player._state = LocomotionState.new(_player)
+
+
+class DeathState extends State:
+	const _DEATH_COLOR := Color("000000ff")
+	
+	func on_enter() -> void:
+		_player.modulate = _DEATH_COLOR
+		_player.velocity = Vector2.ZERO
+		_player._death_sound_player.play()
