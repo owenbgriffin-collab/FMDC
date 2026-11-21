@@ -1,4 +1,4 @@
-class_name LocomotionState
+class_name LocomotionStateOutdated
 extends RefCounted
 
 var input_reader: InputReader

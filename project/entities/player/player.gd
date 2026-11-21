@@ -18,11 +18,20 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0
 
 @export var strength := 50
 
-var state := RefCounted.new():
+# These are used by the state objects but the analyzer
+# can't tell that.
+@warning_ignore("unused_private_class_variable")
+@onready var _input_reader : InputReader = %InputReader
+@warning_ignore("unused_private_class_variable")
+@onready var _sprite : Sprite2D = $Sprite
+@warning_ignore("unused_private_class_variable")
+@onready var _animation : AnimationPlayer = $Sprite/AnimationPlayer
+
+var _state := RefCounted.new():
 	set(value):
-		state = value
-		if state.has_method("on_enter"):
-			state.on_enter()
+		_state = value
+		if _state.has_method("on_enter"):
+			_state.on_enter(self)
 
 @onready var player_attack: Node2D = %PlayerAttack
 @onready var hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
@@ -32,12 +41,12 @@ var state := RefCounted.new():
 ## State setting moved to ready to ensure that
 ## been_hit is connected in starting LocomotionState.
 func _ready() -> void:
-	state = LocomotionState.new(self)
+	_state = LocomotionState.new()
 
 
 func _physics_process(_delta: float) -> void:
-	if state.has_method("process"):
-		state.process(_delta)
+	if _state.has_method("process"):
+		_state.process(self, _delta)
 	move_and_slide()
 
 	for i in get_slide_collision_count():
@@ -50,10 +59,49 @@ func _physics_process(_delta: float) -> void:
 ## Only states capable of taking damage will recognize damage.
 ## Roll, hurt, and death will not detect signal.
 func _on_hit(damage_amount: int) -> void:
-	if state.has_method("on_hit"):
-		state.on_hit(damage_amount)
+	if _state.has_method("on_hit"):
+		_state.on_hit(damage_amount)
 
 	if health <= 0.0:
 		await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
 		lost.emit()
 		queue_free() # Prevent multiple calls of lost signal
+
+
+class State extends RefCounted:
+	# Delegate from _process_physics.
+	# Subclasses can override this if they have custom behavior.
+	func process(_player: Player, _delta: float) -> void:
+		pass
+
+class LocomotionState extends State:
+	func on_enter(_player: Player) -> void:
+		print("Entered the grounded state")
+	
+	func process(player: Player, _delta: float) -> void:
+		if player._input_reader.get_attack_input():
+			#player._state = AttackState.new()
+			return
+		
+		if player._input_reader.get_roll_input():
+			#_player.state = RollingState.new(_player)
+			return
+		
+		var direction: Vector2 = player._input_reader.get_walk_direction()
+		if direction:
+			player.velocity = direction * player.speed
+		else:
+			player.velocity.x = move_toward(player.velocity.x, 0, player.speed)
+			player.velocity.y = move_toward(player.velocity.y, 0, player.speed)
+		if player.velocity.y > 0:
+			player._animation.play("walk_f")
+		elif player.velocity.y < 0:
+			player._animation.play("walk_b")
+		elif player.velocity.x != 0:
+			player._animation.play("walk_s")
+			if player.velocity.x > 0:
+				player._sprite.flip_h = true
+			elif player.velocity.x < 0:
+				player._sprite.flip_h = false
+		else:
+			player._animation.pause()
