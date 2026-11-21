@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b5v4m7rmjnn08"]
+
+[ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://5q6lsntrng64" path="res://world/rooms/room_switcher/room_switcher.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bf4scjvyahkix" path="res://world/scene_management/game.gd" id="1_eow3j"]
+[ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://world/rooms/room_1/room_1.tres" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://dt6g76f67fwev" path="res://common/shaders/shader.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://common/hud/hud.tscn" id="6_ryrav"]
+
+[node name="Game" type="Node2D" unique_id=13861949]
+script = ExtResource("1_eow3j")
+
+[node name="RoomSwitcher" type="Node2D" parent="." unique_id=119977143]
+unique_name_in_owner = true
+script = ExtResource("1_e2o6t")
+_initial_room = ExtResource("2_fc0e3")
+_player_scene = ExtResource("1_80nbo")
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=153391656]
+
+[node name="Hud" parent="HudLayer" unique_id=1193888292 instance=ExtResource("6_ryrav")]
+unique_name_in_owner = true
+
+[node name="ScreenEffectLayer" type="CanvasLayer" parent="." unique_id=1521430074]
+
+[node name="ScreenEffect" parent="ScreenEffectLayer" unique_id=1225072896 instance=ExtResource("3_feb5d")]
+
+[connection signal="player_spawned" from="RoomSwitcher" to="." method="_on_player_spawned"]
+[connection signal="win_zone_entered" from="RoomSwitcher" to="." method="_on_win"]
+[connection signal="quit_requested" from="HudLayer/Hud" to="." method="_on_quit"]
+[connection signal="retry_requested" from="HudLayer/Hud" to="." method="_on_retry"]

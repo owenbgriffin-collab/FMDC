@@ -36,13 +36,7 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", 
 [file_customization]
 
 folder_colors={
-"res://addons/": "gray",
-"res://modules/": "teal",
-"res://music/": "orange",
-"res://objects/": "yellow",
-"res://rooms/": "red",
-"res://shaders/": "pink",
-"res://ui/": "green"
+"res://addons/": "gray"
 }
 
 [input]
