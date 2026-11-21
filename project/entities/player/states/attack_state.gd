@@ -1,4 +1,4 @@
-class_name AttackState
+class_name AttackStateOutdated
 extends RefCounted
 
 @export var attack_time := 0.5 # Seconds pause after attack
@@ -19,4 +19,4 @@ func _attack():
 	_player.velocity.y = 0
 	_player.player_attack.on_enter()
 	await _player.get_tree().create_timer(attack_time).timeout
-	_player.state = LocomotionState.new(_player)
+	#_player.state = LocomotionState.new(_player)

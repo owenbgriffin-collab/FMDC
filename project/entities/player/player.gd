@@ -18,25 +18,26 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0
 
 @export var strength := 50
 
+var _state := State.new():
+	set(value):
+		_state = value
+		if _state.has_method("on_enter"):
+			_state.on_enter(self)
+
 # These are used by the state objects but the analyzer
 # can't tell that.
+@warning_ignore("unused_private_class_variable")
+@onready var _player_attack: Node2D = %PlayerAttack
+@warning_ignore("unused_private_class_variable")
+@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
+@warning_ignore("unused_private_class_variable")
+@onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
 @warning_ignore("unused_private_class_variable")
 @onready var _input_reader : InputReader = %InputReader
 @warning_ignore("unused_private_class_variable")
 @onready var _sprite : Sprite2D = $Sprite
 @warning_ignore("unused_private_class_variable")
 @onready var _animation : AnimationPlayer = $Sprite/AnimationPlayer
-
-var _state := RefCounted.new():
-	set(value):
-		_state = value
-		if _state.has_method("on_enter"):
-			_state.on_enter(self)
-
-@onready var player_attack: Node2D = %PlayerAttack
-@onready var hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
-@onready var death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
-
 
 ## State setting moved to ready to ensure that
 ## been_hit is connected in starting LocomotionState.
@@ -80,7 +81,7 @@ class LocomotionState extends State:
 	
 	func process(player: Player, _delta: float) -> void:
 		if player._input_reader.get_attack_input():
-			#player._state = AttackState.new()
+			player._state = AttackingState.new()
 			return
 		
 		if player._input_reader.get_roll_input():
@@ -105,3 +106,13 @@ class LocomotionState extends State:
 				player._sprite.flip_h = false
 		else:
 			player._animation.pause()
+
+class AttackingState extends State:
+	func on_enter(player: Player) -> void:
+		player.velocity.x = 0
+		player.velocity.y = 0
+		player._player_attack.on_enter()
+		
+		var _attack_time : float = player._player_attack.get_attack_time()
+		await player.get_tree().create_timer(_attack_time).timeout
+		player._state = LocomotionState.new()

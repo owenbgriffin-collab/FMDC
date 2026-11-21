@@ -1,6 +1,7 @@
 @icon("res://addons/at-icons/node2d/swords.svg")
 extends Node2D
 
+@export var _attack_time : float = 0.75
 @export var projectile_scene: PackedScene
 
 
@@ -11,6 +12,9 @@ func _ready() -> void:
 func on_enter():
 	_attack()
 
+
+func get_attack_time() -> float:
+	return _attack_time
 
 func _attack():
 	var fire_angle := global_position.angle_to_point(get_global_mouse_position())
