@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c718xagr6gudk"]
 
 [ext_resource type="Script" uid="uid://dihcvm2fs6jn4" path="res://entities/player/attack/projectile.gd" id="1_f1shx"]
-[ext_resource type="Texture2D" uid="uid://cyhybk5ia13j6" path="res://entities/player/sprites/fire_potion.png" id="2_ltc2s"]
+[ext_resource type="Texture2D" uid="uid://cyhybk5ia13j6" path="res://entities/player/attack/fire_potion.png" id="2_ltc2s"]
 [ext_resource type="PackedScene" uid="uid://clcdfg23tiiiv" path="res://entities/player/attack/hitbox.tscn" id="3_5fyk5"]
 [ext_resource type="Script" uid="uid://dvpqyqkae61xo" path="res://common/damage/damage_resource.gd" id="4_ltc2s"]
 

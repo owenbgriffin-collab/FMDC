@@ -2,9 +2,8 @@
 class_name Player
 extends CharacterBody2D
 
-@warning_ignore("unused_signal") # Used in hurt_state.gd
-signal damage_taken
 signal lost
+signal player_health_changed(new_health: int)
 
 const SECONDS_WAIT_AFTER_DEATH := 1.0
 
@@ -13,10 +12,13 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0
 @export var rolling_speed := 600.0
 @export var rolling_duration := 0.5
 
-@export_category("Health")
-@export var health: int = 3
-
+@export_category("Stats")
 @export var strength := 50
+@export var health: int = 3:
+	set(new_health):
+		if health != new_health:
+			health = new_health
+			player_health_changed.emit(new_health)
 
 var _state := State.new(self):
 	set(value):
@@ -68,6 +70,7 @@ func _on_hit(damage_amount: int) -> void:
 		lost.emit()
 		queue_free() # Prevent multiple calls of lost signal
 
+
 # --------------- STATES --------------- #
 
 class State extends RefCounted:
@@ -82,9 +85,6 @@ class State extends RefCounted:
 
 
 class LocomotionState extends State:
-	func on_enter() -> void:
-		print("Entered the grounded state")
-	
 	func process(_delta: float) -> void:
 		if _player._input_reader.get_attack_input():
 			_player._state = AttackingState.new(_player)
