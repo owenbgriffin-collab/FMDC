@@ -63,8 +63,8 @@ subpixel_positioning = 0
 default_font = SubResource("SystemFont_5umcj")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("health_bar") groups=["enemies"]]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 5
+collision_mask = 3
 script = ExtResource("1_esv4w")
 health_bar = NodePath("EnemyHealth")
 death_fx = ExtResource("2_itxuh")
@@ -98,8 +98,7 @@ script = ExtResource("4_ecd4o")
 projectile_scene = ExtResource("4_c38me")
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
-collision_layer = 16
-collision_mask = 16
+collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
 position = Vector2(0, 9.75)

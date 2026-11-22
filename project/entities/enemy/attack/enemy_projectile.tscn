@@ -6,8 +6,8 @@
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 
 [node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("2_us42c")]
-hitbox_layer = 2
-hitbox_mask = 2
+hitbox_layer = 3
+hitbox_mask = 3
 
 [node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=140910669]
 texture_filter = 1
