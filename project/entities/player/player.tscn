@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://entities/player/sprites/walk_anim2.png" id="2_m4kly"]
 [ext_resource type="Script" uid="uid://crjc02867xlly" path="res://entities/player/input_reader.gd" id="2_psowp"]
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/player_attack.gd" id="3_uxov2"]
-[ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://entities/player/attack/projectile.tscn" id="4_jnjyq"]
+[ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://entities/player/attack/player_projectile.tscn" id="4_jnjyq"]
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://entities/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://entities/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://entities/player/hurtbox.tscn" id="5_gnkmh"]
@@ -144,7 +144,8 @@ _data = {
 size = Vector2(56, 56)
 
 [node name="Player" type="CharacterBody2D" unique_id=1768207621]
-collision_layer = 2
+collision_layer = 0
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_ykyjo")
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
@@ -178,6 +179,8 @@ projectile_scene = ExtResource("4_jnjyq")
 sound_effect = NodePath("../HitSoundPlayer")
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
 shape = SubResource("RectangleShape2D_gnbxk")

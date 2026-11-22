@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ttp18"]
 texture = ExtResource("1_2otyv")
 texture_region_size = Vector2i(48, 48)
@@ -17,7 +19,7 @@ texture_region_size = Vector2i(48, 48)
 [sub_resource type="TileSet" id="TileSet_8lgx1"]
 tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 0
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_er60p")
 sources/1 = SubResource("TileSetAtlasSource_ttp18")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
