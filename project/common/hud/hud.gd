@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func assign_player(player: Player) -> void:
 	_player = player
-	player.damage_taken.connect(_on_player_health_changed)
+	_player.player_health_changed.connect(_on_player_health_changed)
 
 
 func _on_help_button_pressed() -> void:
@@ -54,5 +54,5 @@ func _on_retry_pressed() -> void:
 	retry_requested.emit()
 
 
-func _on_player_health_changed() -> void:
-	_health_bar.value = _player.health
+func _on_player_health_changed(new_health: int) -> void:
+	_health_bar.value = new_health

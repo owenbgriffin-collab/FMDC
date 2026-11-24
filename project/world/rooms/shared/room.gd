@@ -9,7 +9,6 @@ func _ready() -> void:
 		_enemy.projectile_fired.connect(_on_projectile_fired)
 
 
-func _on_projectile_fired(projectile: Node2D, location: Vector2, fire_angle: float):
-	add_child(projectile)
-	projectile.global_position = location
-	projectile.rotation = fire_angle
+## Seperate projectile from attack.
+func _on_projectile_fired(projectile: Node2D):
+	projectile.reparent(self)

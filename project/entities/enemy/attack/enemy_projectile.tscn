@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c8ctk6dq5i1cj"]
+
+[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://entities/enemy/attack/projectile.png" id="2_ln8bs"]
+[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="2_us42c"]
+
+[node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
+
+[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("2_us42c")]
+hitbox_layer = 3
+hitbox_mask = 3
+
+[node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=140910669]
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_ln8bs")

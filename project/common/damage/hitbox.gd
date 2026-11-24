@@ -1,17 +1,24 @@
-@icon("res://addons/at-icons/node2d/dagger.svg")
+@icon("res://addons/at-icons/node2d/out_of_bounds.svg")
 class_name Hitbox
 extends Area2D
 ## Area that can cause damage to a hurtbox.
 
-signal hit_something
+signal hitbox_hit
 
-@export var damage: Damage
+var damage: int
 
 
 func _ready() -> void:
-	assert(damage, "Damage property must not be null")
+	body_entered.connect(_on_body_entered)
 
 
-func _on_area_entered(area: Area2D) -> void:
+# Hit functions split up to resolve warning "_on_area_entered not connected".
+
+func _on_area_entered(area: Area2D):
 	if area is Hurtbox:
-		hit_something.emit()
+		hitbox_hit.emit()
+
+
+func _on_body_entered(node: Node2D) -> void:
+	if node is TileMapLayer:
+		hitbox_hit.emit()

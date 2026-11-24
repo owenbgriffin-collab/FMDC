@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7w4oons8lhcf"]
 
 [ext_resource type="Script" uid="uid://bttq7ad3x4f8t" path="res://common/hud/hud.gd" id="1_37p78"]
-[ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://entities/player/item.gdshader" id="2_64ctp"]
+[ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://entities/player/effects/item.gdshader" id="2_64ctp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8sq4i"]
 shader = ExtResource("2_64ctp")

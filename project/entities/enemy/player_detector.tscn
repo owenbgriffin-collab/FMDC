@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://dqsnlhfrpbylg"
 
 [node name="NoticeArea" type="Area2D" parent="." unique_id=1540516445]
 z_index = 1
-collision_layer = 0
+collision_layer = 2
 collision_mask = 2
 monitorable = false
 
@@ -23,7 +23,7 @@ shape = SubResource("CircleShape2D_8lgx1")
 debug_color = Color(0.046666622, 0.7, 0, 0.41960785)
 
 [node name="ForgetArea" type="Area2D" parent="." unique_id=1493064888]
-collision_layer = 0
+collision_layer = 2
 collision_mask = 2
 monitorable = false
 

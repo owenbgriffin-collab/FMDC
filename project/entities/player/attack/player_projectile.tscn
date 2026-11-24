@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c718xagr6gudk"]
+
+[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="1_er60p"]
+[ext_resource type="Texture2D" uid="uid://cyhybk5ia13j6" path="res://entities/player/attack/fire_potion.png" id="2_ltc2s"]
+
+[node name="PlayerAttackProjectile" type="Node2D" unique_id=1756090076]
+top_level = true
+z_index = 1
+
+[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_er60p")]
+hitbox_layer = 4
+hitbox_mask = 5
+
+[node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=1385918173]
+texture_filter = 1
+position = Vector2(-2.7500002, -2.4999995)
+scale = Vector2(2.2777777, 2.1111114)
+texture = ExtResource("2_ltc2s")
