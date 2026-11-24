@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bttq7ad3x4f8t" path="res://common/hud/hud.gd" id="1_37p78"]
 [ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://entities/player/effects/item.gdshader" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://common/hud/graphics/health_bar_upper.png" id="3_health"]
+[ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="4_health_bg"]
+[ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="5_damage"]
+[ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://common/hud/graphics/health_bar_outline.png" id="6_outline"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8sq4i"]
 shader = ExtResource("2_64ctp")
@@ -16,6 +20,7 @@ grow_vertical = 2
 script = ExtResource("1_37p78")
 
 [node name="HelpButton" type="Button" parent="." unique_id=1763923603]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -29,6 +34,7 @@ text = "How to play"
 
 [node name="HelpWindow" type="ColorRect" parent="." unique_id=1271642168]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 145.0
 offset_top = 6.0
@@ -168,38 +174,44 @@ offset_top = 51.0
 offset_right = -721.166
 offset_bottom = -117.224
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1477726201]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -128.5
-offset_top = -43.0
-offset_right = 128.5
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 0
-max_value = 3.0
-value = 3.0
+[node name="UIBox" type="ColorRect" parent="." unique_id=1003561588]
+layout_mode = 0
+offset_top = -9.1552734e-05
+offset_right = 637.0
+offset_bottom = 40.99991
+color = Color(0.33511627, 0.33511627, 0.33511627, 1)
 
-[node name="HealthLabel" type="Label" parent="." unique_id=397220704]
+[node name="DamageBar" type="TextureProgressBar" parent="." unique_id=1477726201]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -64.0
-offset_top = -74.0
-offset_right = 64.0
-offset_bottom = -51.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "PLAYER HEALTH"
+offset_left = 5.0000157
+offset_top = -67.0
+offset_right = 97.00001
+offset_bottom = -35.0
+scale = Vector2(5, 5)
+mouse_filter = 2
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_under = ExtResource("4_health_bg")
+texture_progress = ExtResource("5_damage")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1119423025]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+offset_left = 5.0000005
+offset_top = -67.0
+offset_right = 109.799995
+offset_bottom = -35.0
+scale = Vector2(5, 5)
+mouse_filter = 2
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_over = ExtResource("6_outline")
+texture_progress = ExtResource("3_health")
 
 [connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="HelpWindow/CloseHelpButton" to="." method="_on_close_help_button_pressed"]

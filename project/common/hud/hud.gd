@@ -9,8 +9,7 @@ var _player: Player
 @onready var _lose: ColorRect = %LoseScreen
 @onready var _win_screen: ColorRect = %WinScreen
 @onready var _lose_screen: ColorRect = %LoseScreen
-@onready var _health_bar: ProgressBar = %HealthBar
-@onready var _health_label: Label = %HealthLabel
+@onready var _health_bar: TextureProgressBar = %HealthBar
 
 
 # Called when the node enters the scene tree for the first time.
@@ -36,13 +35,11 @@ func _on_close_help_button_pressed() -> void:
 func show_loss():
 	_lose.visible = true
 	_health_bar.visible = false
-	_health_label.visible = false
 
 
 func show_win():
 	_win_screen.visible = true
 	_health_bar.visible = false
-	_health_label.visible = false
 
 
 func _on_quit_pressed() -> void:
