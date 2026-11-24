@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://bm5qw3nrjpinp"]
 
 [ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://entities/enemy/enemy.gd" id="1_esv4w"]
-[ext_resource type="Texture2D" uid="uid://cireymtn48vt8" path="res://entities/enemy/sprites/slime_sprite.png" id="2_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemy/death_fx.tscn" id="2_itxuh"]
-[ext_resource type="Texture2D" uid="uid://de4i3lwillv67" path="res://entities/enemy/sprites/slime_sprite_on_fire.png" id="3_ecd4o"]
+[ext_resource type="Texture2D" uid="uid://dycbrnyj5uw5c" path="res://entities/enemy/sprites/skeleton_fuming.png" id="3_721x4"]
+[ext_resource type="Texture2D" uid="uid://chjtw7q82je4m" path="res://entities/enemy/sprites/skeleton_sprite.png" id="3_eaj7m"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemy/player_detector.tscn" id="3_gnbxk"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://entities/enemy/attack/enemy_projectile.tscn" id="4_c38me"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemy/attack/enemy_attack.gd" id="4_ecd4o"]
-[ext_resource type="Texture2D" uid="uid://cis27ispwssmn" path="res://entities/enemy/sprites/slime_sprite2.png" id="4_n3yu5"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemy/hurtbox.tscn" id="6_gnbxk"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 31)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_61ikd"]
+load_path = "res://.godot/imported/slime_sprite.png-44138db3dd49d64c272cbb4ece5746c4.ctex"
 
 [sub_resource type="Animation" id="Animation_ph7lu"]
 length = 0.001
@@ -26,7 +28,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_gnbxk")]
+"values": [SubResource("CompressedTexture2D_61ikd")]
 }
 
 [sub_resource type="Animation" id="Animation_n8k0w"]
@@ -43,7 +45,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("2_gnbxk"), ExtResource("4_n3yu5")]
+"values": [ExtResource("3_eaj7m"), ExtResource("3_eaj7m")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_srcs2"]
@@ -78,7 +80,7 @@ shape = SubResource("RectangleShape2D_8lgx1")
 unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
-texture = ExtResource("2_gnbxk")
+texture = SubResource("CompressedTexture2D_61ikd")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=43763183]
 libraries/ = SubResource("AnimationLibrary_srcs2")
@@ -87,7 +89,7 @@ libraries/ = SubResource("AnimationLibrary_srcs2")
 unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
-texture = ExtResource("3_ecd4o")
+texture = ExtResource("3_721x4")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true

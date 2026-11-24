@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de4i3lwillv67"
-path="res://.godot/imported/slime_sprite_on_fire.png-dd27b78a71d7939a940208e89ed95ed6.ctex"
+uid="uid://crg0t7k8bn21s"
+path="res://.godot/imported/bone_projectile.png-7717fdd14b79b04b8df36b044e4088aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemy/sprites/slime_sprite_on_fire.png"
-dest_files=["res://.godot/imported/slime_sprite_on_fire.png-dd27b78a71d7939a940208e89ed95ed6.ctex"]
+source_file="res://entities/enemy/attack/bone_projectile.png"
+dest_files=["res://.godot/imported/bone_projectile.png-7717fdd14b79b04b8df36b044e4088aa.ctex"]
 
 [params]
 

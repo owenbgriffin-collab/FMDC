@@ -179,7 +179,7 @@ layout_mode = 0
 offset_top = -9.1552734e-05
 offset_right = 637.0
 offset_bottom = 40.99991
-color = Color(0.33511627, 0.33511627, 0.33511627, 1)
+color = Color(0.972549, 0.972549, 0.65882355, 1)
 
 [node name="DamageBar" type="TextureProgressBar" parent="." unique_id=1477726201]
 unique_name_in_owner = true

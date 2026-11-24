@@ -1,15 +1,30 @@
 [gd_scene format=3 uid="uid://c8ctk6dq5i1cj"]
 
-[ext_resource type="Texture2D" uid="uid://bfwea8t75e264" path="res://entities/enemy/attack/projectile.png" id="2_ln8bs"]
-[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="2_us42c"]
+[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://common/damage/projectile.gd" id="1_3cvm7"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_ej4g4"]
+[ext_resource type="Texture2D" uid="uid://crg0t7k8bn21s" path="res://entities/enemy/attack/bone_projectile.png" id="2_r8jlr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(20, 12)
 
 [node name="EnemyAttackProjectile" type="Node2D" unique_id=1414967233]
 
-[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("2_us42c")]
+[node name="Projectile" type="Node2D" parent="." unique_id=874353972]
+script = ExtResource("1_3cvm7")
 hitbox_layer = 3
 hitbox_mask = 3
 
+[node name="Hitbox" parent="Projectile" unique_id=90236532 instance=ExtResource("2_ej4g4")]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" unique_id=264046111]
+shape = SubResource("RectangleShape2D_jk5xl")
+
 [node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=140910669]
 texture_filter = 1
+position = Vector2(0, 3.9999998)
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("2_ln8bs")
+texture = ExtResource("2_r8jlr")
+
+[connection signal="hitbox_hit" from="Projectile/Hitbox" to="Projectile" method="_on_hitbox_hitbox_hit"]
