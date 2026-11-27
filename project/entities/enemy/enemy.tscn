@@ -13,9 +13,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 31)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_61ikd"]
-load_path = "res://.godot/imported/slime_sprite.png-44138db3dd49d64c272cbb4ece5746c4.ctex"
-
 [sub_resource type="Animation" id="Animation_ph7lu"]
 length = 0.001
 tracks/0/type = "value"
@@ -28,7 +25,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [SubResource("CompressedTexture2D_61ikd")]
+"values": [ExtResource("3_eaj7m")]
 }
 
 [sub_resource type="Animation" id="Animation_n8k0w"]
@@ -77,26 +74,23 @@ position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
-unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
-texture = SubResource("CompressedTexture2D_61ikd")
+texture = ExtResource("3_eaj7m")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=43763183]
 libraries/ = SubResource("AnimationLibrary_srcs2")
 
 [node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
-unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("3_721x4")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
-unique_name_in_owner = true
 
-[node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310]
-unique_name_in_owner = true
+[node name="EnemyAttack" type="Node2D" parent="." unique_id=1634741310 node_paths=PackedStringArray("_player_detector")]
 script = ExtResource("4_ecd4o")
+_player_detector = NodePath("../PlayerDetector")
 projectile_scene = ExtResource("4_c38me")
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
@@ -120,11 +114,9 @@ theme = SubResource("Theme_2ghy8")
 max_value = 3.0
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
-unique_name_in_owner = true
 autostart = true
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=880562590]
-unique_name_in_owner = true
 stream = ExtResource("8_2ghy8")
 
 [connection signal="projectile_fired" from="EnemyAttack" to="." method="_on_projectile_fired"]

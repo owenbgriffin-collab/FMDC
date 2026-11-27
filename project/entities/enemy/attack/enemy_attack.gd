@@ -1,7 +1,7 @@
 @icon("res://addons/at-icons/node2d/bow.svg")
 extends RangedAttack
 
-@onready var _player_detector: PlayerDetector = %PlayerDetector
+@export var _player_detector: PlayerDetector
 
 
 func _get_target_position() -> Vector2:

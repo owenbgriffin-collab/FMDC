@@ -86,7 +86,7 @@ func _stop_movement() -> void:
 # --------------- STATE MACHINE --------------- #
 
 class State extends RefCounted:
-	var _player : Player
+	var _player: Player
 	
 	
 	func _init(player: Player):
