@@ -1,4 +1,4 @@
-@icon("res://addons/at-icons/node2d/dragon.svg")
+@icon("res://addons/at-icons/node2d/skull.svg")
 class_name Enemy
 extends CharacterBody2D
 

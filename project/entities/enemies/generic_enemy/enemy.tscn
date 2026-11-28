@@ -120,7 +120,7 @@ shape = SubResource("RectangleShape2D_8lgx1")
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_jk5xl")
-animation = &"attack"
+animation = &"walk"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=43763183]
 libraries/ = SubResource("AnimationLibrary_srcs2")
