@@ -21,7 +21,7 @@ var state := RefCounted.new():
 			state.on_enter()
 
 @onready var movement_timer: Timer = $MovementTimer
-@onready var enemy_attack: Node2D = $EnemyAttack
+@onready var enemy_attack: Attack = $EnemyAttack
 @onready var player_detector: PlayerDetector = $PlayerDetector
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _sprite_on_fire: Sprite2D = $SpriteOnFire

@@ -1,5 +1,5 @@
 @icon("res://addons/at-icons/node2d/bow.svg")
-extends RangedAttack
+extends Attack
 
 @export var _player_detector: PlayerDetector
 

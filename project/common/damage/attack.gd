@@ -1,5 +1,5 @@
 @icon("res://addons/at-icons/node2d/flintlock.svg")
-class_name RangedAttack
+class_name Attack
 extends Node2D
 ## Base class for all ranged attacks in the game.
 

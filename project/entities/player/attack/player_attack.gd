@@ -1,4 +1,4 @@
-extends RangedAttack
+extends Attack
 
 
 func _get_target_position() -> Vector2:
