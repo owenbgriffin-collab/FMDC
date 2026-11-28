@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://dyfj1k2vkoe4k"]
 
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_q8fq4"]
+
 [node name="SwordEnemy" type="Node2D" unique_id=1812852968]
+
+[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("1_q8fq4")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=1096560226]

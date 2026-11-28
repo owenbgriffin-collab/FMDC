@@ -23,10 +23,9 @@ var state := RefCounted.new():
 @onready var movement_timer: Timer = $MovementTimer
 @onready var enemy_attack: Attack = $EnemyAttack
 @onready var player_detector: PlayerDetector = $PlayerDetector
-@onready var _sprite: Sprite2D = $Sprite
-@onready var _sprite_on_fire: Sprite2D = $SpriteOnFire
+@onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
-@onready var animation_player: AnimationPlayer = $Sprite/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 
@@ -53,11 +52,8 @@ func _on_hit(damage_amount: float) -> void:
 		fx.global_position = global_position
 		queue_free()
 	else:
-		_sprite.hide()
-		_sprite_on_fire.show()
+		_sprite.play("hit")
 		await get_tree().create_timer(FIRE_TIME).timeout
-		_sprite.show()
-		_sprite_on_fire.hide()
 
 
 ## Godot does not see the timer being used in the wander state.
@@ -117,7 +113,10 @@ class ChaseState extends State:
 		var _closest_player := _player_detector.get_nearest_player()
 		var direction: Vector2 = _enemy.global_position.direction_to(_closest_player.global_position)
 		_enemy.velocity = direction * _enemy.chase_speed
+		_enemy._sprite.play("attack")
+		await _enemy._sprite.animation_finished
 		_enemy.enemy_attack.attack()
+		_enemy._sprite.play("walk")
 	
 	
 	func _on_no_player_detected():
