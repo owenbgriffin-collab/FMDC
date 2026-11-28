@@ -14,13 +14,13 @@ const FIRE_TIME := 0.25 # seconds on fire
 @export_category("Health")
 @export var _health: float = 3.0
 
-var state := RefCounted.new():
+var _state := RefCounted.new():
 	set(value):
-		state = value
-		if state.has_method("on_enter"):
-			state.on_enter()
+		_state = value
+		if _state.has_method("on_enter"):
+			_state.on_enter()
 
-@onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _sprite: AnimationPlayer = $Sprite2D/AnimationPlayer
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
 
 # Supress warnings for "unused private vars"
@@ -29,17 +29,18 @@ var state := RefCounted.new():
 @onready var _movement_timer: Timer = $MovementTimer
 @onready var _enemy_attack: Attack = $EnemyAttack
 @onready var _player_detector: PlayerDetector = $PlayerDetector
+@onready var _sprite_2d: Sprite2D = $Sprite2D
 @warning_ignore_restore("unused_private_class_variable")
 
 
 func _ready() -> void:
 	health_bar.visible = false
-	state = WanderState.new(self)
+	_state = WanderState.new(self)
 	health_bar.visible = false
+	_sprite.play("walk")
 
 
 func _physics_process(_delta: float) -> void:
-	_sprite.play("walk")
 	move_and_slide()
 
 
@@ -116,12 +117,14 @@ class ChaseState extends State:
 		var direction: Vector2 = _enemy.global_position.direction_to(_closest_player.global_position)
 		_enemy.velocity = direction * _enemy.chase_speed
 		_enemy._sprite.play("attack")
-		await _enemy._sprite.animation_finished
+		await _enemy.get_tree().process_frame
+		await _enemy._sprite_2d.texture_changed
 		_enemy._enemy_attack.attack()
+		await _enemy._sprite.animation_finished
 		_enemy._sprite.play("walk")
 	
 	
 	func _on_no_player_detected():
 		_enemy.velocity.x = 0
 		_enemy.velocity.y = 0
-		_enemy.state = WanderState.new(_enemy)
+		_enemy._state = WanderState.new(_enemy)

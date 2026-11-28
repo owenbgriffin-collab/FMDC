@@ -1,14 +1,5 @@
 [gd_scene format=3 uid="uid://dyfj1k2vkoe4k"]
 
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_q8fq4"]
-[ext_resource type="Script" uid="uid://dhm1xj2n0ayyu" path="res://entities/enemies/sword_enemy/sword_enemy.gd" id="1_x4h5f"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_jk5xl"]
-
-[node name="SwordEnemy" type="Node2D" unique_id=1812852968]
-script = ExtResource("1_x4h5f")
-
-[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("1_q8fq4")]
-
-[node name="SwordSprite" type="AnimatedSprite2D" parent="." unique_id=252398421]
-sprite_frames = SubResource("SpriteFrames_jk5xl")
+[node name="Enemy" unique_id=866390931 instance=ExtResource("1_q8fq4")]
