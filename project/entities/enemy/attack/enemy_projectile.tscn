@@ -11,6 +11,7 @@ size = Vector2(20, 12)
 
 [node name="Projectile" type="Node2D" parent="." unique_id=874353972]
 script = ExtResource("1_3cvm7")
+travel_speed = 4.0
 hitbox_layer = 3
 hitbox_mask = 3
 

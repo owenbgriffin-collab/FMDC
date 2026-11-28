@@ -11,7 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
-size = Vector2(52, 31)
+size = Vector2(52, 56)
 
 [sub_resource type="Animation" id="Animation_ph7lu"]
 length = 0.001
@@ -52,7 +52,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
-size = Vector2(50, 29.5)
+size = Vector2(50, 55.5)
 
 [sub_resource type="SystemFont" id="SystemFont_5umcj"]
 font_names = PackedStringArray("Monospace")
@@ -67,10 +67,11 @@ collision_mask = 3
 script = ExtResource("1_esv4w")
 health_bar = NodePath("EnemyHealth")
 death_fx = ExtResource("2_itxuh")
+chase_speed = 110.0
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
-position = Vector2(0, 9.5)
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
@@ -82,6 +83,7 @@ texture = ExtResource("3_eaj7m")
 libraries/ = SubResource("AnimationLibrary_srcs2")
 
 [node name="SpriteOnFire" type="Sprite2D" parent="." unique_id=1294381320]
+visible = false
 texture_filter = 1
 scale = Vector2(3, 3)
 texture = ExtResource("3_721x4")
@@ -97,7 +99,7 @@ projectile_scene = ExtResource("4_c38me")
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
-position = Vector2(0, 9.75)
+position = Vector2(0, -3.25)
 shape = SubResource("RectangleShape2D_x31un")
 
 [node name="EnemyHealth" type="ProgressBar" parent="." unique_id=359505060]

@@ -175,6 +175,7 @@ limit_bottom = 800
 [node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
 unique_name_in_owner = true
 script = ExtResource("3_uxov2")
+_attack_time = 0.25
 projectile_scene = ExtResource("4_jnjyq")
 sound_effect = NodePath("../HitSoundPlayer")
 

@@ -38,7 +38,7 @@ offset_left = -64.0
 offset_top = -64.0
 offset_right = 64.0
 offset_bottom = 64.0
-color = Color(0.7146291, 0.71462905, 0.71462905, 1)
+color = Color(0.25275356, 0.25275356, 0.25275356, 1)
 
 [node name="DarkRect2" type="ColorRect" parent="Bg" unique_id=974691285]
 anchors_preset = 8
@@ -52,7 +52,7 @@ offset_right = 192.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 
 [node name="LightRect1" type="ColorRect" parent="Bg" unique_id=34516770]
 anchors_preset = 8
@@ -66,7 +66,7 @@ offset_right = 192.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+color = Color(0.29072073, 0.29072073, 0.29072067, 1)
 
 [node name="LightRect2" type="ColorRect" parent="Bg" unique_id=167825735]
 anchors_preset = 8
@@ -80,7 +80,7 @@ offset_right = 64.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
 [node name="Outside" type="Node2D" parent="." unique_id=1573506343]
 
