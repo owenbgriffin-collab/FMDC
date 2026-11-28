@@ -31,19 +31,14 @@ var _state := State.new(self):
 
 # Vars used by state objects.
 # Analyzer doesn't know that.
-@warning_ignore("unused_private_class_variable")
-@onready var _player_attack: Node2D = %PlayerAttack # AttackState
-@warning_ignore("unused_private_class_variable")
-@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer # HurtState
-@warning_ignore("unused_private_class_variable")
-@onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer # DeathState
-@warning_ignore("unused_private_class_variable")
-# LocomotionState
+@warning_ignore_start("unused_private_class_variable")
+@onready var _player_attack: Node2D = %PlayerAttack
+@onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
+@onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
 @onready var _input_reader : InputReader = %InputReader 
-@warning_ignore("unused_private_class_variable")
 @onready var _sprite : Sprite2D = $Sprite
-@warning_ignore("unused_private_class_variable")
 @onready var _animation : AnimationPlayer = $Sprite/AnimationPlayer
+@warning_ignore_restore("unused_private_class_variable")
 
 
 ## State setting moved to ready to ensure that

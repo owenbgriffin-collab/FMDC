@@ -20,13 +20,16 @@ var state := RefCounted.new():
 		if state.has_method("on_enter"):
 			state.on_enter()
 
-@onready var movement_timer: Timer = $MovementTimer
-@onready var enemy_attack: Attack = $EnemyAttack
-@onready var player_detector: PlayerDetector = $PlayerDetector
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+# Supress warnings for "unused private vars"
+# since they are used in states.
+@warning_ignore_start("unused_private_class_variable")
+@onready var _movement_timer: Timer = $MovementTimer
+@onready var _enemy_attack: Attack = $EnemyAttack
+@onready var _player_detector: PlayerDetector = $PlayerDetector
+@warning_ignore_restore("unused_private_class_variable")
 
 
 func _ready() -> void:
@@ -36,7 +39,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	animation_player.play("walk")
+	_sprite.play("walk")
 	move_and_slide()
 
 
@@ -78,8 +81,8 @@ class State extends RefCounted:
 	
 	func _init(enemy: Enemy):
 		_enemy = enemy
-		_player_detector = enemy.player_detector
-		_movement_timer = enemy.movement_timer
+		_player_detector = enemy._player_detector
+		_movement_timer = enemy._movement_timer
 
 
 class WanderState extends State:
@@ -87,7 +90,6 @@ class WanderState extends State:
 		
 	func on_enter() -> void:
 		_movement_timer.timeout.connect(_on_movement_timer_timeout)
-		_player_detector = _enemy.player_detector
 		_player_detector.player_detected.connect(_on_player_detected)
 	
 	
@@ -97,7 +99,7 @@ class WanderState extends State:
 	
 	
 	func _on_player_detected(_player_location: Node2D):
-		_enemy.state = ChaseState.new(_enemy)
+		_enemy._state = ChaseState.new(_enemy)
 
 
 class ChaseState extends State:
@@ -115,7 +117,7 @@ class ChaseState extends State:
 		_enemy.velocity = direction * _enemy.chase_speed
 		_enemy._sprite.play("attack")
 		await _enemy._sprite.animation_finished
-		_enemy.enemy_attack.attack()
+		_enemy._enemy_attack.attack()
 		_enemy._sprite.play("walk")
 	
 	
