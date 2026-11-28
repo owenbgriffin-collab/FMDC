@@ -10,29 +10,19 @@
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/attack/enemy_attack.gd" id="4_ecd4o"]
 [ext_resource type="Texture2D" uid="uid://uyy8my76tjws" path="res://entities/enemies/generic_enemy/sprites/ranged_skeleton_attack_2.png" id="4_xitkd"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/generic_enemy/hurtbox.tscn" id="6_gnbxk"]
+[ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/generic_enemy/sprites/skeleton_walking_1.png" id="7_lsl71"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
+[ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/generic_enemy/sprites/skeleton_walking_2.png" id="8_3b0dw"]
 
 [sub_resource type="Animation" id="Animation_ph7lu"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:flip_h")
+tracks/0/path = NodePath("Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -89,31 +79,19 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_n8k0w"]
 resource_name = "walk"
-length = 0.4
+length = 0.5
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:flip_h")
+tracks/0/path = NodePath("Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_eaj7m")]
+"values": [ExtResource("7_lsl71"), ExtResource("8_3b0dw")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_srcs2"]

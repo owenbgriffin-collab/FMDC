@@ -116,6 +116,8 @@ class ChaseState extends State:
 		var _closest_player := _player_detector.get_nearest_player()
 		var direction: Vector2 = _enemy.global_position.direction_to(_closest_player.global_position)
 		_enemy.velocity = direction * _enemy.chase_speed
+		
+		# Projectile thrown after a windup animation
 		_enemy._sprite.play("attack")
 		await _enemy.get_tree().process_frame
 		await _enemy._sprite_2d.texture_changed
