@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3spa5eb7owgr"
-path="res://.godot/imported/heavy_ranged_skeleton.png-5a4ac63e6575dfee13cfe8a6d634dcbe.ctex"
+uid="uid://cqs0nykimcnae"
+path="res://.godot/imported/ranged_skeleton_attack_1.png-cf6c7dded8c00b0498e254b5e8cf6302.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemy/sprites/heavy_ranged_skeleton.png"
-dest_files=["res://.godot/imported/heavy_ranged_skeleton.png-5a4ac63e6575dfee13cfe8a6d634dcbe.ctex"]
+source_file="res://entities/enemies/generic_enemy/sprites/ranged_skeleton_attack_1.png"
+dest_files=["res://.godot/imported/ranged_skeleton_attack_1.png-cf6c7dded8c00b0498e254b5e8cf6302.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwwi8xhch2fob"]
 
-[ext_resource type="Script" uid="uid://dqsnlhfrpbylg" path="res://entities/enemy/player_detector.gd" id="1_omr36"]
+[ext_resource type="Script" uid="uid://dqsnlhfrpbylg" path="res://entities/enemies/generic_enemy/player_detector.gd" id="1_omr36"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8lgx1"]
 radius = 226.71568

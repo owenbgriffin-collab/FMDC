@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bp6fvauwhs43k"
-path="res://.godot/imported/fire_hit.wav-58c01351e11b5a1d73065e1a13668701.sample"
+path="res://.godot/imported/fire_hit.wav-26135874361a27f5ce509d1adf75a383.sample"
 
 [deps]
 
-source_file="res://entities/enemy/sound_effects/fire_hit.wav"
-dest_files=["res://.godot/imported/fire_hit.wav-58c01351e11b5a1d73065e1a13668701.sample"]
+source_file="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav"
+dest_files=["res://.godot/imported/fire_hit.wav-26135874361a27f5ce509d1adf75a383.sample"]
 
 [params]
 

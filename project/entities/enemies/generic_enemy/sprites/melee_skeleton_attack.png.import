@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://03vi6lovrle"
-path="res://.godot/imported/melee_skull.png-032a46d23c38b89b14cfa1821bf9bce7.ctex"
+uid="uid://cvos6d3prprds"
+path="res://.godot/imported/melee_skeleton_attack.png-3d3a6de7f09480d1eda3f51a5fcc4db8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemy/sprites/melee_skull.png"
-dest_files=["res://.godot/imported/melee_skull.png-032a46d23c38b89b14cfa1821bf9bce7.ctex"]
+source_file="res://entities/enemies/generic_enemy/sprites/melee_skeleton_attack.png"
+dest_files=["res://.godot/imported/melee_skeleton_attack.png-3d3a6de7f09480d1eda3f51a5fcc4db8.ctex"]
 
 [params]
 

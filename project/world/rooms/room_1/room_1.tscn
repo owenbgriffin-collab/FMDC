@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="1_2otyv"]
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_p6f22"]
-[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemy/enemy.tscn" id="2_j6sld"]
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://world/objects/spike.tscn" id="4_h00nm"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]

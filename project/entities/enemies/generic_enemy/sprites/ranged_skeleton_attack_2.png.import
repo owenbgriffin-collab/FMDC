@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dycbrnyj5uw5c"
-path="res://.godot/imported/skeleton_fuming.png-5a0f39dbebfecd605d4bc4a919fc0316.ctex"
+uid="uid://uyy8my76tjws"
+path="res://.godot/imported/ranged_skeleton_attack_2.png-4053b40ce9b6454b4b2275e8d265d409.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemy/sprites/skeleton_fuming.png"
-dest_files=["res://.godot/imported/skeleton_fuming.png-5a0f39dbebfecd605d4bc4a919fc0316.ctex"]
+source_file="res://entities/enemies/generic_enemy/sprites/ranged_skeleton_attack_2.png"
+dest_files=["res://.godot/imported/ranged_skeleton_attack_2.png-4053b40ce9b6454b4b2275e8d265d409.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chjtw7q82je4m"
-path="res://.godot/imported/skeleton_sprite.png-0805e47d11a75a0fce79467721d8fb74.ctex"
+uid="uid://bv0w06cs2akml"
+path="res://.godot/imported/slime_sprite2.png-dc168b1ee475a847e03cb3f26315b751.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemy/sprites/skeleton_sprite.png"
-dest_files=["res://.godot/imported/skeleton_sprite.png-0805e47d11a75a0fce79467721d8fb74.ctex"]
+source_file="res://entities/enemies/generic_enemy/sprites/slime_sprite2.png"
+dest_files=["res://.godot/imported/slime_sprite2.png-dc168b1ee475a847e03cb3f26315b751.ctex"]
 
 [params]
 
