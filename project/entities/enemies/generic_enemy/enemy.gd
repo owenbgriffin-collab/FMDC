@@ -4,15 +4,19 @@ extends CharacterBody2D
 
 signal projectile_fired(projectile: Node2D)
 
-const FIRE_TIME := 0.25 # seconds on fire
+const TIME_HIT := 0.25 # seconds on fire
 
-@export var health_bar: ProgressBar
+@export_category("Visuals and Audio")
+@export var animation_player: AnimationPlayer
 @export var death_fx: PackedScene
+@export_category("Health")
+@export var health: float = 3.0
+@export var health_bar: ProgressBar
 @export_category("Movement")
 @export var wander_speed: float = 50.0
 @export var chase_speed: float = 150.0
-@export_category("Health")
-@export var _health: float = 3.0
+@export_category("Attack")
+@export var enemy_attack: Attack
 
 var _state := RefCounted.new():
 	set(value):
@@ -20,14 +24,12 @@ var _state := RefCounted.new():
 		if _state.has_method("on_enter"):
 			_state.on_enter()
 
-@onready var _sprite: AnimationPlayer = $Sprite2D/AnimationPlayer
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
 
 # Supress warnings for "unused private vars"
 # since they are used in states.
 @warning_ignore_start("unused_private_class_variable")
 @onready var _movement_timer: Timer = $MovementTimer
-@onready var _enemy_attack: Attack = $EnemyAttack
 @onready var _player_detector: PlayerDetector = $PlayerDetector
 @onready var _sprite_2d: Sprite2D = $Sprite2D
 @warning_ignore_restore("unused_private_class_variable")
@@ -37,7 +39,7 @@ func _ready() -> void:
 	health_bar.visible = false
 	_state = WanderState.new(self)
 	health_bar.visible = false
-	_sprite.play("walk")
+	animation_player.play("walk")
 
 
 func _physics_process(_delta: float) -> void:
@@ -45,19 +47,19 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_hit(damage_amount: float) -> void:
-	_health -= damage_amount
+	health -= damage_amount
 	health_bar.visible = true
 	_hit_sound_player.play()
 	if health_bar:
-		health_bar.value = _health
-	if _health <= 0:
+		health_bar.value = health
+	if health <= 0:
 		var fx: Node2D = death_fx.instantiate()
 		add_sibling(fx)
 		fx.global_position = global_position
 		queue_free()
 	else:
-		_sprite.play("hit")
-		await get_tree().create_timer(FIRE_TIME).timeout
+		animation_player.play("hit")
+		await get_tree().create_timer(TIME_HIT).timeout
 
 
 ## Godot does not see the timer being used in the wander state.
@@ -118,12 +120,12 @@ class ChaseState extends State:
 		_enemy.velocity = direction * _enemy.chase_speed
 		
 		# Projectile thrown after a windup animation
-		_enemy._sprite.play("attack")
+		_enemy.animation_player.play("attack")
 		await _enemy.get_tree().process_frame
 		await _enemy._sprite_2d.texture_changed
 		_enemy._enemy_attack.attack()
-		await _enemy._sprite.animation_finished
-		_enemy._sprite.play("walk")
+		await _enemy.animation_player.animation_finished
+		_enemy.animation_player.play("walk")
 	
 	
 	func _on_no_player_detected():
