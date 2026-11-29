@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dycbrnyj5uw5c"
-path="res://.godot/imported/skeleton_fuming.png-f79507e83287fc505c28ae0c34f84ac4.ctex"
+uid="uid://b6q3pkmddipb4"
+path="res://.godot/imported/skeleton_walking_1.png-c43c04da1edd8de050efa8ca39c23144.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/generic_enemy/sprites/skeleton_fuming.png"
-dest_files=["res://.godot/imported/skeleton_fuming.png-f79507e83287fc505c28ae0c34f84ac4.ctex"]
+source_file="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png"
+dest_files=["res://.godot/imported/skeleton_walking_1.png-c43c04da1edd8de050efa8ca39c23144.ctex"]
 
 [params]
 

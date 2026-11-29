@@ -10,11 +10,12 @@ const TIME_HIT := 0.25 # seconds on fire
 @export var animation_player: AnimationPlayer
 @export var death_fx: PackedScene
 @export_category("Health")
-@export var health: float = 3.0
+@export var health := 3.0
 @export var health_bar: ProgressBar
 @export_category("Movement")
-@export var wander_speed: float = 50.0
-@export var chase_speed: float = 150.0
+@export var wander_speed := 50.0
+@export var chase_speed := 150.0
+@export var thinking_time := 1.0
 @export_category("Attack")
 @export var enemy_attack: Attack
 
@@ -25,13 +26,13 @@ var _state := RefCounted.new():
 			_state.on_enter()
 
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
+@onready var _movement_timer: Timer = $MovementTimer
 
 # Supress warnings for "unused private vars"
 # since they are used in states.
 @warning_ignore_start("unused_private_class_variable")
-@onready var _movement_timer: Timer = $MovementTimer
 @onready var _player_detector: PlayerDetector = $PlayerDetector
-@onready var _sprite_2d: Sprite2D = $Sprite2D
+@onready var _sprite_2d: Sprite2D = $Sprite
 @warning_ignore_restore("unused_private_class_variable")
 
 
@@ -39,6 +40,7 @@ func _ready() -> void:
 	health_bar.visible = false
 	_state = WanderState.new(self)
 	health_bar.visible = false
+	_movement_timer.wait_time = thinking_time
 	animation_player.play("walk")
 
 
@@ -121,9 +123,7 @@ class ChaseState extends State:
 		
 		# Projectile thrown after a windup animation
 		_enemy.animation_player.play("attack")
-		await _enemy.get_tree().process_frame
-		await _enemy._sprite_2d.texture_changed
-		_enemy._enemy_attack.attack()
+		_enemy.enemy_attack.attack()
 		await _enemy.animation_player.animation_finished
 		_enemy.animation_player.play("walk")
 	

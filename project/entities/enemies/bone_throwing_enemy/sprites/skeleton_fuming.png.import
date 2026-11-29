@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba3eb6sd6ra5t"
-path="res://.godot/imported/melee_skeleton_attack.png-3d3a6de7f09480d1eda3f51a5fcc4db8.ctex"
+uid="uid://dycbrnyj5uw5c"
+path="res://.godot/imported/skeleton_fuming.png-39cfb45bdb89a4cfc2c5b9aa83e86437.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/generic_enemy/sprites/melee_skeleton_attack.png"
-dest_files=["res://.godot/imported/melee_skeleton_attack.png-3d3a6de7f09480d1eda3f51a5fcc4db8.ctex"]
+source_file="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_fuming.png"
+dest_files=["res://.godot/imported/skeleton_fuming.png-39cfb45bdb89a4cfc2c5b9aa83e86437.ctex"]
 
 [params]
 

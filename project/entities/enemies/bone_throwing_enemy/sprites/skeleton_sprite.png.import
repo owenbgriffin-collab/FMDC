@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uyy8my76tjws"
-path="res://.godot/imported/ranged_skeleton_attack_2.png-4053b40ce9b6454b4b2275e8d265d409.ctex"
+uid="uid://chjtw7q82je4m"
+path="res://.godot/imported/skeleton_sprite.png-c6f325f43fa338bf5bad7746f7103050.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/generic_enemy/sprites/ranged_skeleton_attack_2.png"
-dest_files=["res://.godot/imported/ranged_skeleton_attack_2.png-4053b40ce9b6454b4b2275e8d265d409.ctex"]
+source_file="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_sprite.png"
+dest_files=["res://.godot/imported/skeleton_sprite.png-c6f325f43fa338bf5bad7746f7103050.ctex"]
 
 [params]
 

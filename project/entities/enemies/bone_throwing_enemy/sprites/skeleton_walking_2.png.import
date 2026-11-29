@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://03vi6lovrle"
-path="res://.godot/imported/melee_skull.png-d092cd1c0e248c2e493fd814526bc161.ctex"
+uid="uid://chp28l347e5xw"
+path="res://.godot/imported/skeleton_walking_2.png-ca14e6c43ef5ed41b735e630b81a27b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/generic_enemy/sprites/melee_skull.png"
-dest_files=["res://.godot/imported/melee_skull.png-d092cd1c0e248c2e493fd814526bc161.ctex"]
+source_file="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png"
+dest_files=["res://.godot/imported/skeleton_walking_2.png-ca14e6c43ef5ed41b735e630b81a27b0.ctex"]
 
 [params]
 
