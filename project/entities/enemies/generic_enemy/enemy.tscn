@@ -28,12 +28,12 @@ death_fx = ExtResource("2_itxuh")
 health_bar = NodePath("EnemyHealth")
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
+[node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
+unique_name_in_owner = true
+
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
-
-[node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
-unique_name_in_owner = true
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
 collision_layer = 4
