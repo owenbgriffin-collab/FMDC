@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://entities/enemies/generic_enemy/enemy.gd" id="1_esv4w"]
 [ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/generic_enemy/death_fx.tscn" id="2_itxuh"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/generic_enemy/player_detector.tscn" id="3_gnbxk"]
-[ext_resource type="Texture2D" uid="uid://uyy8my76tjws" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_2.png" id="3_ne6iq"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/generic_enemy/hurtbox.tscn" id="6_gnbxk"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="8_2ghy8"]
 
@@ -32,13 +31,6 @@ metadata/_custom_type_script = "uid://0ssyew3arbs4"
 [node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
-
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1472968215]
-unique_name_in_owner = true
-visible = false
-texture_filter = 1
-scale = Vector2(3, 3)
-texture = ExtResource("3_ne6iq")
 
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true

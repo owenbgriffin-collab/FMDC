@@ -104,8 +104,9 @@ _data = {
 [node name="BoneThrowingEnemy" type="Node2D" unique_id=741859620]
 script = ExtResource("1_ag7yd")
 
-[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("animation_player", "enemy_attack") instance=ExtResource("2_2dj2j")]
+[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("animation_player", "sprite", "enemy_attack") instance=ExtResource("2_2dj2j")]
 animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2")
 chase_speed = 110.0
 enemy_attack = NodePath("Attack")
 

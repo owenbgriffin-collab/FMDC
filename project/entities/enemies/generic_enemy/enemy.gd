@@ -8,6 +8,7 @@ const TIME_HIT := 0.25 # seconds on fire
 
 @export_category("Visuals and Audio")
 @export var animation_player: AnimationPlayer
+@export var sprite: Sprite2D
 @export var death_fx: PackedScene
 @export_category("Health")
 @export var health := 3.0
@@ -19,6 +20,7 @@ const TIME_HIT := 0.25 # seconds on fire
 @export_category("Attack")
 @export var enemy_attack: Attack
 
+var facing_right := true
 var _state := RefCounted.new():
 	set(value):
 		_state = value
@@ -32,7 +34,6 @@ var _state := RefCounted.new():
 # since they are used in states.
 @warning_ignore_start("unused_private_class_variable")
 @onready var _player_detector: PlayerDetector = $PlayerDetector
-@onready var _sprite_2d: Sprite2D = $Sprite
 @warning_ignore_restore("unused_private_class_variable")
 
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	sprite.flip_h = (velocity.x > 0.0) == facing_right
 
 
 func _on_hit(damage_amount: float) -> void:
