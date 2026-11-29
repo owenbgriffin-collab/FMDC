@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8hseehq3dclw"]
+
+[ext_resource type="Script" uid="uid://cecqviexdlo1u" path="res://entities/enemies/generic_enemy/death_fx.gd" id="1_xx7fw"]
+[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://entities/enemies/generic_enemy/sound_effects/enemy_death.wav" id="2_48evr"]
+
+[node name="EnemyDeathFx" type="Node2D" unique_id=374609023]
+script = ExtResource("1_xx7fw")
+
+[node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1705402896]
+stream = ExtResource("2_48evr")
+autoplay = true
+
+[connection signal="finished" from="EnemyDeathPlayer" to="." method="_on_sound_finished"]

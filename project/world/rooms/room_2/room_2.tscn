@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://world/rooms/room_1/room_1.tres" id="3_bylct"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="4_13qvk"]
 [ext_resource type="PackedScene" uid="uid://b20c20d2774mq" path="res://world/objects/bookshelf/bookshelf.tscn" id="5_qgqlj"]
-[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemy/enemy.tscn" id="6_1kamh"]
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="6_1kamh"]
 [ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://world/rooms/room_2/win_area.tscn" id="9_t3ehk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]

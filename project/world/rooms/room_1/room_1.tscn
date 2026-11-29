@@ -2,11 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="1_2otyv"]
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_p6f22"]
-[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemy/enemy.tscn" id="2_j6sld"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b88ku5iapu1um" path="res://world/objects/spike.tscn" id="4_h00nm"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
+[ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="7_6jv4k"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 
@@ -38,7 +38,7 @@ offset_left = -64.0
 offset_top = -64.0
 offset_right = 64.0
 offset_bottom = 64.0
-color = Color(0.7146291, 0.71462905, 0.71462905, 1)
+color = Color(0.25275356, 0.25275356, 0.25275356, 1)
 
 [node name="DarkRect2" type="ColorRect" parent="Bg" unique_id=974691285]
 anchors_preset = 8
@@ -52,7 +52,7 @@ offset_right = 192.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 
 [node name="LightRect1" type="ColorRect" parent="Bg" unique_id=34516770]
 anchors_preset = 8
@@ -66,7 +66,7 @@ offset_right = 192.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+color = Color(0.29072073, 0.29072073, 0.29072067, 1)
 
 [node name="LightRect2" type="ColorRect" parent="Bg" unique_id=167825735]
 anchors_preset = 8
@@ -80,7 +80,7 @@ offset_right = 64.0
 offset_bottom = 192.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
 [node name="Outside" type="Node2D" parent="." unique_id=1573506343]
 
@@ -158,8 +158,5 @@ position = Vector2(-73, 0)
 [node name="Enemies" type="Node2D" parent="." unique_id=977819875]
 unique_name_in_owner = true
 
-[node name="Enemy" parent="Enemies" unique_id=861155627 instance=ExtResource("2_j6sld")]
-position = Vector2(-538, -587)
-
-[node name="Enemy2" parent="Enemies" unique_id=866390931 instance=ExtResource("2_j6sld")]
-position = Vector2(492, 431)
+[node name="BoneThrowingEnemy" parent="Enemies" unique_id=741859620 groups=["enemies"] instance=ExtResource("7_6jv4k")]
+position = Vector2(-540, -598)
