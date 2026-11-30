@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://clm85ugimd5n1"]
+
+[ext_resource type="Script" uid="uid://dobx6mbmxg8wy" path="res://entities/enemies/archer_enemy/archer_enemy.gd" id="1_8s00x"]
+
+[node name="ArcherEnemy" type="Node2D" unique_id=1414956094]
+script = ExtResource("1_8s00x")
