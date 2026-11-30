@@ -9,7 +9,4 @@ script = ExtResource("1_ag7yd")
 [node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("2_2dj2j")]
 chase_speed = 110.0
 
-[node name="Attack" parent="Enemy" index="3" unique_id=1333510336 node_paths=PackedStringArray("_player_detector")]
-_player_detector = NodePath("../PlayerDetector")
-
 [editable path="Enemy"]

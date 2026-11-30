@@ -117,15 +117,12 @@ subpixel_positioning = 0
 [sub_resource type="Theme" id="Theme_2ghy8"]
 default_font = SubResource("SystemFont_5umcj")
 
-[node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("animation_player", "sprite", "health_bar", "enemy_attack") groups=["enemies"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("enemy_attack") groups=["enemies"]]
 texture_filter = 1
 collision_layer = 5
 collision_mask = 3
 script = ExtResource("1_esv4w")
-animation_player = NodePath("AnimationPlayer")
-sprite = NodePath("Sprite")
 death_fx = ExtResource("2_itxuh")
-health_bar = NodePath("EnemyHealth")
 enemy_attack = NodePath("Attack")
 metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
@@ -141,8 +138,9 @@ scale = Vector2(3, 3)
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_ea4h8")
 
-[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("sound_effect") instance=ExtResource("12_1kwul")]
+[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("_player_detector", "sound_effect") instance=ExtResource("12_1kwul")]
 script = ExtResource("13_im4cb")
+_player_detector = NodePath("../PlayerDetector")
 projectile_scene = ExtResource("14_0j15c")
 sound_effect = NodePath("AttackSound")
 
@@ -159,7 +157,7 @@ shape = SubResource("RectangleShape2D_x31un")
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true
 
-[node name="EnemyHealth" type="ProgressBar" parent="." unique_id=359505060]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=359505060]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 10
 anchor_right = 1.0
@@ -178,6 +176,8 @@ stream = ExtResource("8_2ghy8")
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 unique_name_in_owner = true
 autostart = true
+
+[node name="EnemyDeathFx" parent="." unique_id=374609023 instance=ExtResource("2_itxuh")]
 
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]
