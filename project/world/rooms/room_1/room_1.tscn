@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="7_6jv4k"]
+[ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="7_wocfu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 
@@ -153,3 +154,6 @@ unique_name_in_owner = true
 
 [node name="BoneThrowingEnemy" parent="Enemies" unique_id=741859620 groups=["enemies"] instance=ExtResource("7_6jv4k")]
 position = Vector2(-23, -250)
+
+[node name="ArcherEnemy" parent="Enemies" unique_id=1414956094 instance=ExtResource("7_wocfu")]
+position = Vector2(157, -337)
