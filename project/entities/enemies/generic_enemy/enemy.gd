@@ -23,11 +23,14 @@ var _state := RefCounted.new():
 		if _state.has_method("on_enter"):
 			_state.on_enter()
 
+var _damage_tween: Tween
+
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
 @onready var _movement_timer: Timer = $MovementTimer
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
-@onready var _health_bar: ProgressBar = $HealthBar
+@onready var _damage_bar: TextureProgressBar = $DamageBar
+@onready var _health_bar: TextureProgressBar = $HealthBar
 
 # Supress warnings for "unused private vars"
 # since they are used in states.
@@ -39,8 +42,14 @@ var _state := RefCounted.new():
 
 func _ready() -> void:
 	_health_bar.visible = false
+	_damage_bar.visible = false
+	_health_bar.max_value = health
+	_damage_bar.max_value = health
+	_health_bar.value = health
+	_damage_bar.value = health
 	_state = WanderState.new(self)
 	_health_bar.visible = false
+	_damage_bar.visible = false
 	_movement_timer.wait_time = thinking_time
 	_animation_player.play("walk")
 
@@ -53,9 +62,10 @@ func _physics_process(_delta: float) -> void:
 func _on_hit(damage_amount: float) -> void:
 	health -= damage_amount
 	_health_bar.visible = true
+	_damage_bar.visible = true
 	_hit_sound_player.play()
-	if _health_bar:
-		_health_bar.value = health
+	health = max(health, 0.0)
+	_update_health_bars()
 	if health <= 0:
 		var fx: Node2D = death_fx.instantiate()
 		add_sibling(fx)
@@ -64,6 +74,22 @@ func _on_hit(damage_amount: float) -> void:
 	else:
 		_animation_player.play("hit")
 		await get_tree().create_timer(TIME_HIT).timeout
+
+
+func _update_health_bars() -> void:
+	var previous_health := _health_bar.value
+	_health_bar.value = health
+
+	if _damage_tween and _damage_tween.is_running():
+		_damage_tween.kill()
+
+	if health >= previous_health:
+		_damage_bar.value = health
+		return
+
+	_damage_tween = create_tween()
+	_damage_tween.tween_interval(0.2)
+	_damage_tween.tween_property(_damage_bar, "value", health, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 ## Godot does not see the timer being used in the wander state.

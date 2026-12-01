@@ -9,19 +9,16 @@
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="13_im4cb"]
 [ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://entities/enemies/bone_throwing_enemy/enemy_projectile.tscn" id="14_0j15c"]
 [ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav" id="15_f77w7"]
+[ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://common/hud/graphics/health_bar_upper.png" id="16_health"]
+[ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="17_health_bg"]
+[ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="18_damage"]
+[ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://common/hud/graphics/health_bar_outline.png" id="19_outline"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(50, 52.5)
-
-[sub_resource type="SystemFont" id="SystemFont_5umcj"]
-font_names = PackedStringArray("Monospace")
-subpixel_positioning = 0
-
-[sub_resource type="Theme" id="Theme_2ghy8"]
-default_font = SubResource("SystemFont_5umcj")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("enemy_attack") groups=["enemies"]]
 texture_filter = 1
@@ -59,18 +56,33 @@ shape = SubResource("RectangleShape2D_x31un")
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("3_gnbxk")]
 unique_name_in_owner = true
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=359505060]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = -37.0
-offset_top = -67.0
-offset_right = 38.0
-offset_bottom = -40.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-theme = SubResource("Theme_2ghy8")
+[node name="DamageBar" type="TextureProgressBar" parent="." unique_id=359505060]
+texture_filter = 1
+offset_left = -30.0
+offset_top = -81.0
+offset_right = 62.0
+offset_bottom = -49.0
+scale = Vector2(2, 2)
+mouse_filter = 2
 max_value = 3.0
+step = 0.01
+value = 3.0
+texture_under = ExtResource("17_health_bg")
+texture_progress = ExtResource("18_damage")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=359505061]
+texture_filter = 1
+offset_left = -30.0
+offset_top = -81.0
+offset_right = 62.0
+offset_bottom = -49.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_over = ExtResource("19_outline")
+texture_progress = ExtResource("16_health")
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
 stream = ExtResource("8_2ghy8")
