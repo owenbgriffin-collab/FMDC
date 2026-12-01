@@ -6,12 +6,9 @@ signal projectile_fired(projectile: Node2D)
 
 const TIME_HIT := 0.25 # seconds on fire
 
-@export_category("Visuals and Audio")
-@export var animation_player: AnimationPlayer
-@export var death_fx: PackedScene
 @export_category("Health")
 @export var health := 3.0
-@export var health_bar: ProgressBar
+@export var death_fx: PackedScene
 @export_category("Movement")
 @export var wander_speed := 50.0
 @export var chase_speed := 150.0
@@ -19,6 +16,7 @@ const TIME_HIT := 0.25 # seconds on fire
 @export_category("Attack")
 @export var enemy_attack: Attack
 
+var facing_right := true
 var _state := RefCounted.new():
 	set(value):
 		_state = value
@@ -27,40 +25,44 @@ var _state := RefCounted.new():
 
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
 @onready var _movement_timer: Timer = $MovementTimer
+@onready var _sprite: Sprite2D = $Sprite
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _health_bar: ProgressBar = $HealthBar
 
 # Supress warnings for "unused private vars"
 # since they are used in states.
 @warning_ignore_start("unused_private_class_variable")
 @onready var _player_detector: PlayerDetector = $PlayerDetector
-@onready var _sprite_2d: Sprite2D = $Sprite
+
 @warning_ignore_restore("unused_private_class_variable")
 
 
 func _ready() -> void:
-	health_bar.visible = false
+	_health_bar.visible = false
 	_state = WanderState.new(self)
-	health_bar.visible = false
+	_health_bar.visible = false
 	_movement_timer.wait_time = thinking_time
-	animation_player.play("walk")
+	_animation_player.play("walk")
 
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	_sprite.flip_h = (velocity.x > 0.0) == facing_right
 
 
 func _on_hit(damage_amount: float) -> void:
 	health -= damage_amount
-	health_bar.visible = true
+	_health_bar.visible = true
 	_hit_sound_player.play()
-	if health_bar:
-		health_bar.value = health
+	if _health_bar:
+		_health_bar.value = health
 	if health <= 0:
 		var fx: Node2D = death_fx.instantiate()
 		add_sibling(fx)
 		fx.global_position = global_position
 		queue_free()
 	else:
-		animation_player.play("hit")
+		_animation_player.play("hit")
 		await get_tree().create_timer(TIME_HIT).timeout
 
 
@@ -122,10 +124,10 @@ class ChaseState extends State:
 		_enemy.velocity = direction * _enemy.chase_speed
 		
 		# Projectile thrown after a windup animation
-		_enemy.animation_player.play("attack")
+		_enemy._animation_player.play("attack")
 		_enemy.enemy_attack.attack()
-		await _enemy.animation_player.animation_finished
-		_enemy.animation_player.play("walk")
+		await _enemy._animation_player.animation_finished
+		_enemy._animation_player.play("walk")
 	
 	
 	func _on_no_player_detected():

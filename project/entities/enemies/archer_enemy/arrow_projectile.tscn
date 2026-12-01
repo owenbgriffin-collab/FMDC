@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clitctbov0eun"]
+
+[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="1_wp74t"]
+[ext_resource type="Texture2D" uid="uid://c8e4qkchaow3a" path="res://entities/enemies/archer_enemy/sprites/arrow.png" id="2_yx2r6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(24, 10)
+
+[node name="ArrowProjectile" type="Node2D" unique_id=1895670487]
+
+[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_wp74t")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" parent_id_path=PackedInt32Array(874353972, 90236532) index="1" unique_id=1530116710]
+shape = SubResource("RectangleShape2D_jk5xl")
+
+[node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=787074716]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_yx2r6")
+
+[editable path="Projectile"]

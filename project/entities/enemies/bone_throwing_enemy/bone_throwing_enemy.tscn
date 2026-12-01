@@ -2,23 +2,19 @@
 
 [ext_resource type="Script" uid="uid://d1jf31acyup3j" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.gd" id="1_ag7yd"]
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="2_2dj2j"]
-[ext_resource type="Texture2D" uid="uid://chjtw7q82je4m" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_sprite.png" id="3_ks6pk"]
-[ext_resource type="Texture2D" uid="uid://cqs0nykimcnae" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_1.png" id="3_xm4or"]
-[ext_resource type="Texture2D" uid="uid://uyy8my76tjws" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_2.png" id="4_mjatg"]
-[ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="4_voe4g"]
-[ext_resource type="Texture2D" uid="uid://dycbrnyj5uw5c" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_fuming.png" id="5_mjatg"]
-[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="5_paqje"]
-[ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png" id="5_stfca"]
-[ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://entities/enemies/bone_throwing_enemy/enemy_projectile.tscn" id="6_paqje"]
-[ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png" id="6_ym131"]
-[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav" id="7_d7f3t"]
+[ext_resource type="Texture2D" uid="uid://cqs0nykimcnae" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_1.png" id="3_d7f3t"]
+[ext_resource type="Texture2D" uid="uid://uyy8my76tjws" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_2.png" id="4_jtfl1"]
+[ext_resource type="Texture2D" uid="uid://dycbrnyj5uw5c" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_fuming.png" id="5_xm4or"]
+[ext_resource type="Texture2D" uid="uid://chjtw7q82je4m" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_sprite.png" id="6_mjatg"]
+[ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png" id="7_stfca"]
+[ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png" id="8_ym131"]
 
-[sub_resource type="Animation" id="Animation_ph7lu"]
+[sub_resource type="Animation" id="Animation_iu6yt"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Enemy/Sprite2:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -28,99 +24,86 @@ tracks/0/keys = {
 "values": [null]
 }
 
-[sub_resource type="Animation" id="Animation_iu6yt"]
+[sub_resource type="Animation" id="Animation_d0aid"]
 resource_name = "attack"
-length = 0.39999999999999997
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Enemy/Sprite2:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.35),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("3_xm4or"), ExtResource("4_mjatg")]
+"values": [ExtResource("3_d7f3t"), ExtResource("4_jtfl1")]
 }
 
-[sub_resource type="Animation" id="Animation_stfca"]
+[sub_resource type="Animation" id="Animation_8uc8i"]
 resource_name = "hit"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Enemy/Sprite2:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("5_mjatg")]
+"values": [ExtResource("5_xm4or")]
 }
 
-[sub_resource type="Animation" id="Animation_ym131"]
-resource_name = "idle"
+[sub_resource type="Animation" id="Animation_shnl1"]
+resource_name = "ide"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Enemy/Sprite2:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_ks6pk")]
+"values": [ExtResource("6_mjatg")]
 }
 
-[sub_resource type="Animation" id="Animation_n8k0w"]
+[sub_resource type="Animation" id="Animation_0pg3y"]
 resource_name = "walk"
-length = 0.5
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Enemy/Sprite2:texture")
+tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("5_stfca"), ExtResource("6_ym131")]
+"values": [ExtResource("7_stfca"), ExtResource("8_ym131")]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_d7f3t"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q6h5m"]
 _data = {
-&"RESET": SubResource("Animation_ph7lu"),
-&"attack": SubResource("Animation_iu6yt"),
-&"hit": SubResource("Animation_stfca"),
-&"idle": SubResource("Animation_ym131"),
-&"walk": SubResource("Animation_n8k0w")
+&"RESET": SubResource("Animation_iu6yt"),
+&"attack": SubResource("Animation_d0aid"),
+&"hit": SubResource("Animation_8uc8i"),
+&"idle": SubResource("Animation_shnl1"),
+&"walk": SubResource("Animation_0pg3y")
 }
 
 [node name="BoneThrowingEnemy" type="Node2D" unique_id=741859620]
 script = ExtResource("1_ag7yd")
 
-[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("animation_player", "enemy_attack") instance=ExtResource("2_2dj2j")]
-animation_player = NodePath("AnimationPlayer")
+[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("2_2dj2j")]
 chase_speed = 110.0
-enemy_attack = NodePath("Attack")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=517071525]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_d7f3t")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=1807147521]
+libraries/ = SubResource("AnimationLibrary_q6h5m")
+autoplay = &"idle"
 
-[node name="Sprite2" type="Sprite2D" parent="Enemy" unique_id=1937224403]
-texture_filter = 1
-scale = Vector2(3, 3)
-
-[node name="Attack" parent="Enemy" unique_id=1333510336 node_paths=PackedStringArray("sound_effect") instance=ExtResource("4_voe4g")]
-script = ExtResource("5_paqje")
-projectile_scene = ExtResource("6_paqje")
-sound_effect = NodePath("AttackSound")
-
-[node name="AttackSound" type="AudioStreamPlayer2D" parent="Enemy/Attack" unique_id=726863763]
-stream = ExtResource("7_d7f3t")
+[editable path="Enemy"]
