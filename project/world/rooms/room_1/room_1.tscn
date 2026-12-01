@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_p6f22"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
-[ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="6_eynut"]
+[ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="6_eynut"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
@@ -151,5 +151,5 @@ position = Vector2(-73, 0)
 [node name="Enemies" type="Node2D" parent="." unique_id=977819875]
 unique_name_in_owner = true
 
-[node name="Enemy" parent="Enemies" unique_id=866390931 instance=ExtResource("6_eynut")]
-position = Vector2(126, -174)
+[node name="BruteEnemy" parent="Enemies" unique_id=1096426364 instance=ExtResource("6_eynut")]
+position = Vector2(51, -79)
