@@ -1,5 +1,144 @@
 [gd_scene format=3 uid="uid://dyfj1k2vkoe4k"]
 
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_q8fq4"]
+[ext_resource type="Script" uid="uid://b84lmefvp00a4" path="res://entities/enemies/sword_enemy/sword_enemy.gd" id="2_6xuel"]
+[ext_resource type="Texture2D" uid="uid://opmjin58qiwk" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_attack_2.png" id="3_a8fu5"]
+[ext_resource type="Texture2D" uid="uid://bo8gk5qxgmk50" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_attack_1.png" id="3_nejea"]
+[ext_resource type="Texture2D" uid="uid://dbryqrdap0lm0" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton.png" id="4_6xuel"]
+[ext_resource type="Texture2D" uid="uid://ouitcrd24bs3" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_fuming.png" id="4_a8fu5"]
+[ext_resource type="Texture2D" uid="uid://b7d0f18ljecpj" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_walk_1.png" id="5_nejea"]
+[ext_resource type="Texture2D" uid="uid://d2idbuyxqtyep" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_walk_2.png" id="6_qhwf2"]
+[ext_resource type="PackedScene" uid="uid://dkpi7knpa5c60" path="res://entities/enemies/sword_enemy/sword_swing_projectile.tscn" id="9_nejea"]
 
-[node name="Enemy" unique_id=866390931 instance=ExtResource("1_q8fq4")]
+[sub_resource type="Animation" id="Animation_hjyhq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_sdh7o"]
+resource_name = "attack"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_nejea"), ExtResource("3_a8fu5"), ExtResource("3_nejea")]
+}
+
+[sub_resource type="Animation" id="Animation_6xuel"]
+resource_name = "hurt"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_a8fu5")]
+}
+
+[sub_resource type="Animation" id="Animation_tlygf"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_6xuel")]
+}
+
+[sub_resource type="Animation" id="Animation_4qvr1"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_nejea"), ExtResource("6_qhwf2")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gtbvr"]
+_data = {
+&"RESET": SubResource("Animation_hjyhq"),
+&"attack": SubResource("Animation_sdh7o"),
+&"hit": SubResource("Animation_6xuel"),
+&"idle": SubResource("Animation_tlygf"),
+&"walk": SubResource("Animation_4qvr1")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
+size = Vector2(52, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(50, 52.5)
+
+[sub_resource type="SystemFont" id="SystemFont_5umcj"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_2ghy8"]
+default_font = SubResource("SystemFont_5umcj")
+
+[node name="Sword" unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("1_q8fq4")]
+script = ExtResource("2_6xuel")
+sprite = NodePath("Sprite")
+animation_player = NodePath("AnimationPlayer")
+chase_speed = 100.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="0" unique_id=636383453]
+libraries/ = SubResource("AnimationLibrary_gtbvr")
+autoplay = &"idle"
+
+[node name="TerrainCollider" parent="." index="1" unique_id=1823550111]
+visible = false
+shape = SubResource("RectangleShape2D_8lgx1")
+
+[node name="Attack" parent="." index="2" unique_id=1333510336]
+projectile_scene = ExtResource("9_nejea")
+
+[node name="EnemyHurtbox" parent="." index="3" unique_id=158738090]
+visible = false
+
+[node name="CollisionShape2D" parent="EnemyHurtbox" index="0" unique_id=1907080711]
+shape = SubResource("RectangleShape2D_x31un")
+
+[node name="PlayerDetector" parent="." index="4" unique_id=1002238468]
+visible = false
+
+[node name="HealthBar" parent="." index="5" unique_id=359505060]
+theme = SubResource("Theme_2ghy8")
+
+[node name="Sprite" type="Sprite2D" parent="." index="9" unique_id=1769722046]
+scale = Vector2(3, 3)

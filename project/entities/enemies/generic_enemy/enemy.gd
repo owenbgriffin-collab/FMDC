@@ -6,6 +6,9 @@ signal projectile_fired(projectile: Node2D)
 
 const TIME_HIT := 0.25 # seconds on fire
 
+@export_category("Graphics")
+@export var sprite: Sprite2D
+@export var animation_player: AnimationPlayer
 @export_category("Health")
 @export var health := 3.0
 @export var death_fx: PackedScene
@@ -51,7 +54,7 @@ func _ready() -> void:
 	_health_bar.visible = false
 	_damage_bar.visible = false
 	_movement_timer.wait_time = thinking_time
-	_animation_player.play("walk")
+	animation_player.play("walk")
 
 
 func _physics_process(_delta: float) -> void:
@@ -72,7 +75,7 @@ func _on_hit(damage_amount: float) -> void:
 		fx.global_position = global_position
 		queue_free()
 	else:
-		_animation_player.play("hit")
+		animation_player.play("hit")
 		await get_tree().create_timer(TIME_HIT).timeout
 
 
@@ -153,10 +156,10 @@ class ChaseState extends State:
 			_enemy.velocity = direction * _enemy.chase_speed
 
 		# Projectile thrown after a windup animation
-		_enemy._animation_player.play("attack")
+		_enemy.animation_player.play("attack")
 		_enemy.enemy_attack.attack()
-		await _enemy._animation_player.animation_finished
-		_enemy._animation_player.play("walk")
+		await _enemy.animation_player.animation_finished
+		_enemy.animation_player.play("walk")
 	
 	
 	func _on_no_player_detected():

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ccfjah70v4jfd"]
+
+[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_dmsim"]
+[ext_resource type="Script" uid="uid://ds6unt28gogo3" path="res://entities/enemies/brute_enemy/brute_enemy_type.gd" id="1_s65n1"]
+[ext_resource type="Texture2D" uid="uid://dyeb1pg8h2m4v" path="res://entities/enemies/brute_enemy/sprites/brute_sprite.png" id="2_s65n1"]
+
+[sub_resource type="Animation" id="Animation_8f4rd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_rlxp8"]
+resource_name = "attack"
+
+[sub_resource type="Animation" id="Animation_qpt51"]
+resource_name = "hit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_s65n1")]
+}
+
+[sub_resource type="Animation" id="Animation_uel73"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_s65n1")]
+}
+
+[sub_resource type="Animation" id="Animation_fjwoq"]
+resource_name = "walk"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_s65n1")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0157e"]
+_data = {
+&"RESET": SubResource("Animation_8f4rd"),
+&"attack": SubResource("Animation_rlxp8"),
+&"hit": SubResource("Animation_qpt51"),
+&"idle": SubResource("Animation_uel73"),
+&"walk": SubResource("Animation_fjwoq")
+}
+
+[node name="BruteEnemy" type="Node2D" unique_id=1096426364]
+script = ExtResource("1_s65n1")
+
+[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("1_dmsim")]
+sprite = NodePath("Sprite")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=1596267651]
+texture_filter = 1
+scale = Vector2(4, 4)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=2093261347]
+libraries/ = SubResource("AnimationLibrary_0157e")
+
+[editable path="Enemy"]

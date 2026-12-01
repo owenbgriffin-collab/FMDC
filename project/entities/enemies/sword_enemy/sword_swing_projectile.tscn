@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dkpi7knpa5c60"]
+
+[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="1_lpnok"]
+[ext_resource type="Texture2D" uid="uid://cfol5a04dt8tq" path="res://entities/enemies/sword_enemy/sprites/sword_swing.png" id="2_s5l74"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]
+size = Vector2(22, 46)
+
+[node name="SwordSwingProjectile" type="Node2D" unique_id=94379994]
+
+[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_lpnok")]
+max_range = 50.0
+hitbox_layer = 3
+hitbox_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" parent_id_path=PackedInt32Array(874353972, 90236532) index="1" unique_id=652818588]
+position = Vector2(-3, -1)
+shape = SubResource("RectangleShape2D_wmdqh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Projectile" unique_id=870500201]
+texture_filter = 1
+position = Vector2(1.5, 0.5)
+scale = Vector2(3, 3)
+texture = ExtResource("2_s5l74")
+
+[editable path="Projectile"]

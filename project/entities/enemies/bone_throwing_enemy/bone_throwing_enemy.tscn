@@ -9,6 +9,19 @@
 [ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png" id="7_stfca"]
 [ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png" id="8_ym131"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
+size = Vector2(52, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(50, 52.5)
+
+[sub_resource type="SystemFont" id="SystemFont_5umcj"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_2ghy8"]
+default_font = SubResource("SystemFont_5umcj")
+
 [sub_resource type="Animation" id="Animation_iu6yt"]
 length = 0.001
 tracks/0/type = "value"
@@ -99,11 +112,24 @@ _data = {
 [node name="BoneThrowingEnemy" type="Node2D" unique_id=741859620]
 script = ExtResource("1_ag7yd")
 
-[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("2_2dj2j")]
+[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("2_2dj2j")]
+sprite = NodePath("Sprite")
+animation_player = NodePath("AnimationPlayer")
 chase_speed = 110.0
+
+[node name="TerrainCollider" parent="Enemy" index="0" unique_id=1823550111]
+shape = SubResource("RectangleShape2D_8lgx1")
+
+[node name="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="0" unique_id=1907080711]
+shape = SubResource("RectangleShape2D_x31un")
+
+[node name="HealthBar" parent="Enemy" index="4" unique_id=359505060]
+theme = SubResource("Theme_2ghy8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=1807147521]
 libraries/ = SubResource("AnimationLibrary_q6h5m")
 autoplay = &"idle"
+
+[node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=305601532]
 
 [editable path="Enemy"]
