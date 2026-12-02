@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd1wpkf74sqh6"]
 
-[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/player_attack.gd" id="1_72q52"]
+[ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/fire_attack/player_attack.gd" id="1_72q52"]
 [ext_resource type="PackedScene" uid="uid://do4x8mpcccdgr" path="res://entities/player/attack/water_attack/shotgun_projectile.tscn" id="2_adhjd"]
 
 [node name="ShotgunShell" type="Node2D" unique_id=1333510336]
