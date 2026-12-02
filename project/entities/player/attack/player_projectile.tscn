@@ -13,6 +13,7 @@ z_index = 1
 
 [node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_er60p")]
 position = Vector2(0, 2)
+damage = 2
 hitbox_layer = 4
 hitbox_mask = 5
 

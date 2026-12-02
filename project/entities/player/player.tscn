@@ -306,7 +306,6 @@ script = ExtResource("3_uxov2")
 _attack_time = 0.25
 projectile_scene = ExtResource("4_jnjyq")
 sound_effect = NodePath("../HitSoundPlayer")
-offset_angle = 20.0
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
 collision_layer = 16

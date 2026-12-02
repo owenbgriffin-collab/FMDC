@@ -12,5 +12,9 @@ func get_attack_input() -> bool:
 	return Input.is_action_just_pressed("attack")
 
 
+func get_shotgun_attack_input() -> bool:
+	return Input.is_action_just_pressed("shotgun_attack")
+
+
 func get_roll_input() -> bool:
 	return Input.is_action_just_pressed("roll")
