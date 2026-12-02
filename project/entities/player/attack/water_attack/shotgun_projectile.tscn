@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://do4x8mpcccdgr"]
+
+[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="1_4lp0s"]
+[ext_resource type="Texture2D" uid="uid://b2sxqddhtdgod" path="res://entities/player/attack/water_attack/water_projectile_sprite.png" id="2_56a4g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5dc3"]
+size = Vector2(8, 12)
+
+[node name="ShotgunProjectile" type="Node2D" unique_id=1756090076]
+top_level = true
+z_index = 1
+
+[node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_4lp0s")]
+position = Vector2(0, 2)
+max_range = 75.0
+hitbox_layer = 4
+hitbox_mask = 5
+
+[node name="Hitbox" parent="Projectile" index="0" unique_id=90236532]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" index="1" unique_id=2143092375]
+position = Vector2(0, 8.742278e-08)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_j5dc3")
+
+[node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=1385918173]
+texture_filter = 1
+position = Vector2(-2.3841858e-07, -2)
+scale = Vector2(3, 2.78)
+texture = ExtResource("2_56a4g")
+
+[editable path="Projectile"]

@@ -34,6 +34,7 @@ var _state := State.new(self):
 # Analyzer doesn't know that.
 @warning_ignore_start("unused_private_class_variable")
 @onready var _player_attack: Node2D = %PlayerAttack
+@onready var _shotgun_attack: Node2D = %ShotgunAttack
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 @onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
 @onready var _input_reader : InputReader = %InputReader 
@@ -159,8 +160,8 @@ class AttackingState extends State:
 				_player._animation.play("shoot_b")
 		
 		_player._stop_movement()
-		_player._player_attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
-		_player._player_attack.attack()
+		_player._shotgun_attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
+		_player._shotgun_attack.attack()
 
 
 	func _on_attack_finished() -> void:

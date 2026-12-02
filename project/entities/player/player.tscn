@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dmrh0cbsudg3j" path="res://entities/player/sprites/shoot_side.png" id="9_3wlsy"]
 [ext_resource type="AudioStream" uid="uid://cw0l8a7n72amk" path="res://entities/player/effects/player_hurt.wav" id="10_psowp"]
 [ext_resource type="AudioStream" uid="uid://c0dub4wr2aljr" path="res://entities/player/effects/player_death.wav" id="11_45urx"]
+[ext_resource type="PackedScene" uid="uid://c5djdxtgxs2ye" path="res://entities/player/attack/water_attack/shotgun_attack.tscn" id="11_yqrof"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
@@ -296,12 +297,16 @@ limit_top = -800
 limit_right = 800
 limit_bottom = 800
 
+[node name="ShotgunAttack" parent="." unique_id=226088519 instance=ExtResource("11_yqrof")]
+unique_name_in_owner = true
+
 [node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
 unique_name_in_owner = true
 script = ExtResource("3_uxov2")
 _attack_time = 0.25
 projectile_scene = ExtResource("4_jnjyq")
 sound_effect = NodePath("../HitSoundPlayer")
+offset_angle = 20.0
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
 collision_layer = 16
