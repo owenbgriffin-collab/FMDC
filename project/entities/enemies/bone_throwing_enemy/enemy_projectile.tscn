@@ -12,12 +12,12 @@ size = Vector2(20, 12)
 [node name="Projectile" type="Node2D" parent="." unique_id=874353972]
 script = ExtResource("1_3cvm7")
 travel_speed = 4.0
-hitbox_layer = 3
-hitbox_mask = 3
+hitbox_layer = 8
+hitbox_mask = 17
 
 [node name="Hitbox" parent="Projectile" unique_id=90236532 instance=ExtResource("2_ej4g4")]
-collision_layer = 1
-collision_mask = 1
+collision_layer = 8
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" unique_id=264046111]
 shape = SubResource("RectangleShape2D_jk5xl")

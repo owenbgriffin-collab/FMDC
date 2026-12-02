@@ -113,6 +113,7 @@ _data = {
 script = ExtResource("1_ag7yd")
 
 [node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("2_2dj2j")]
+collision_mask = 23
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
 chase_speed = 110.0
@@ -123,7 +124,7 @@ shape = SubResource("RectangleShape2D_8lgx1")
 [node name="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="0" unique_id=1907080711]
 shape = SubResource("RectangleShape2D_x31un")
 
-[node name="HealthBar" parent="Enemy" index="4" unique_id=359505060]
+[node name="HealthBar" parent="Enemy" index="4" unique_id=359505061]
 theme = SubResource("Theme_2ghy8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=1807147521]
@@ -131,5 +132,6 @@ libraries/ = SubResource("AnimationLibrary_q6h5m")
 autoplay = &"idle"
 
 [node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=305601532]
+scale = Vector2(3, 3)
 
 [editable path="Enemy"]

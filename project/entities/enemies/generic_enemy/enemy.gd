@@ -31,7 +31,6 @@ var _damage_tween: Tween
 @onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
 @onready var _movement_timer: Timer = $MovementTimer
 @onready var _sprite: Sprite2D = $Sprite
-@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _damage_bar: TextureProgressBar = $HealthBar/DamageBar
 @onready var _health_bar: TextureProgressBar = $HealthBar
 

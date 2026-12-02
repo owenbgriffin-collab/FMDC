@@ -144,8 +144,8 @@ _data = {
 size = Vector2(56, 56)
 
 [node name="Player" type="CharacterBody2D" unique_id=1768207621]
-collision_layer = 2
-collision_mask = 5
+collision_layer = 18
+collision_mask = 9
 motion_mode = 1
 script = ExtResource("1_ykyjo")
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
@@ -180,8 +180,8 @@ projectile_scene = ExtResource("4_jnjyq")
 sound_effect = NodePath("../HitSoundPlayer")
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 16
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=229154538]
 shape = SubResource("RectangleShape2D_gnbxk")

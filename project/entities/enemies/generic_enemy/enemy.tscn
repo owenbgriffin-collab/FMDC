@@ -22,8 +22,8 @@ size = Vector2(50, 52.5)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("enemy_attack") groups=["enemies"]]
 texture_filter = 1
-collision_layer = 5
-collision_mask = 3
+collision_layer = 32
+collision_mask = 5
 script = ExtResource("1_esv4w")
 death_fx = ExtResource("2_itxuh")
 enemy_attack = NodePath("Attack")
@@ -43,7 +43,6 @@ sound_effect = NodePath("AttackSound")
 stream = ExtResource("15_f77w7")
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_gnbxk")]
-collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
 position = Vector2(0, -1.75)
