@@ -33,7 +33,7 @@ var _state := State.new(self):
 # Vars used by state objects.
 # Analyzer doesn't know that.
 @warning_ignore_start("unused_private_class_variable")
-@onready var _player_attack: Node2D = %PlayerAttack
+@onready var _long_range_attack: Node2D = %LongRangeAttack
 @onready var _shotgun_attack: Node2D = %ShotgunAttack
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 @onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
@@ -102,9 +102,9 @@ class LocomotionState extends State:
 	func process(_delta: float) -> void:
 		var _player_input = _player._input_reader
 		
-		if _player_input.get_attack_input():
+		if _player_input.get_long_range_attack_input():
 			_player._state = AttackingState.new(_player)
-			_player._state.do_attack(_player._player_attack)
+			_player._state.do_attack(_player._long_range_attack)
 			return
 		
 		if _player_input.get_shotgun_attack_input():

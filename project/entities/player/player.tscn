@@ -300,7 +300,7 @@ limit_bottom = 800
 [node name="ShotgunAttack" parent="." unique_id=226088519 instance=ExtResource("11_yqrof")]
 unique_name_in_owner = true
 
-[node name="PlayerAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
+[node name="LongRangeAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
 unique_name_in_owner = true
 script = ExtResource("3_uxov2")
 _attack_time = 0.25
