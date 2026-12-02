@@ -14,8 +14,8 @@ metadata/_custom_type_script = "uid://dqsnlhfrpbylg"
 
 [node name="NoticeArea" type="Area2D" parent="." unique_id=1540516445]
 z_index = 1
-collision_layer = 2
-collision_mask = 2
+collision_layer = 16
+collision_mask = 18
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NoticeArea" unique_id=452213296]
@@ -23,8 +23,8 @@ shape = SubResource("CircleShape2D_8lgx1")
 debug_color = Color(0.046666622, 0.7, 0, 0.41960785)
 
 [node name="ForgetArea" type="Area2D" parent="." unique_id=1493064888]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 16
+collision_mask = 18
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ForgetArea" unique_id=211583224]
@@ -33,6 +33,7 @@ debug_color = Color(0.7, 0, 0, 0.41960785)
 
 [node name="RayCaster" type="RayCast2D" parent="." unique_id=676601282]
 unique_name_in_owner = true
+collision_mask = 18
 
 [connection signal="body_entered" from="NoticeArea" to="." method="_on_player_entered_notice_area"]
 [connection signal="body_exited" from="ForgetArea" to="." method="_on_player_exited_forget_area"]

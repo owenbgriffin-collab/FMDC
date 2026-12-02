@@ -5,4 +5,6 @@ extends Attack
 
 
 func _get_target_position() -> Vector2:
+	if _player_detector.get_nearest_player() == null:
+		return Vector2(-1, -1)
 	return _player_detector.get_nearest_player().global_position
