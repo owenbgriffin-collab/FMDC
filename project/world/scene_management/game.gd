@@ -3,6 +3,7 @@ extends Node2D
 signal quit_requested
 signal retry_requested
 signal player_died
+signal player_won
 
 var _player: Player
 
@@ -25,6 +26,7 @@ func _on_lost():
 
 
 func _on_win():
+	player_won.emit()
 	_hud.show_win()
 
 

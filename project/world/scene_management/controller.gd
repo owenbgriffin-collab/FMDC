@@ -10,6 +10,7 @@ var _game: Node2D
 @onready var _credits: Node2D = %Credits
 @onready var _main_theme_player: AudioStreamPlayer2D = %MainThemePlayer
 @onready var _death_theme_player = %DeathThemePlayer
+@onready var _win_theme_player = %WinThemePlayer
 
 
 func _on_play():
@@ -19,17 +20,25 @@ func _on_play():
 	_game.quit_requested.connect(_on_quit)
 	_game.retry_requested.connect(_on_retry)
 	_game.player_died.connect(_on_player_died)
+	_game.player_won.connect(_on_player_won)
 	add_child(_game)
 
 
+func _on_player_won():
+	_main_theme_player.play()
+	_win_theme_player.play()
+
+
 func _on_retry():
-	_death_theme_player.play()
+	_win_theme_player.stop()
+	_death_theme_player.stop()
 	_main_theme_player.play()
 	_game.queue_free()
 	_on_play()
 
 
 func _on_quit():
+	_win_theme_player.stop()
 	_death_theme_player.stop()
 	_main_theme_player.play()
 	_game.queue_free()

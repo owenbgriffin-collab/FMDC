@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dihmai6gc1fb6" path="res://title/credits/credits.tscn" id="4_cp7gx"]
 [ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/music/dungeon_theme.ogg" id="5_qs8bg"]
 [ext_resource type="AudioStream" uid="uid://ypxbtiv81beo" path="res://world/music/death_theme.ogg" id="6_5o1hf"]
+[ext_resource type="AudioStream" uid="uid://cipoiwwtcj25p" path="res://world/music/victory_theme.ogg" id="7_mx7hs"]
 
 [node name="Controller" type="Control" unique_id=1067537076]
 layout_mode = 3
@@ -30,6 +31,10 @@ max_distance = 10000.0
 [node name="DeathThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=645933973]
 unique_name_in_owner = true
 stream = ExtResource("6_5o1hf")
+
+[node name="WinThemePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1115544291]
+unique_name_in_owner = true
+stream = ExtResource("7_mx7hs")
 
 [connection signal="credits_requested" from="TitleScreen" to="." method="_on_credits"]
 [connection signal="exit_requested" from="TitleScreen" to="." method="_on_exit"]
