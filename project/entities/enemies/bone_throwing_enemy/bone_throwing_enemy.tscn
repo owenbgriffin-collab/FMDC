@@ -116,7 +116,8 @@ script = ExtResource("1_ag7yd")
 collision_mask = 23
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
-chase_speed = 110.0
+chase_speed = 90.0
+thinking_time = 0.75
 
 [node name="TerrainCollider" parent="Enemy" index="0" unique_id=1823550111]
 shape = SubResource("RectangleShape2D_8lgx1")

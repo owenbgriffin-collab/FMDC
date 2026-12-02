@@ -19,6 +19,7 @@ collision_mask = 18
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NoticeArea" unique_id=452213296]
+visible = false
 shape = SubResource("CircleShape2D_8lgx1")
 debug_color = Color(0.046666622, 0.7, 0, 0.41960785)
 
@@ -28,6 +29,7 @@ collision_mask = 18
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ForgetArea" unique_id=211583224]
+visible = false
 shape = SubResource("CircleShape2D_pv8h8")
 debug_color = Color(0.7, 0, 0, 0.41960785)
 

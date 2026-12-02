@@ -27,7 +27,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_0cbtt"]
 resource_name = "attack"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,13 +100,20 @@ _data = {
 [node name="ArcherEnemy" type="Node2D" unique_id=1414956094]
 script = ExtResource("1_8s00x")
 
-[node name="Enemy" parent="." unique_id=866390931 instance=ExtResource("2_m040m")]
+[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("2_m040m")]
+sprite = NodePath("Sprite")
+animation_player = NodePath("AnimationPlayer")
+wander_speed = 25.0
+chase_speed = 75.0
+thinking_time = 2.0
+
+[node name="Attack" parent="Enemy" index="1" unique_id=1333510336]
+projectile_scene = ExtResource("9_qsyxs")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=952235399]
 libraries/ = SubResource("AnimationLibrary_5kig1")
 autoplay = &"walk"
 
-[node name="Attack" parent="Enemy" index="3" unique_id=1333510336]
-projectile_scene = ExtResource("9_qsyxs")
+[node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=652726002]
 
 [editable path="Enemy"]

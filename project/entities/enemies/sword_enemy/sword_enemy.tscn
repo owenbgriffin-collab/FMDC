@@ -137,7 +137,7 @@ shape = SubResource("RectangleShape2D_x31un")
 [node name="PlayerDetector" parent="." index="4" unique_id=1002238468]
 visible = false
 
-[node name="HealthBar" parent="." index="5" unique_id=359505060]
+[node name="HealthBar" parent="." index="5" unique_id=359505061]
 theme = SubResource("Theme_2ghy8")
 
 [node name="Sprite" type="Sprite2D" parent="." index="9" unique_id=1769722046]
