@@ -147,8 +147,10 @@ class ChaseState extends State:
 	
 	
 	func _on_movement_timer_timeout():
-		_move()
-		_enemy._state = AttackState.new(_enemy)
+		if _enemy.enemy_attack.is_in_range():
+			_enemy._state = AttackState.new(_enemy)
+		else:
+			_move()
 	
 	
 	func _move():

@@ -3,16 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_dmsim"]
 [ext_resource type="Script" uid="uid://ds6unt28gogo3" path="res://entities/enemies/brute_enemy/brute_enemy_type.gd" id="1_s65n1"]
 [ext_resource type="Texture2D" uid="uid://dyeb1pg8h2m4v" path="res://entities/enemies/brute_enemy/sprites/brute_sprite.png" id="2_s65n1"]
+[ext_resource type="PackedScene" uid="uid://dkpi7knpa5c60" path="res://entities/enemies/sword_enemy/sword_swing_projectile.tscn" id="3_fjwoq"]
 [ext_resource type="Texture2D" uid="uid://dkrx6xity1uun" path="res://entities/enemies/brute_enemy/sprites/brute_attack_1.png" id="3_rlxp8"]
 [ext_resource type="Texture2D" uid="uid://c5mta23nbsbmy" path="res://entities/enemies/brute_enemy/sprites/brute_attack_2.png" id="4_qpt51"]
 [ext_resource type="Texture2D" uid="uid://bkiak1nur1f1w" path="res://entities/enemies/brute_enemy/sprites/brute_walk_1.png" id="6_uel73"]
 [ext_resource type="Texture2D" uid="uid://5k56dacfxfbv" path="res://entities/enemies/brute_enemy/sprites/brute_walk_2.png" id="7_fjwoq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]
-size = Vector2(58, 101)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
 size = Vector2(58, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]
+size = Vector2(58, 101)
 
 [sub_resource type="Animation" id="Animation_8f4rd"]
 length = 0.001
@@ -112,17 +113,20 @@ wander_speed = 20.0
 chase_speed = 200.0
 thinking_time = 2.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=933278558]
-position = Vector2(0, -0.5)
-shape = SubResource("RectangleShape2D_wmdqh")
+[node name="Attack" parent="Enemy" index="1" unique_id=1333510336]
+projectile_scene = ExtResource("3_fjwoq")
 
 [node name="HurtboxShape" type="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="1" unique_id=1957433426]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_jk5xl")
 
-[node name="HealthBar" parent="Enemy" index="5" unique_id=359505061]
+[node name="HealthBar" parent="Enemy" index="4" unique_id=359505061]
 offset_top = -97.0
 offset_bottom = -65.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=933278558]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_wmdqh")
 
 [node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=1596267651]
 texture_filter = 1

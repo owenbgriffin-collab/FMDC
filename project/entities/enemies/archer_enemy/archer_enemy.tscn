@@ -108,6 +108,7 @@ chase_speed = 75.0
 thinking_time = 2.0
 
 [node name="Attack" parent="Enemy" index="1" unique_id=1333510336]
+attack_range = 500.0
 projectile_scene = ExtResource("9_qsyxs")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=952235399]

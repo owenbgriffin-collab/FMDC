@@ -122,6 +122,9 @@ thinking_time = 0.75
 [node name="TerrainCollider" parent="Enemy" index="0" unique_id=1823550111]
 shape = SubResource("RectangleShape2D_8lgx1")
 
+[node name="Attack" parent="Enemy" index="1" unique_id=1333510336]
+attack_range = 500.0
+
 [node name="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="0" unique_id=1907080711]
 shape = SubResource("RectangleShape2D_x31un")
 
