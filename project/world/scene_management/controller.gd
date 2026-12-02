@@ -8,7 +8,8 @@ var _game: Node2D
 
 @onready var _title_screen: Node2D = %TitleScreen
 @onready var _credits: Node2D = %Credits
-@onready var _main_theme_player: AudioStreamPlayer2D = $MainThemePlayer
+@onready var _main_theme_player: AudioStreamPlayer2D = %MainThemePlayer
+@onready var _death_theme_player = %DeathThemePlayer
 
 
 func _on_play():
@@ -22,12 +23,14 @@ func _on_play():
 
 
 func _on_retry():
+	_death_theme_player.play()
 	_main_theme_player.play()
 	_game.queue_free()
 	_on_play()
 
 
 func _on_quit():
+	_death_theme_player.stop()
 	_main_theme_player.play()
 	_game.queue_free()
 	_title_screen.show()
@@ -35,7 +38,7 @@ func _on_quit():
 
 func _on_player_died():
 	_main_theme_player.stop()
-
+	_death_theme_player.play()
 
 func _on_credits():
 	_credits.show()

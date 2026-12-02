@@ -153,4 +153,4 @@ position = Vector2(-73, 0)
 unique_name_in_owner = true
 
 [node name="BoneThrowingEnemy" parent="Enemies" unique_id=741859620 instance=ExtResource("6_eynut")]
-position = Vector2(-20, -114)
+position = Vector2(-224, -112)

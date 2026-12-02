@@ -33,7 +33,7 @@ debug_color = Color(0.7, 0, 0, 0.41960785)
 
 [node name="RayCaster" type="RayCast2D" parent="." unique_id=676601282]
 unique_name_in_owner = true
-collision_mask = 18
+collision_mask = 0
 
 [connection signal="body_entered" from="NoticeArea" to="." method="_on_player_entered_notice_area"]
 [connection signal="body_exited" from="ForgetArea" to="." method="_on_player_exited_forget_area"]
