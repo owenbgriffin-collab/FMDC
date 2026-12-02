@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyhybk5ia13j6"
-path="res://.godot/imported/fire_potion.png-16ed0e664b7eac72ca08516f07f75df4.ctex"
+path="res://.godot/imported/fire_projectile.png-dbd564d891849fe20ad1dcdce47d2c95.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/player/attack/fire_potion.png"
-dest_files=["res://.godot/imported/fire_potion.png-16ed0e664b7eac72ca08516f07f75df4.ctex"]
+source_file="res://entities/player/attack/fire_projectile.png"
+dest_files=["res://.godot/imported/fire_projectile.png-dbd564d891849fe20ad1dcdce47d2c95.ctex"]
 
 [params]
 
