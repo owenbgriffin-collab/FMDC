@@ -3,6 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="1_dmsim"]
 [ext_resource type="Script" uid="uid://ds6unt28gogo3" path="res://entities/enemies/brute_enemy/brute_enemy_type.gd" id="1_s65n1"]
 [ext_resource type="Texture2D" uid="uid://dyeb1pg8h2m4v" path="res://entities/enemies/brute_enemy/sprites/brute_sprite.png" id="2_s65n1"]
+[ext_resource type="Texture2D" uid="uid://dkrx6xity1uun" path="res://entities/enemies/brute_enemy/sprites/brute_attack_1.png" id="3_rlxp8"]
+[ext_resource type="Texture2D" uid="uid://c5mta23nbsbmy" path="res://entities/enemies/brute_enemy/sprites/brute_attack_2.png" id="4_qpt51"]
+[ext_resource type="Texture2D" uid="uid://bkiak1nur1f1w" path="res://entities/enemies/brute_enemy/sprites/brute_walk_1.png" id="6_uel73"]
+[ext_resource type="Texture2D" uid="uid://5k56dacfxfbv" path="res://entities/enemies/brute_enemy/sprites/brute_walk_2.png" id="7_fjwoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]
+size = Vector2(58, 101)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]
+size = Vector2(58, 103)
 
 [sub_resource type="Animation" id="Animation_8f4rd"]
 length = 0.001
@@ -21,9 +31,23 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_rlxp8"]
 resource_name = "attack"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_rlxp8"), ExtResource("4_qpt51")]
+}
 
 [sub_resource type="Animation" id="Animation_qpt51"]
 resource_name = "hit"
+length = 0.39999999999999997
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -54,6 +78,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_fjwoq"]
 resource_name = "walk"
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -61,10 +86,10 @@ tracks/0/path = NodePath("Sprite:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("2_s65n1")]
+"values": [ExtResource("6_uel73"), ExtResource("7_fjwoq")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0157e"]
@@ -80,8 +105,24 @@ _data = {
 script = ExtResource("1_s65n1")
 
 [node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("1_dmsim")]
+collision_mask = 7
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
+wander_speed = 20.0
+chase_speed = 200.0
+thinking_time = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=933278558]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_wmdqh")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="1" unique_id=1957433426]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_jk5xl")
+
+[node name="HealthBar" parent="Enemy" index="5" unique_id=359505061]
+offset_top = -97.0
+offset_bottom = -65.0
 
 [node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=1596267651]
 texture_filter = 1

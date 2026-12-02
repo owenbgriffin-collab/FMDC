@@ -10,8 +10,8 @@ size = Vector2(22, 46)
 
 [node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_lpnok")]
 max_range = 50.0
-hitbox_layer = 3
-hitbox_mask = 3
+hitbox_layer = 8
+hitbox_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" parent_id_path=PackedInt32Array(874353972, 90236532) index="1" unique_id=652818588]
 position = Vector2(-3, -1)

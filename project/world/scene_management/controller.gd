@@ -25,7 +25,7 @@ func _on_play():
 
 
 func _on_player_won():
-	_main_theme_player.play()
+	_main_theme_player.stop()
 	_win_theme_player.play()
 
 
