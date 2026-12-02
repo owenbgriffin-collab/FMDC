@@ -88,7 +88,5 @@ stream = ExtResource("8_2ghy8")
 unique_name_in_owner = true
 autostart = true
 
-[node name="EnemyDeathFx" parent="." unique_id=374609023 instance=ExtResource("2_itxuh")]
-
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]
