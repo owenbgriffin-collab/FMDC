@@ -8,6 +8,7 @@ var _game: Node2D
 
 @onready var _title_screen: Node2D = %TitleScreen
 @onready var _credits: Node2D = %Credits
+@onready var _main_theme_player: AudioStreamPlayer2D = $MainThemePlayer
 
 
 func _on_play():
@@ -16,17 +17,24 @@ func _on_play():
 	_game.name = "Game"
 	_game.quit_requested.connect(_on_quit)
 	_game.retry_requested.connect(_on_retry)
+	_game.player_died.connect(_on_player_died)
 	add_child(_game)
 
 
 func _on_retry():
+	_main_theme_player.play()
 	_game.queue_free()
 	_on_play()
 
 
 func _on_quit():
+	_main_theme_player.play()
 	_game.queue_free()
 	_title_screen.show()
+
+
+func _on_player_died():
+	_main_theme_player.stop()
 
 
 func _on_credits():
