@@ -9,12 +9,15 @@ size = Vector2(24, 10)
 [node name="ArrowProjectile" type="Node2D" unique_id=1895670487]
 
 [node name="Projectile" parent="." unique_id=874353972 instance=ExtResource("1_wp74t")]
+hitbox_layer = 8
+hitbox_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile/Hitbox" parent_id_path=PackedInt32Array(874353972, 90236532) index="1" unique_id=1530116710]
 shape = SubResource("RectangleShape2D_jk5xl")
 
 [node name="Sprite" type="Sprite2D" parent="Projectile" unique_id=787074716]
 texture_filter = 1
+rotation = 3.1415927
 scale = Vector2(3, 3)
 texture = ExtResource("2_yx2r6")
 

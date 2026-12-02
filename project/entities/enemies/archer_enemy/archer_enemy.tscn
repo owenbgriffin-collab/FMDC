@@ -115,5 +115,7 @@ libraries/ = SubResource("AnimationLibrary_5kig1")
 autoplay = &"walk"
 
 [node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=652726002]
+texture_filter = 1
+scale = Vector2(3, 3)
 
 [editable path="Enemy"]

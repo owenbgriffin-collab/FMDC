@@ -111,11 +111,10 @@ subpixel_positioning = 0
 [sub_resource type="Theme" id="Theme_2ghy8"]
 default_font = SubResource("SystemFont_5umcj")
 
-[node name="Sword" unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("1_q8fq4")]
+[node name="SwordEnemy" unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("1_q8fq4")]
 script = ExtResource("2_6xuel")
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
-chase_speed = 100.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="0" unique_id=636383453]
 libraries/ = SubResource("AnimationLibrary_gtbvr")

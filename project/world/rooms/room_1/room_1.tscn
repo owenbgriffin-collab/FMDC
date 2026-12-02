@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="6_eynut"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
 [ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://world/rooms/room_2/win_area.tscn" id="7_6jv4k"]
+[ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="7_wocfu"]
+[ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="8_0etqa"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 
@@ -154,7 +156,16 @@ position = Vector2(-73, 0)
 unique_name_in_owner = true
 
 [node name="BoneThrowingEnemy" parent="Enemies" unique_id=741859620 instance=ExtResource("6_eynut")]
-position = Vector2(-224, -112)
+position = Vector2(-203, -485)
+
+[node name="SwordEnemy" parent="Enemies" unique_id=866390931 instance=ExtResource("7_wocfu")]
+position = Vector2(363, -269)
+
+[node name="SwordEnemy2" parent="Enemies" unique_id=243523414 instance=ExtResource("7_wocfu")]
+position = Vector2(433, 201)
+
+[node name="ArcherEnemy" parent="Enemies" unique_id=1414956094 instance=ExtResource("8_0etqa")]
+position = Vector2(220, -436)
 
 [node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("7_6jv4k")]
 position = Vector2(605, -257)
