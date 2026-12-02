@@ -5,6 +5,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	Sound.play_song(load("res://world/music/dungeon_theme.ogg"))
 	for _enemy in _enemies.get_children():
 		_enemy.projectile_fired.connect(_on_projectile_fired)
 

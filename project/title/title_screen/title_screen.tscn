@@ -8,6 +8,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="SystemFont" id="SystemFont_xsskv"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="Theme" id="Theme_jk5xl"]
 default_font = SubResource("SystemFont_xsskv")
@@ -20,6 +21,7 @@ Button/styles/pressed = SubResource("StyleBoxFlat_rgemh")
 
 [sub_resource type="SystemFont" id="SystemFont_wmdqh"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_jk5xl"]
 font = SubResource("SystemFont_wmdqh")

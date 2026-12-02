@@ -91,7 +91,10 @@ func _update_health_bars() -> void:
 
 	_damage_tween = create_tween()
 	_damage_tween.tween_interval(0.2)
-	_damage_tween.tween_property(_damage_bar, "value", health, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_damage_tween \
+			.tween_property(_damage_bar, "value", health, 0.65) \
+			.set_trans(Tween.TRANS_CUBIC) \
+			.set_ease(Tween.EASE_OUT)
 
 
 ## Godot does not see the timer being used in the wander state.
@@ -103,17 +106,15 @@ func _on_wander_timer_timeout() -> void:
 func _on_projectile_fired(projectile: Node2D):
 	projectile_fired.emit(projectile)
 
-
 # ------- STATE MACHINE ------- #
 
 
 class State extends RefCounted:
-	
 	var _enemy: Enemy
 	var _player_detector: PlayerDetector
 	var _movement_timer: Timer
-	
-	
+
+
 	func _init(enemy: Enemy):
 		_enemy = enemy
 		_player_detector = enemy._player_detector
@@ -121,38 +122,34 @@ class State extends RefCounted:
 
 
 class WanderState extends State:
-		
-		
 	func on_enter() -> void:
 		_movement_timer.timeout.connect(_on_movement_timer_timeout)
 		_player_detector.player_detected.connect(_on_player_detected)
-	
-	
+
+
 	func _on_movement_timer_timeout():
 		_enemy.velocity.x = randi_range(-1, 1) * _enemy.wander_speed
 		_enemy.velocity.y = randi_range(-1, 1) * _enemy.wander_speed
-	
-	
+
+
 	func _on_player_detected(_player_location: Node2D):
 		_enemy._state = ChaseState.new(_enemy)
 
 
 class ChaseState extends State:
-	
-	
 	func on_enter():
 		_player_detector.player_not_detected.connect(_on_no_player_detected)
 		_movement_timer.timeout.connect(_on_movement_timer_timeout)
 		_move()
-	
-	
+
+
 	func _on_movement_timer_timeout():
 		if _enemy.enemy_attack.is_in_range():
 			_enemy._state = AttackState.new(_enemy)
 		else:
 			_move()
-	
-	
+
+
 	func _move():
 		var _closest_player := _player_detector.get_nearest_player()
 		if _closest_player:
@@ -161,8 +158,8 @@ class ChaseState extends State:
 			)
 			_enemy.velocity = direction * _enemy.chase_speed
 			_enemy.animation_player.play("walk")
-	
-	
+
+
 	func _on_no_player_detected():
 		_enemy.velocity.x = 0
 		_enemy.velocity.y = 0
@@ -170,21 +167,18 @@ class ChaseState extends State:
 
 
 class AttackState extends State:
-	
-	
 	func on_enter():
 		_enemy.animation_player = _enemy.animation_player
 		_enemy.enemy_attack.attack_finished.connect(_on_attack_finished)
 		_attack()
-	
-	
+
+
 	func _attack():
 		_enemy.enemy_attack.attack()
 		_enemy.velocity.x = 0.0
 		_enemy.velocity.y = 0.0
 		_enemy.animation_player.play("attack")
-		
-	
-	
+
+
 	func _on_attack_finished():
 		_enemy._state = ChaseState.new(_enemy)
