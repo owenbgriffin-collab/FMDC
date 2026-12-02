@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://entities/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://entities/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://entities/player/hurtbox.tscn" id="5_gnkmh"]
+[ext_resource type="Texture2D" uid="uid://dri8e3rm3nd1q" path="res://entities/player/sprites/death_sprite.png" id="6_a1qjk"]
+[ext_resource type="Texture2D" uid="uid://cn38ncviurk1i" path="res://entities/player/sprites/shoot_up.png" id="7_gx6sm"]
+[ext_resource type="Texture2D" uid="uid://c17elvajeu3dt" path="res://entities/player/sprites/shoot_down.png" id="8_yqrof"]
+[ext_resource type="Texture2D" uid="uid://dmrh0cbsudg3j" path="res://entities/player/sprites/shoot_side.png" id="9_3wlsy"]
 [ext_resource type="AudioStream" uid="uid://cw0l8a7n72amk" path="res://entities/player/effects/player_hurt.wav" id="10_psowp"]
 [ext_resource type="AudioStream" uid="uid://c0dub4wr2aljr" path="res://entities/player/effects/player_death.wav" id="11_45urx"]
 
@@ -40,6 +44,121 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("2_m4kly")]
+}
+
+[sub_resource type="Animation" id="Animation_7thud"]
+resource_name = "death"
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4000001, 1.6, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_gnkmh"), ExtResource("4_xgwla"), ExtResource("2_m4kly"), ExtResource("4_xgwla"), ExtResource("2_gnkmh"), ExtResource("4_xgwla"), ExtResource("2_m4kly"), ExtResource("4_xgwla"), ExtResource("2_gnkmh"), ExtResource("6_a1qjk")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.19999999, 0.6, 1, 1.4000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(3, 3), Vector2(-3, 3), Vector2(3, 3), Vector2(-3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_b2kln"]
+resource_name = "shoot_b"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_gx6sm")]
+}
+
+[sub_resource type="Animation" id="Animation_we0b7"]
+resource_name = "shoot_f"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_yqrof")]
+}
+
+[sub_resource type="Animation" id="Animation_mtric"]
+resource_name = "shoot_l"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_3wlsy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_gx6sm"]
+resource_name = "shoot_r"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_3wlsy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_psowp"]
@@ -135,6 +254,11 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m4kly"]
 _data = {
 &"RESET": SubResource("Animation_xkryw"),
+&"death": SubResource("Animation_7thud"),
+&"shoot_b": SubResource("Animation_b2kln"),
+&"shoot_f": SubResource("Animation_we0b7"),
+&"shoot_l": SubResource("Animation_mtric"),
+&"shoot_r": SubResource("Animation_gx6sm"),
 &"walk_b": SubResource("Animation_psowp"),
 &"walk_f": SubResource("Animation_ow0dq"),
 &"walk_s": SubResource("Animation_45urx")

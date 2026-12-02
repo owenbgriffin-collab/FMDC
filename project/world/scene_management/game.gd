@@ -2,6 +2,7 @@ extends Node2D
 
 signal quit_requested
 signal retry_requested
+signal player_died
 
 var _player: Player
 
@@ -12,6 +13,11 @@ func _on_player_spawned(player: Node2D):
 	_player = player
 	_hud.assign_player(player)
 	_player.lost.connect(_on_lost)
+	_player.died.connect(_on_player_died)
+
+
+func _on_player_died():
+	player_died.emit()
 
 
 func _on_lost():

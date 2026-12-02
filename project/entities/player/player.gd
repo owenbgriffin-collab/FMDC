@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 # Signals sent to HUD
 signal lost
+signal died
 signal player_health_changed(new_health: int)
 
 const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
@@ -73,6 +74,10 @@ func _lost() -> void:
 	queue_free() # Prevent multiple calls of lost signal
 
 
+func _emit_died() -> void:
+	died.emit()
+
+
 ## Helper for Attack and Hurt states.
 func _stop_movement() -> void:
 	velocity.x = 0
@@ -138,20 +143,30 @@ class LocomotionState extends State:
 ## Can go to HurtState.
 class AttackingState extends State:
 	func on_enter() -> void:
+		var mouse_pos: Vector2 = _player.get_global_mouse_position()
+		var aim_dir: Vector2 = mouse_pos - _player.global_position
+		
+
+		if abs(aim_dir.x) > abs(aim_dir.y):
+			if aim_dir.x > 0:
+				_player._animation.play("shoot_r")
+			else:
+				_player._animation.play("shoot_l")
+		else:
+			if aim_dir.y > 0:
+				_player._animation.play("shoot_f")
+			else:
+				_player._animation.play("shoot_b")
+		
 		_player._stop_movement()
-		_player._player_attack.attack_finished.connect(_on_attack_finished)
-		_player._player_attack.attack() # All attacks fire projectiles to root
-	
-	
-	# Only applies damage, does not change attack itself.
-	func _on_hit(damage_amount: int) -> void:
-		_player._player_attack.attack_finished.disconnect(_on_attack_finished)
-		_player._state = HurtState.new(_player)
-		_player._state._give_damage_amount(damage_amount)
-	
-	
+		_player._player_attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
+		_player._player_attack.attack()
+
+
 	func _on_attack_finished() -> void:
 		_player._state = LocomotionState.new(_player)
+
+
 
 
 ## Takes damage and applies hit effects.
@@ -203,10 +218,12 @@ class HurtState extends State:
 ## Cannot be left.
 class DeathState extends State:
 	const _DEATH_COLOR := Color("000000ff")
-	const SECONDS_WAIT_AFTER_DEATH := 1.0
+	const SECONDS_WAIT_AFTER_DEATH := 2.5
 	
 	
 	func on_enter() -> void:
-		_player.modulate = _DEATH_COLOR
+		_player._emit_died()
+		_player._animation.play("death")
 		_player._death_sound_player.play()
+		await _player.get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
 		_player._lost() # Initiate end game sequence
