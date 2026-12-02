@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="6_eynut"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
+[ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://world/rooms/room_2/win_area.tscn" id="7_6jv4k"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 
@@ -109,10 +110,10 @@ offset_bottom = 1801.0
 color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 
 [node name="BorderRight" type="ColorRect" parent="Outside" unique_id=1063980483]
-offset_left = 616.0
-offset_top = -667.0
-offset_right = 2544.0
-offset_bottom = 576.0
+offset_left = 602.0
+offset_top = -666.0
+offset_right = 2530.0
+offset_bottom = 577.0
 color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1759984893]
@@ -143,7 +144,7 @@ id = "east"
 emerge_pos = NodePath("EmergePos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=83945490]
-position = Vector2(93.5, -3)
+position = Vector2(425, 56)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="EmergePos" type="Marker2D" parent="RoomTransitionZone" unique_id=2067066055]
@@ -154,3 +155,7 @@ unique_name_in_owner = true
 
 [node name="BoneThrowingEnemy" parent="Enemies" unique_id=741859620 instance=ExtResource("6_eynut")]
 position = Vector2(-224, -112)
+
+[node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("7_6jv4k")]
+position = Vector2(605, -257)
+rotation = 1.5707964
