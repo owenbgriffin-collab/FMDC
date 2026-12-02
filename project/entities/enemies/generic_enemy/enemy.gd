@@ -143,25 +143,46 @@ class ChaseState extends State:
 	func on_enter():
 		_player_detector.player_not_detected.connect(_on_no_player_detected)
 		_movement_timer.timeout.connect(_on_movement_timer_timeout)
-		_movement_timer.start()
+		_move()
 	
 	
 	func _on_movement_timer_timeout():
+		_move()
+		_enemy._state = AttackState.new(_enemy)
+	
+	
+	func _move():
 		var _closest_player := _player_detector.get_nearest_player()
 		if _closest_player:
 			var direction: Vector2 = _enemy.global_position.direction_to(
 				_closest_player.global_position
 			)
 			_enemy.velocity = direction * _enemy.chase_speed
-
-		# Projectile thrown after a windup animation
-		_enemy.animation_player.play("attack")
-		_enemy.enemy_attack.attack()
-		await _enemy.animation_player.animation_finished
-		_enemy.animation_player.play("walk")
+			_enemy.animation_player.play("walk")
 	
 	
 	func _on_no_player_detected():
 		_enemy.velocity.x = 0
 		_enemy.velocity.y = 0
 		_enemy._state = WanderState.new(_enemy)
+
+
+class AttackState extends State:
+	
+	
+	func on_enter():
+		_enemy.animation_player = _enemy.animation_player
+		_enemy.enemy_attack.attack_finished.connect(_on_attack_finished)
+		_attack()
+	
+	
+	func _attack():
+		_enemy.enemy_attack.attack()
+		_enemy.velocity.x = 0.0
+		_enemy.velocity.y = 0.0
+		_enemy.animation_player.play("attack")
+		
+	
+	
+	func _on_attack_finished():
+		_enemy._state = ChaseState.new(_enemy)
