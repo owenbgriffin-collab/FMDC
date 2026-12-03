@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/main_theme.ogg-3f94feaa08b02d6cd7864935ea95ae
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
