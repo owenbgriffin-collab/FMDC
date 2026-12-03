@@ -5,7 +5,15 @@ extends Area2D
 
 signal hitbox_hit
 
+# The thing this Hitbox belongs to, so that other nodes can tell what hit it
+# (instead of only knowing the hitbox.)
+@export var source: Node
+
 var damage: int
+
+
+func _ready() -> void:
+	assert(source != null, "Source is unset. Set source to the Node this Hitbox belongs to")
 
 
 func _on_area_entered(area: Area2D):

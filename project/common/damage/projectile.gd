@@ -7,19 +7,13 @@ extends Node2D
 @export var damage: int = 1
 @export var max_range := 500.0
 
-@export_category("Layers")
-@export_flags_2d_physics var hitbox_layer: int = 0
-@export_flags_2d_physics var hitbox_mask: int = 0
-
-var distance_traveled : float = 0
+var distance_traveled: float = 0
 
 @onready var _hitbox = $Hitbox
 
 
 func _ready() -> void:
 	_hitbox.damage = damage
-	_hitbox.collision_layer = hitbox_layer
-	_hitbox.collision_mask = hitbox_mask
 
 
 func _physics_process(_delta: float) -> void:

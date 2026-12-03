@@ -61,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Only states capable of taking damage will recognize damage.
 ## Roll, hurt, and death will not detect signal.
-func _on_hit(damage_amount: int) -> void:
+func _on_hit(damage_amount: int, _source: Node) -> void:
 	if _state.has_method("_on_hit"):
 		_state._on_hit(damage_amount)
 
@@ -94,12 +94,12 @@ class State extends RefCounted:
 class LocomotionState extends State:
 	func process(_delta: float) -> void:
 		var _player_input = _player._input_reader
-		
+
 		if _player_input.get_long_range_attack_input():
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._long_range_attack)
 			return
-		
+
 		if _player_input.get_shotgun_attack_input():
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._shotgun_attack)
@@ -140,8 +140,6 @@ class LocomotionState extends State:
 ## Entered from and returns to LocomotionState.
 ## Can go to HurtState.
 class AttackingState extends State:
-	
-	
 	func do_attack(attack: Node2D) -> void:
 		var mouse_pos: Vector2 = _player.get_global_mouse_position()
 		var aim_dir: Vector2 = mouse_pos - _player.global_position
@@ -159,7 +157,8 @@ class AttackingState extends State:
 		_player._stop_movement()
 		attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
 		attack.attack()
-	
+
+
 	func _on_attack_finished() -> void:
 		_player._state = LocomotionState.new(_player)
 

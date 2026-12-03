@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c718xagr6gudk"]
 
-[ext_resource type="PackedScene" uid="uid://d3uinux07o4q1" path="res://common/damage/projectile.tscn" id="1_er60p"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_bx3tw"]
 [ext_resource type="Texture2D" uid="uid://cyhybk5ia13j6" path="res://entities/player/attack/fire_attack/fire_projectile.png" id="2_ltc2s"]
 [ext_resource type="Script" uid="uid://yult46qoxdyf" path="res://entities/player/attack/fire_attack/fire_projectile.gd" id="2_o7txm"]
 
@@ -8,28 +8,25 @@
 radius = 7.0
 height = 24.0
 
-[node name="LongRangeProjectile" type="Node2D" unique_id=1756090076]
+[node name="LongRangeProjectile" type="Node2D" unique_id=874353972]
 top_level = true
-z_index = 1
-
-[node name="FireProjectile" parent="." unique_id=874353972 instance=ExtResource("1_er60p")]
-position = Vector2(0, 2)
 script = ExtResource("2_o7txm")
-hitbox_layer = 4
-hitbox_mask = 9
 
-[node name="Hitbox" parent="FireProjectile" index="0" unique_id=90236532]
-position = Vector2(0, -2)
+[node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_bx3tw")]
+position = Vector2(-0.25, 0.22999954)
+collision_layer = 8
+collision_mask = 16
+source = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FireProjectile/Hitbox" index="1" unique_id=2143092375]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2143092375]
 position = Vector2(-2, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_jk5xl")
 
-[node name="Sprite" type="Sprite2D" parent="FireProjectile" unique_id=1385918173]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1385918173]
 texture_filter = 1
-position = Vector2(-2.7500002, -2.4999995)
+position = Vector2(-3.0000002, -0.27000022)
 scale = Vector2(3, 2.78)
 texture = ExtResource("2_ltc2s")
 
-[editable path="FireProjectile"]
+[connection signal="hitbox_hit" from="Hitbox" to="." method="_on_hitbox_hitbox_hit"]

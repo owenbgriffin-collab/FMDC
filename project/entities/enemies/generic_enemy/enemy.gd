@@ -59,7 +59,8 @@ func _physics_process(_delta: float) -> void:
 	sprite.flip_h = (velocity.x > 0.0) == facing_right
 
 
-func _on_hit(damage_amount: float) -> void:
+func _on_hit(damage_amount: float, source: Node) -> void:
+	print(self, ": i just got hit by ", source, "!")
 	health -= damage_amount
 	_health_bar.visible = true
 	_damage_bar.visible = true
@@ -183,8 +184,6 @@ class AttackState extends State:
 
 
 class HitState extends State:
-	
-	
 	func on_enter():
 		_enemy.velocity.x = 0.0
 		_enemy.velocity.y = 0.0
