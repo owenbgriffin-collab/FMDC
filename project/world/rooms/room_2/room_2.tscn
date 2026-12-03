@@ -112,7 +112,6 @@ color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 
 [node name="Player" parent="." unique_id=1768207621 instance=ExtResource("3_ligtn")]
 position = Vector2(-520, 397)
-health = 3
 
 [node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos") instance=ExtResource("2_wuvbf")]
 position = Vector2(-601, 407)
