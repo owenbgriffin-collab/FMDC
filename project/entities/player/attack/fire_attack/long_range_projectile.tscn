@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c718xagr6gudk"]
 
-[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_bx3tw"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_bx3tw"]
 [ext_resource type="Texture2D" uid="uid://cyhybk5ia13j6" path="res://entities/player/attack/fire_attack/fire_projectile.png" id="2_ltc2s"]
 [ext_resource type="Script" uid="uid://yult46qoxdyf" path="res://entities/player/attack/fire_attack/fire_projectile.gd" id="2_o7txm"]
 

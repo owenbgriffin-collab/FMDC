@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c2v8dddj33odk" path="res://world/objects/box/breakable_box.gd" id="1_reviw"]
 [ext_resource type="PackedScene" uid="uid://t30sn27r7e2w" path="res://world/objects/box/break_fx.tscn" id="2_7kk5f"]
 [ext_resource type="Texture2D" uid="uid://bsb1000gr2u5o" path="res://world/objects/box/box.png" id="2_byyig"]
-[ext_resource type="PackedScene" uid="uid://5hqk2td5vnl6" path="res://common/damage/hurtbox.tscn" id="2_reviw"]
+[ext_resource type="PackedScene" uid="uid://5hqk2td5vnl6" path="res://entities/common/hurtbox.tscn" id="2_reviw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kc0ek"]
 size = Vector2(76, 76)

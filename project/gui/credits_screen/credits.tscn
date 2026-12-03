@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dihmai6gc1fb6"]
+
+[ext_resource type="Script" uid="uid://ddskimt0ea1dp" path="res://gui/credits_screen/credits.gd" id="1_c1t8d"]
+[ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://gui/title_screen/title_screen.svg" id="1_nm7lk"]
+[ext_resource type="Resource" uid="uid://cxe71l32v3fk1" path="res://gui/title_screen/title_screen.tres" id="2_gr3lk"]
+
+[sub_resource type="SystemFont" id="SystemFont_wmdqh"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jk5xl"]
+font = SubResource("SystemFont_wmdqh")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_nm7lk"]
+font = SubResource("SystemFont_wmdqh")
+font_size = 28
+font_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c1t8d"]
+font = SubResource("SystemFont_wmdqh")
+font_size = 21
+font_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wmdqh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_1pws3"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_c1t8d"]
+default_font = SubResource("SystemFont_1pws3")
+default_font_size = 32
+Button/styles/focus = SubResource("StyleBoxFlat_wmdqh")
+Button/styles/hover = SubResource("StyleBoxFlat_wmdqh")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_wmdqh")
+Button/styles/normal = SubResource("StyleBoxFlat_wmdqh")
+Button/styles/pressed = SubResource("StyleBoxFlat_wmdqh")
+
+[node name="Credits" type="Node2D" unique_id=249014537]
+script = ExtResource("1_c1t8d")
+_title_screen = ExtResource("2_gr3lk")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1832507415]
+position = Vector2(320, 288)
+texture = ExtResource("1_nm7lk")
+
+[node name="DevelopersLabel" type="Label" parent="." unique_id=1756228769]
+offset_left = 103.0
+offset_top = 252.0
+offset_right = 554.0
+offset_bottom = 311.0
+text = "DEVELOPERS"
+label_settings = SubResource("LabelSettings_jk5xl")
+horizontal_alignment = 1
+
+[node name="DevelopersText" type="Label" parent="." unique_id=683890784]
+offset_left = 51.0
+offset_top = 289.0
+offset_right = 589.0
+offset_bottom = 366.0
+text = "Owen Griffin, Holden Hankins
+Benjamin Lurton, Charlie Rosales"
+label_settings = SubResource("LabelSettings_nm7lk")
+horizontal_alignment = 1
+
+[node name="AddonsLabel" type="Label" parent="." unique_id=1025627516]
+offset_left = 96.0
+offset_top = 369.0
+offset_right = 547.0
+offset_bottom = 428.0
+text = "ADDONS"
+label_settings = SubResource("LabelSettings_jk5xl")
+horizontal_alignment = 1
+
+[node name="AddonsText" type="Label" parent="." unique_id=243244665]
+offset_left = 50.0
+offset_top = 414.0
+offset_right = 588.0
+offset_bottom = 491.0
+text = "@icons by Voxy, licensed MIT
+Debug Menu by Calinou, licensed MIT
+GDScript Formatter by GDQuest, licensed MIT"
+label_settings = SubResource("LabelSettings_c1t8d")
+horizontal_alignment = 1
+
+[node name="ExitButton" type="Button" parent="." unique_id=809112125]
+offset_top = 540.0
+offset_right = 108.0
+offset_bottom = 577.0
+theme = SubResource("Theme_c1t8d")
+text = "BACK"
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

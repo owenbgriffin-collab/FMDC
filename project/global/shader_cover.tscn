@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fx5s2ea61tmc"]
 
-[ext_resource type="Shader" uid="uid://curad31jq0k0b" path="res://global/vhs.gdshader" id="1_3rxht"]
+[ext_resource type="Shader" uid="uid://curad31jq0k0b" path="res://global/shader_vhs.gdshader" id="1_3rxht"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u2d4l"]
 shader = ExtResource("1_3rxht")

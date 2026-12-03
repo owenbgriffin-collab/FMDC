@@ -2,16 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="1_2otyv"]
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_p6f22"]
-[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://global/ost/dungeon_theme.ogg" id="2_uji85"]
+[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/rooms/shared/dungeon_theme.ogg" id="2_uji85"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="3_31r0r"]
-[ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
+[ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/areas/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="6_6jv4k"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="6_eynut"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
 [ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="7_wocfu"]
 [ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="8_0etqa"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="11_lbavr"]
-[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://common/hud/hud.tscn" id="12_uji85"]
+[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://gui/hud/hud.tscn" id="12_uji85"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8ctk6dq5i1cj"]
 
-[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://common/damage/projectile.gd" id="1_3cvm7"]
-[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_ej4g4"]
+[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://entities/common/projectile.gd" id="1_3cvm7"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_ej4g4"]
 [ext_resource type="Texture2D" uid="uid://crg0t7k8bn21s" path="res://entities/enemies/bone_throwing_enemy/sprites/bone_projectile.png" id="2_r8jlr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jk5xl"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqvbbs7inroh6"]
 
-[ext_resource type="Script" uid="uid://ctddk0f0pu6f0" path="res://common/damage/hurtbox.gd" id="1_la1pd"]
+[ext_resource type="Script" uid="uid://ctddk0f0pu6f0" path="res://entities/common/hurtbox.gd" id="1_la1pd"]
 
 [node name="PlayerHurtbox" type="Area2D" unique_id=1011319940]
 collision_layer = 0

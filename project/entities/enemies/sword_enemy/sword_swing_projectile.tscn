@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkpi7knpa5c60"]
 
-[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://common/damage/projectile.gd" id="1_s5l74"]
-[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_oy07v"]
+[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://entities/common/projectile.gd" id="1_s5l74"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_oy07v"]
 [ext_resource type="Texture2D" uid="uid://cfol5a04dt8tq" path="res://entities/enemies/sword_enemy/sprites/sword_swing.png" id="2_s5l74"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]

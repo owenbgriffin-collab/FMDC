@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://v7axkaevcbwh"]
 
 [ext_resource type="Script" uid="uid://dwre1ug7uojhr" path="res://entities/player/attack/shock_attack/shock_projectile.gd" id="1_qrf23"]
-[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_jkah1"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_jkah1"]
 [ext_resource type="Texture2D" uid="uid://bf8f5a0cuem20" path="res://entities/player/attack/shock_attack/shock_projectile.png" id="3_68yrh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5dc3"]

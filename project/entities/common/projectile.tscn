@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d3uinux07o4q1"]
+
+[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://entities/common/projectile.gd" id="1_5m3u4"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_5m3u4"]
+
+[node name="Projectile" type="Node2D" unique_id=874353972]
+top_level = true
+script = ExtResource("1_5m3u4")
+
+[node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_5m3u4")]
+collision_mask = 49
+source = NodePath("..")
+
+[connection signal="hitbox_hit" from="Hitbox" to="." method="_on_hitbox_hitbox_hit"]

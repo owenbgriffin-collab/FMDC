@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do4x8mpcccdgr"]
 
-[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_5vukr"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://entities/common/hitbox.tscn" id="2_5vukr"]
 [ext_resource type="Texture2D" uid="uid://b2sxqddhtdgod" path="res://entities/player/attack/water_attack/water_projectile_sprite.png" id="2_56a4g"]
 [ext_resource type="Script" uid="uid://c4vxnghrgkd6p" path="res://entities/player/attack/water_attack/water_projectile.gd" id="2_oy34q"]
 

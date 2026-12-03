@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bntv1qnxl1tig"]
+
+[ext_resource type="Script" uid="uid://bymwobcypvnec" path="res://entities/common/hitbox.gd" id="1_yksts"]
+
+[node name="Hitbox" type="Area2D" unique_id=90236532]
+collision_layer = 12
+collision_mask = 48
+input_pickable = false
+script = ExtResource("1_yksts")
+metadata/_custom_type_script = "uid://bymwobcypvnec"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

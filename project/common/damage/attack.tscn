@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://crmxnb6f8tbb1"]
-
-[ext_resource type="Script" uid="uid://blitlunv5ibmp" path="res://common/damage/attack.gd" id="1_ofa38"]
-
-[node name="Attack" type="Node2D" unique_id=1333510336]
-script = ExtResource("1_ofa38")
