@@ -24,6 +24,8 @@ func _ready() -> void:
 		body.text = licenses[license]
 
 		container.visible = true
+		header.visible = true
+		body.visible = true
 
 		credits.add_child(container)
 		container.add_child(header)
