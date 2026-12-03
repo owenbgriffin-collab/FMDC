@@ -24,9 +24,10 @@
 
 # Exporting
 
-1. Open the project file in the Godot Editor (the project file can be found under project/) and go to Project -> Export.
-2. Click Export All, then Release. Godot will then build the game for all supported systems.
+1. Create a folder at the root of the repository named "build", and inside it, create a folder called "linux" and a folder called "windows".
+    - **You will need to create these folders manually because Godot will error and refuse to export if they don't exist.**
+2. Open the project file in the Godot Editor (the project file can be found under project/) and go to Project -> Export.
+3. Click Export All, then Release. Godot will then build the game for all supported systems.
     - You may need to install export templates. Godot can do this for you, under Editor -> Manage Export Templates.
-3. Navigate to the folder export/ using your file manager. The resulting executables can be found under the folder that matches your operating system.
-    - If you move this file elsewhere on your computer, make sure to move the .pck file along with it. They should sit right next to one another. It's a good idea to keep them in their own folder.
-4. Run the executable and play!
+4. Navigate to the folder build/ using your file manager. The resulting executables can be found under the folder that matches your operating system.
+5. Run the executable and play!

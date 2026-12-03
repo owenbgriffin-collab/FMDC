@@ -121,12 +121,10 @@ class LocomotionState extends State:
 			_player._animation.play("walk_f")
 		elif _player.velocity.y < 0: # [S]
 			_player._animation.play("walk_b")
-		elif _player.velocity.x != 0: # [A] [D]
-			_player._animation.play("walk_s")
-			if _player.velocity.x > 0:
-				_player._sprite.flip_h = true
-			elif _player.velocity.x < 0:
-				_player._sprite.flip_h = false
+		elif _player.velocity.x != 0 and _player.velocity.x > 0: # [A] [D]
+			_player._animation.play("walk_r")
+		elif _player.velocity.x != 0 and _player.velocity.x < 0: # [A] [D]
+			_player._animation.play("walk_l")
 		else: # No velocity
 			# Different from no input since no input
 			# stop is not instantatious

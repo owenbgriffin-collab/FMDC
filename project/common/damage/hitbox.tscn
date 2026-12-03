@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bymwobcypvnec" path="res://common/damage/hitbox.gd" id="1_08oyw"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jk5xl"]
-radius = 1.0
-
 [node name="Hitbox" type="Area2D" unique_id=90236532]
 collision_layer = 12
 collision_mask = 48
@@ -12,7 +9,5 @@ input_pickable = false
 script = ExtResource("1_08oyw")
 metadata/_custom_type_script = "uid://bymwobcypvnec"
 
-[node name="CollisionShapePlaceholder" type="CollisionShape2D" parent="." unique_id=1961602198]
-shape = SubResource("CircleShape2D_jk5xl")
-
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

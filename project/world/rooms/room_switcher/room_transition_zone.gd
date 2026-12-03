@@ -1,8 +1,5 @@
 class_name RoomTransitionZone extends Area2D
 
-signal entered(room_resource: RoomResource, trigger_id: String)
-
-
 @export_subgroup("Going In")
 ## The RoomResource for the room that this zone should lead to.
 @export var _room_to_move_to: RoomResource
@@ -24,4 +21,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		entered.emit(_room_to_move_to, _id_to_move_to)
+		SceneSwitcher.change_scene_to_room(_room_to_move_to, _id_to_move_to)
