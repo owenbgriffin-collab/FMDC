@@ -1,6 +1,6 @@
 # Final Project : Iteration 2
 
-- An implementation of the Final Project
+- An implementation of the Final Project by Owen Griffin, Holden Hankins, Benjamin Lurton, and Charlie Rosales
 - This project follows steps provides, the user stories as well as our own creative freedoms.
 
 # Full Metal Dungeon Crawler
