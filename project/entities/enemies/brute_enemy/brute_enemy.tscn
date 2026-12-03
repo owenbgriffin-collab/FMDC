@@ -154,7 +154,7 @@ _data = {
 &"walk": SubResource("Animation_fjwoq")
 }
 
-[node name="Enemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "_damage_bar", "_health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
+[node name="BruteEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "_damage_bar", "_health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
 texture_filter = 1
 collision_layer = 32
 collision_mask = 7

@@ -1,11 +1,12 @@
 extends ColorRect
 
+@export_file("*.ogg") var death_theme: String
 @export var _starting_room: SceneHolder
 @export var _title_screen: SceneHolder
 
 
 func _ready() -> void:
-	Sound.play_song(load("res://world/music/death_theme.ogg"))
+	Sound.play_song(load(death_theme))
 
 
 func _on_retry_pressed() -> void:
