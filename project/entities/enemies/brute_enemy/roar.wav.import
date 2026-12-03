@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bmvjcmj7na6ad"
-path="res://.godot/imported/hound.wav-e5a1fe4d8b0f68ada3095b19af5d0d1e.sample"
+path="res://.godot/imported/roar.wav-6db7870e37c988cbc496cc62fd940bb4.sample"
 
 [deps]
 
-source_file="res://entities/enemies/shared/sound_effects/hound.wav"
-dest_files=["res://.godot/imported/hound.wav-e5a1fe4d8b0f68ada3095b19af5d0d1e.sample"]
+source_file="res://entities/enemies/brute_enemy/roar.wav"
+dest_files=["res://.godot/imported/roar.wav-6db7870e37c988cbc496cc62fd940bb4.sample"]
 
 [params]
 

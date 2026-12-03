@@ -190,6 +190,7 @@ sound_effect = NodePath("AttackSound")
 
 [node name="AttackSound" type="AudioStreamPlayer2D" parent="Attack" unique_id=1975072100]
 stream = ExtResource("12_p18x1")
+volume_db = 10.0
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("13_j4ku6")]
 visible = false
@@ -235,6 +236,7 @@ texture_progress = ExtResource("18_uicke")
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
 stream = ExtResource("19_d3x11")
+volume_db = 10.0
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 unique_name_in_owner = true

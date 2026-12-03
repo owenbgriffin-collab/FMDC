@@ -34,6 +34,7 @@ func attack():
 	_projectile.global_position = global_position
 	_projectile.rotation = _fire_angle + deg_to_rad(offset_angle)
 	projectile_fired.emit(_projectile)
+	sound_effect.play()
 	_wait_attack_time()
 
 

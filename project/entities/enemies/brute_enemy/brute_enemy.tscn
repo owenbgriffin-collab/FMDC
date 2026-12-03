@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/shared/enemy_attack.gd" id="4_ae4fq"]
 [ext_resource type="Texture2D" uid="uid://c5mta23nbsbmy" path="res://entities/enemies/brute_enemy/sprites/brute_attack_2.png" id="4_qpt51"]
 [ext_resource type="PackedScene" uid="uid://b8dtjr5l83wan" path="res://entities/enemies/brute_enemy/brute_smash_projectile.tscn" id="5_e281c"]
-[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/shared/sound_effects/enemy_shoot.wav" id="6_stoya"]
+[ext_resource type="AudioStream" uid="uid://bmvjcmj7na6ad" path="res://entities/enemies/brute_enemy/roar.wav" id="6_qqhok"]
 [ext_resource type="Texture2D" uid="uid://bkiak1nur1f1w" path="res://entities/enemies/brute_enemy/sprites/brute_walk_1.png" id="6_uel73"]
 [ext_resource type="Texture2D" uid="uid://5k56dacfxfbv" path="res://entities/enemies/brute_enemy/sprites/brute_walk_2.png" id="7_fjwoq"]
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/shared/hurtbox.tscn" id="7_txxjw"]
@@ -185,7 +185,8 @@ projectile_scene = ExtResource("5_e281c")
 sound_effect = NodePath("AttackSound")
 
 [node name="AttackSound" type="AudioStreamPlayer2D" parent="Attack" unique_id=1975072100]
-stream = ExtResource("6_stoya")
+stream = ExtResource("6_qqhok")
+volume_db = 10.0
 
 [node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("7_txxjw")]
 
@@ -232,6 +233,7 @@ texture_progress = ExtResource("12_0wiq1")
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
 stream = ExtResource("13_q186f")
+volume_db = 10.0
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 unique_name_in_owner = true

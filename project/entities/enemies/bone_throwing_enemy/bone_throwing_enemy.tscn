@@ -227,6 +227,8 @@ texture_progress = ExtResource("11_86w2q")
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
 stream = ExtResource("12_x4fqr")
+volume_db = 10.0
+attenuation = 0.069348134
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
 unique_name_in_owner = true

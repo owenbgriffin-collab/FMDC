@@ -29,6 +29,7 @@ script = ExtResource("1_xx7fw")
 
 [node name="EnemyDeathPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1705402896]
 stream = ExtResource("2_48evr")
+volume_db = 10.0
 autoplay = true
 
 [node name="ParticleEmitter" type="GPUParticles2D" parent="." unique_id=2118955516]

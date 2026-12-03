@@ -17,9 +17,10 @@
 [ext_resource type="PackedScene" uid="uid://c5djdxtgxs2ye" path="res://entities/player/attack/water_attack/shotgun_attack.tscn" id="11_yqrof"]
 [ext_resource type="Script" uid="uid://6xxuqudnswkb" path="res://entities/player/attack/fire_attack/long_range_attack.gd" id="12_yqrof"]
 [ext_resource type="Script" uid="uid://cngkpcxi8at8k" path="res://entities/player/attack/shock_attack/shock_attack.gd" id="13_3wlsy"]
+[ext_resource type="AudioStream" uid="uid://blha6rbt85d88" path="res://entities/player/attack/fire_attack/long_range.wav" id="13_eyb6c"]
 [ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="14_3wlsy"]
 [ext_resource type="PackedScene" uid="uid://v7axkaevcbwh" path="res://entities/player/attack/shock_attack/shock_projectile.tscn" id="15_b2kln"]
-[ext_resource type="PackedScene" uid="uid://do4x8mpcccdgr" path="res://entities/player/attack/water_attack/shotgun_projectile.tscn" id="17_mtric"]
+[ext_resource type="AudioStream" uid="uid://b0bjqydbnmvpx" path="res://entities/player/attack/shock_attack/zap.wav" id="17_221hk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(58, 58)
@@ -307,6 +308,7 @@ size = Vector2(56, 56)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ykyjo")
+death_theme = "uid://ypxbtiv81beo"
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
 
 [node name="InputReader" type="Node" parent="." unique_id=681356039]
@@ -331,22 +333,30 @@ limit_top = -800
 limit_right = 800
 limit_bottom = 800
 
-[node name="LongRangeAttack" type="Node2D" parent="." unique_id=1907455573]
+[node name="LongRangeAttack" type="Node2D" parent="." unique_id=1907455573 node_paths=PackedStringArray("sound_effect")]
 unique_name_in_owner = true
 script = ExtResource("12_yqrof")
 _attack_time = 0.25
 projectile_scene = ExtResource("4_jnjyq")
+sound_effect = NodePath("FireSoundPlayer")
 
-[node name="ShockAttack" parent="." unique_id=1333510336 instance=ExtResource("14_3wlsy")]
+[node name="FireSoundPlayer" type="AudioStreamPlayer2D" parent="LongRangeAttack" unique_id=810696634]
+stream = ExtResource("13_eyb6c")
+volume_db = 7.0
+
+[node name="ShockAttack" parent="." unique_id=1333510336 node_paths=PackedStringArray("sound_effect") instance=ExtResource("14_3wlsy")]
 unique_name_in_owner = true
 script = ExtResource("13_3wlsy")
 _attack_time = 0.15
 projectile_scene = ExtResource("15_b2kln")
+sound_effect = NodePath("ZapSoundPlayer")
+
+[node name="ZapSoundPlayer" type="AudioStreamPlayer2D" parent="ShockAttack" unique_id=2114223398]
+stream = ExtResource("17_221hk")
+volume_db = 5.0
 
 [node name="ShotgunAttack" parent="." unique_id=226088519 instance=ExtResource("11_yqrof")]
 unique_name_in_owner = true
-_attack_time = 0.3
-projectile_scene = ExtResource("17_mtric")
 
 [node name="PlayerHurtbox" parent="." unique_id=158738090 instance=ExtResource("5_gnkmh")]
 collision_layer = 16

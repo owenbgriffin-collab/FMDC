@@ -10,6 +10,7 @@ size = Vector2(8, 12)
 [node name="ShotgunProjectile" type="Node2D" unique_id=874353972]
 top_level = true
 script = ExtResource("2_oy34q")
+max_range = 175.0
 
 [node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_5vukr")]
 position = Vector2(0, 0.17000008)

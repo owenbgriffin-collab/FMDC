@@ -20,6 +20,8 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
 			health = new_health
 			player_health_changed.emit(new_health)
 
+@export_file("*.ogg") var death_theme: String
+
 ## State in state machine.
 ## Can be locomotion, attack, hurt, or death.
 var _state := State.new(self):
@@ -222,7 +224,7 @@ class DeathState extends State:
 
 
 	func on_enter() -> void:
-		Sound.play_song(load("res://world/music/death_theme.ogg"))
+		Sound.play_song(load("death_theme"))
 		_player._animation.play("death")
 		_player._death_sound_player.play()
 		await _player.get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout

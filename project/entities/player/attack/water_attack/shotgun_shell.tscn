@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dqcfme5bfl8rl" path="res://entities/player/attack/player_attack.gd" id="1_72q52"]
 [ext_resource type="PackedScene" uid="uid://do4x8mpcccdgr" path="res://entities/player/attack/water_attack/shotgun_projectile.tscn" id="2_adhjd"]
+[ext_resource type="AudioStream" uid="uid://bq04b4hpcdtjw" path="res://entities/player/attack/water_attack/shotgun.wav" id="3_adhjd"]
 
-[node name="ShotgunShell" type="Node2D" unique_id=1333510336]
+[node name="ShotgunShell" type="Node2D" unique_id=1333510336 node_paths=PackedStringArray("sound_effect")]
 script = ExtResource("1_72q52")
-attack_range = 10.0
 projectile_scene = ExtResource("2_adhjd")
+sound_effect = NodePath("ShotgunSoundPlayer")
+
+[node name="ShotgunSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=808268580]
+stream = ExtResource("3_adhjd")
+pitch_scale = 0.5
