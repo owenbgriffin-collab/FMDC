@@ -1,4 +1,4 @@
-# Final Project : Iteration 1
+# Final Project : Iteration 2
 
 - An implementation of the Final Project
 - This project follows steps provides, the user stories as well as our own creative freedoms.
@@ -6,15 +6,16 @@
 # Full Metal Dungeon Crawler
 
 - Welcome to "Full Metal Dungeon Crawler" where your goal is to defeat the enemies and make it through each room!
-- Throw your potions to defeat the slimes!
-- Roll to dodge the slimes' projectile attacks!
+- Attack the skeletons with you elemental weapons.
+- Each enemy varient fights differently, so note their attack styles and stay aware!
 
 # Controls
 
 - WASD to move.
 - Mouse to aim.
-- Left mouse button to throw projectiles.
-- Spacebar to roll.
+- Left mouse button - long ranged fire attack
+- Middle mouse button - stun taser
+- Right mouse button - shotgun
 
 # Assets
 
