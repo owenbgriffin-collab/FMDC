@@ -310,6 +310,7 @@ collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ykyjo")
 _lose_screen = ExtResource("2_221hk")
+health = 5
 death_theme = "uid://ypxbtiv81beo"
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
 

@@ -8,11 +8,11 @@ script = ExtResource("1_yn5sh")
 
 [node name="ShotgunShellUp" parent="." unique_id=1333510336 instance=ExtResource("2_7nn07")]
 unique_name_in_owner = true
-offset_angle = 30.0
+offset_angle = 20.0
 
 [node name="ShotgunShellStraight" parent="." unique_id=581777499 instance=ExtResource("2_7nn07")]
 unique_name_in_owner = true
 
 [node name="ShotgunShellDown" parent="." unique_id=817729679 instance=ExtResource("2_7nn07")]
 unique_name_in_owner = true
-offset_angle = -30.0
+offset_angle = -20.0
