@@ -224,7 +224,6 @@ class DeathState extends State:
 
 
 	func on_enter() -> void:
-		Sound.play_song(load("death_theme"))
 		_player._animation.play("death")
 		_player._death_sound_player.play()
 		await _player.get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
