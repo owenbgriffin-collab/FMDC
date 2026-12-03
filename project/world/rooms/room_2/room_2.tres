@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="RoomResource" format=3 uid="uid://b1m56vpaens16"]
+[gd_resource type="Resource" script_class="SceneHolder" format=3 uid="uid://b1m56vpaens16"]
 
-[ext_resource type="Script" uid="uid://bwxu53n7bxa17" path="res://world/rooms/shared/room_resource.gd" id="1_8lg5i"]
+[ext_resource type="Script" uid="uid://bwxu53n7bxa17" path="res://world/rooms/shared/scene_holder.gd" id="1_8lg5i"]
 
 [resource]
 script = ExtResource("1_8lg5i")
-scene_path = "res://world/rooms/room_2/room_2.tscn"
+path = "res://world/rooms/room_2/room_2.tscn"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"

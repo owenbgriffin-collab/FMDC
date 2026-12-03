@@ -1,8 +1,8 @@
 class_name RoomTransitionZone extends Area2D
 
 @export_subgroup("Going In")
-## The RoomResource for the room that this zone should lead to.
-@export var _room_to_move_to: RoomResource
+## The SceneHolder for the room that this zone should lead to.
+@export var _room_to_move_to: SceneHolder
 ## The ID of the RoomTransitionZone that this zone should lead to, inside the Room.
 @export_enum("north", "south", "east", "west", "a", "b", "c", "d") var _id_to_move_to: String
 

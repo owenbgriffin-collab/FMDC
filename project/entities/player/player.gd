@@ -6,6 +6,7 @@ extends CharacterBody2D
 signal player_health_changed(new_health: int)
 
 const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
+@export var _lose_screen: SceneHolder
 
 @export_category("Movement")
 @export var speed := 300.0
@@ -71,7 +72,7 @@ func _on_hit(damage_amount: int, _source: Node) -> void:
 
 func _lost() -> void:
 	await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
-	SceneSwitcher.change_scene_to_file("res://common/hud/lose_screen.tscn")
+	SceneSwitcher.change_scene_to_holder(_lose_screen)
 
 
 ## Helper for Attack and Hurt states.
@@ -97,7 +98,7 @@ class State extends RefCounted:
 class LocomotionState extends State:
 	func process(_delta: float) -> void:
 		var _player_input = _player._input_reader
-		
+
 		# Attacking inputs
 		if _player_input.get_long_range_attack_input():
 			_player._state = AttackingState.new(_player)
@@ -111,7 +112,7 @@ class LocomotionState extends State:
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._shock_attack)
 			return
-		
+
 		if _player_input.get_roll_input():
 			#_player.state = RollingState.new(_player)
 			return

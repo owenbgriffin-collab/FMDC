@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddskimt0ea1dp" path="res://title/credits/credits.gd" id="1_c1t8d"]
 [ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://title/title_screen/title_screen.svg" id="1_nm7lk"]
+[ext_resource type="Resource" uid="uid://cxe71l32v3fk1" path="res://title/title_screen/title_screen.tres" id="2_gr3lk"]
 
 [sub_resource type="SystemFont" id="SystemFont_wmdqh"]
 font_names = PackedStringArray("Monospace")
@@ -39,6 +40,7 @@ Button/styles/pressed = SubResource("StyleBoxFlat_wmdqh")
 
 [node name="Credits" type="Node2D" unique_id=249014537]
 script = ExtResource("1_c1t8d")
+_title_screen = ExtResource("2_gr3lk")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1832507415]
 position = Vector2(320, 288)

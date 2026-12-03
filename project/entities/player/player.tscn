@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7myx32h4ufoj"]
 
 [ext_resource type="Script" uid="uid://ddyfko7nmftln" path="res://entities/player/player.gd" id="1_ykyjo"]
+[ext_resource type="Resource" uid="uid://cwib6rjhr2u04" path="res://common/hud/lose_screen.tres" id="2_221hk"]
 [ext_resource type="Texture2D" uid="uid://b88ocobiyuc5q" path="res://entities/player/sprites/walk_anim1.png" id="2_gnkmh"]
 [ext_resource type="Texture2D" uid="uid://db565bxcdbhig" path="res://entities/player/sprites/walk_anim2.png" id="2_m4kly"]
 [ext_resource type="Script" uid="uid://crjc02867xlly" path="res://entities/player/input_reader.gd" id="2_psowp"]
@@ -308,6 +309,7 @@ size = Vector2(56, 56)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ykyjo")
+_lose_screen = ExtResource("2_221hk")
 death_theme = "uid://ypxbtiv81beo"
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
 
