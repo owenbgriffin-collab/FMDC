@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://2mi3pneccc86" path="res://gui/title_screen/main_theme.ogg" id="2_614fh"]
 [ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://entities/enemies/shared/sound_effects/enemy_death.wav" id="3_5sqnr"]
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://world/rooms/room_1/room_1.tres" id="4_5sqnr"]
+[ext_resource type="Resource" uid="uid://dfcufx181sbps" path="res://gui/credits_screen/credits.tres" id="5_1n1mm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgemh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -35,6 +36,7 @@ script = ExtResource("1_rgemh")
 menu_music = ExtResource("2_614fh")
 start_sound = ExtResource("3_5sqnr")
 first_room = ExtResource("4_5sqnr")
+credits_scene = ExtResource("5_1n1mm")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1391809115]
 texture_filter = 1

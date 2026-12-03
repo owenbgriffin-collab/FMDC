@@ -10,8 +10,8 @@ func _ready() -> void:
 
 
 func _on_retry_pressed() -> void:
-	SceneSwitcher.change_scene_to_holder(_starting_room)
+	SceneSwitcher.change_scene_to_room(_starting_room)
 
 
 func _on_quit_pressed() -> void:
-	SceneSwitcher.change_scene_to_room(_title_screen)
+	SceneSwitcher.change_scene_to_holder(_title_screen)
