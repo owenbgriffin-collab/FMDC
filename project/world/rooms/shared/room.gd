@@ -4,13 +4,17 @@ class_name Room extends Node2D
 @export var player: Player
 @export var dungeon_theme: AudioStream
 
-@onready var _enemies: Node2D = %Enemies
-
 
 func _ready() -> void:
 	Sound.play_song(dungeon_theme)
-	for _enemy in _enemies.get_children():
-		_enemy.projectile_fired.connect(_on_projectile_fired)
+
+	# Create a projectile pool.
+	# This is done in code so you don't have to make it by hand
+	# for every single room scene.
+	var projectile_pool := Node2D.new()
+	projectile_pool.name = "ProjectilePool"
+	projectile_pool.add_to_group("projectile_pool")
+	add_child(projectile_pool)
 
 
 ## Seperate projectile from attack.

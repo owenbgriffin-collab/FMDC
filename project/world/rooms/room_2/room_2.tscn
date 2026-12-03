@@ -175,9 +175,6 @@ position = Vector2(254, -324)
 [node name="BreakableBox12" parent="Boxes" unique_id=595051039 instance=ExtResource("4_13qvk")]
 position = Vector2(338, -391)
 
-[node name="Enemies" type="Node2D" parent="." unique_id=881965829]
-unique_name_in_owner = true
-
 [node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("9_t3ehk")]
 position = Vector2(264, 553)
 collision_mask = 2

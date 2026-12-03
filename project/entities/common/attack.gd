@@ -3,9 +3,6 @@ class_name Attack
 extends Node2D
 ## Base class for all ranged attacks in the game.
 
-## Send projectile to room to be reparented.
-signal projectile_fired(projectile: Node2D)
-
 ## Tell entity to switch out of AttackState
 signal attack_finished
 
@@ -30,10 +27,14 @@ func _get_target_position() -> Vector2:
 func attack():
 	var _fire_angle := global_position.angle_to_point(_get_target_position())
 	var _projectile: Node2D = projectile_scene.instantiate()
-	add_child(_projectile)
+	var projectile_pool = get_tree().get_first_node_in_group("projectile_pool")
+	if projectile_pool:
+		projectile_pool.add_child(_projectile)
+	else:
+		push_warning("Attack node couldn't find a Projectile Pool to parent it's Projectiles to!")
+		add_sibling(_projectile)
 	_projectile.global_position = global_position
 	_projectile.rotation = _fire_angle + deg_to_rad(offset_angle)
-	projectile_fired.emit(_projectile)
 	sound_effect.play()
 	_wait_attack_time()
 
