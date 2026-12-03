@@ -88,7 +88,7 @@ unique_name_in_owner = true
 custom_maximum_size = Vector2(580, -1)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 45
 
 [node name="Developers" type="VBoxContainer" parent="ColorRect/ScrollContainer/Credits" unique_id=367511547]
 layout_mode = 2
@@ -111,13 +111,29 @@ autowrap_mode = 3
 
 [node name="LicenseDivider" type="Label" parent="ColorRect/ScrollContainer/Credits" unique_id=1564568523]
 layout_mode = 2
-text = "
-- Licenses -
-"
+text = "- Licenses -"
 label_settings = SubResource("LabelSettings_jk5xl")
 horizontal_alignment = 1
 autowrap_mode = 3
 uppercase = true
+
+[node name="VHSshader" type="VBoxContainer" parent="ColorRect/ScrollContainer/Credits" unique_id=300876725]
+layout_mode = 2
+
+[node name="VHSshaderHeader" type="Label" parent="ColorRect/ScrollContainer/Credits/VHSshader" unique_id=1021571767]
+layout_mode = 2
+text = "VHS and CRT monitor effect by pend00"
+label_settings = SubResource("LabelSettings_jk5xl")
+horizontal_alignment = 1
+autowrap_mode = 3
+uppercase = true
+
+[node name="VHSshaderBody" type="Label" parent="ColorRect/ScrollContainer/Credits/VHSshader" unique_id=462744517]
+layout_mode = 2
+text = "Licensed CC0"
+label_settings = SubResource("LabelSettings_c1t8d")
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Godot" type="VBoxContainer" parent="ColorRect/ScrollContainer/Credits" unique_id=206669890]
 layout_mode = 2
