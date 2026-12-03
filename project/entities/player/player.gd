@@ -113,10 +113,6 @@ class LocomotionState extends State:
 			_player._state.do_attack(_player._shock_attack)
 			return
 
-		if _player_input.get_roll_input():
-			#_player.state = RollingState.new(_player)
-			return
-
 		# WASD movement
 		var direction: Vector2 = _player._input_reader.get_walk_direction()
 		if direction:
