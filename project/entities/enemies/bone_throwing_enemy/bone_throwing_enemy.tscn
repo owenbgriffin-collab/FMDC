@@ -13,11 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/shared/hurtbox.tscn" id="6_q26if"]
 [ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/shared/player_detector.tscn" id="7_1kihy"]
 [ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png" id="7_stfca"]
-[ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://gui/hud/health_bar_outline.png" id="8_ohora"]
 [ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png" id="8_ym131"]
-[ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://gui/hud/health_bar_upper.png" id="9_lutnc"]
-[ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://gui/hud/health_bar_bg.png" id="10_21mc7"]
-[ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://gui/hud/damage_bar.png" id="11_86w2q"]
+[ext_resource type="PackedScene" uid="uid://wgn6evq0j7a7" path="res://entities/common/health_bar.tscn" id="9_0pg3y"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/shared/sound_effects/fire_hit.wav" id="12_x4fqr"]
 [ext_resource type="Texture2D" uid="uid://dske61lwc0qwo" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_frazzled.png" id="16_fswiy"]
 [ext_resource type="Texture2D" uid="uid://ck20dtu8jjql" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_sopping.png" id="18_pvkd3"]
@@ -27,13 +24,6 @@ size = Vector2(52, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(50, 52.5)
-
-[sub_resource type="SystemFont" id="SystemFont_5umcj"]
-font_names = PackedStringArray("Monospace")
-subpixel_positioning = 0
-
-[sub_resource type="Theme" id="Theme_2ghy8"]
-default_font = SubResource("SystemFont_5umcj")
 
 [sub_resource type="Animation" id="Animation_iu6yt"]
 length = 0.001
@@ -156,15 +146,14 @@ _data = {
 &"walk": SubResource("Animation_0pg3y")
 }
 
-[node name="BoneThrowingEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "_damage_bar", "_health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
+[node name="BoneThrowingEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
 texture_filter = 1
 collision_layer = 32
 collision_mask = 23
 script = ExtResource("1_ag7yd")
 _hit_sound_player = NodePath("HitSoundPlayer")
 _movement_timer = NodePath("MovementTimer")
-_damage_bar = NodePath("HealthBar/DamageBar")
-_health_bar = NodePath("HealthBar")
+health_bar = NodePath("HealthBar")
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
 death_fx = ExtResource("2_q6h5m")
@@ -194,36 +183,7 @@ shape = SubResource("RectangleShape2D_x31un")
 [node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("7_1kihy")]
 unique_name_in_owner = true
 
-[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=359505061]
-texture_filter = 1
-offset_left = -30.0
-offset_top = -81.0
-offset_right = 62.0
-offset_bottom = -49.0
-scale = Vector2(2, 2)
-mouse_filter = 2
-theme = SubResource("Theme_2ghy8")
-max_value = 3.0
-step = 0.01
-value = 3.0
-texture_over = ExtResource("8_ohora")
-texture_progress = ExtResource("9_lutnc")
-
-[node name="DamageBar" type="TextureProgressBar" parent="HealthBar" unique_id=359505060]
-show_behind_parent = true
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-max_value = 3.0
-step = 0.01
-value = 3.0
-texture_under = ExtResource("10_21mc7")
-texture_progress = ExtResource("11_86w2q")
+[node name="HealthBar" parent="." unique_id=1455239461 instance=ExtResource("9_0pg3y")]
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
 stream = ExtResource("12_x4fqr")
