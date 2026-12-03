@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://dumybx5c6kloy"]
+
+[ext_resource type="Script" uid="uid://0ssyew3arbs4" path="res://entities/enemies/shared/enemy.gd" id="1_7e7vu"]
+[ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/shared/death_fx.tscn" id="2_1uemx"]
+[ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://entities/common/attack.tscn" id="2_xbh08"]
+[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/shared/enemy_attack.gd" id="3_1uemx"]
+[ext_resource type="PackedScene" uid="uid://clitctbov0eun" path="res://entities/enemies/archer_enemy/arrow_projectile.tscn" id="4_yu41e"]
+[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/shared/sound_effects/enemy_shoot.wav" id="5_76n8g"]
+[ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/shared/hurtbox.tscn" id="6_63gth"]
+[ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/shared/player_detector.tscn" id="7_rccbs"]
+[ext_resource type="PackedScene" uid="uid://wgn6evq0j7a7" path="res://entities/common/health_bar.tscn" id="8_v8x3c"]
+[ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/shared/sound_effects/fire_hit.wav" id="9_yhu4m"]
+[ext_resource type="Texture2D" uid="uid://k0uk34j5mnle" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_fuming.png" id="10_dn6hx"]
+[ext_resource type="Texture2D" uid="uid://ct57dak1fdjt" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_shooting_1.png" id="11_jcq0b"]
+[ext_resource type="Texture2D" uid="uid://bckassg51mq6w" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_shooting_2.png" id="12_exb6l"]
+[ext_resource type="Texture2D" uid="uid://dr4dbtn05nj40" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_frazzled.png" id="13_nmri2"]
+[ext_resource type="Texture2D" uid="uid://3spa5eb7owgr" path="res://entities/enemies/archer_enemy/sprites/heavy_ranged_skeleton.png" id="14_qssmo"]
+[ext_resource type="Texture2D" uid="uid://ccdwieq8vys5g" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_sopping.png" id="15_q2ubi"]
+[ext_resource type="Texture2D" uid="uid://dsw17q3i08xy6" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_walk_1.png" id="16_2afsn"]
+[ext_resource type="Texture2D" uid="uid://b0uvgqdsiqxxr" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_walk_2.png" id="17_7yya6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
+size = Vector2(52, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
+size = Vector2(50, 52.5)
+
+[sub_resource type="Animation" id="Animation_cb8yv"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_dn6hx")]
+}
+
+[sub_resource type="Animation" id="Animation_0cbtt"]
+resource_name = "attack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.275),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("11_jcq0b"), ExtResource("12_exb6l")]
+}
+
+[sub_resource type="Animation" id="Animation_6ie78"]
+resource_name = "frazzled"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("13_nmri2")]
+}
+
+[sub_resource type="Animation" id="Animation_qsyxs"]
+resource_name = "hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_dn6hx")]
+}
+
+[sub_resource type="Animation" id="Animation_qj7b0"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_qssmo")]
+}
+
+[sub_resource type="Animation" id="Animation_ny0ha"]
+resource_name = "sopping"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("15_q2ubi")]
+}
+
+[sub_resource type="Animation" id="Animation_4dggd"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("16_2afsn"), ExtResource("17_7yya6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5kig1"]
+_data = {
+&"RESET": SubResource("Animation_cb8yv"),
+&"attack": SubResource("Animation_0cbtt"),
+&"frazzled": SubResource("Animation_6ie78"),
+&"fuming": SubResource("Animation_qsyxs"),
+&"idle": SubResource("Animation_qj7b0"),
+&"sopping": SubResource("Animation_ny0ha"),
+&"walk": SubResource("Animation_4dggd")
+}
+
+[node name="TemplateEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "health_bar", "sprite", "animation_player", "enemy_attack")]
+texture_filter = 1
+collision_layer = 32
+collision_mask = 5
+script = ExtResource("1_7e7vu")
+_hit_sound_player = NodePath("HitSoundPlayer")
+_movement_timer = NodePath("MovementTimer")
+health_bar = NodePath("HealthBar")
+sprite = NodePath("Sprite")
+animation_player = NodePath("AnimationPlayer")
+death_fx = ExtResource("2_1uemx")
+enemy_attack = NodePath("Attack")
+metadata/_custom_type_script = "uid://0ssyew3arbs4"
+
+[node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_8lgx1")
+
+[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("player_detector", "sound_effect") instance=ExtResource("2_xbh08")]
+script = ExtResource("3_1uemx")
+player_detector = NodePath("../PlayerDetector")
+begin_attack_range = 500.0
+projectile_scene = ExtResource("4_yu41e")
+sound_effect = NodePath("AttackSound")
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="Attack" unique_id=1975072100]
+stream = ExtResource("5_76n8g")
+
+[node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_63gth")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
+position = Vector2(0, -1.75)
+shape = SubResource("RectangleShape2D_x31un")
+
+[node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("7_rccbs")]
+unique_name_in_owner = true
+
+[node name="HealthBar" parent="." unique_id=1455239461 instance=ExtResource("8_v8x3c")]
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
+stream = ExtResource("9_yhu4m")
+volume_db = 10.0
+
+[node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
+unique_name_in_owner = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=952235399]
+libraries/ = SubResource("AnimationLibrary_5kig1")
+autoplay = &"walk"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=652726002]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("10_dn6hx")
+
+[connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
+[connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]
