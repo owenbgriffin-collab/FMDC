@@ -6,6 +6,10 @@ signal projectile_fired(projectile: Node2D)
 
 const TIME_HIT := 0.25 # seconds on fire
 
+@export var _hit_sound_player: AudioStreamPlayer2D
+@export var _movement_timer: Timer
+@export var _damage_bar: TextureProgressBar
+@export var _health_bar: TextureProgressBar
 @export_category("Graphics")
 @export var sprite: Sprite2D
 @export var animation_player: AnimationPlayer
@@ -27,12 +31,6 @@ var _state := RefCounted.new():
 			_state.on_enter()
 
 var _damage_tween: Tween
-
-@onready var _hit_sound_player: AudioStreamPlayer2D = $HitSoundPlayer
-@onready var _movement_timer: Timer = $MovementTimer
-@onready var _sprite: Sprite2D = $Sprite
-@onready var _damage_bar: TextureProgressBar = $HealthBar/DamageBar
-@onready var _health_bar: TextureProgressBar = $HealthBar
 
 # Supress warnings for "unused private vars"
 # since they are used in states.
@@ -58,7 +56,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
-	_sprite.flip_h = (velocity.x > 0.0) == facing_right
+	sprite.flip_h = (velocity.x > 0.0) == facing_right
 
 
 func _on_hit(damage_amount: float) -> void:

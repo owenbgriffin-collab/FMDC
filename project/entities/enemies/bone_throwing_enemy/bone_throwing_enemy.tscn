@@ -1,13 +1,24 @@
 [gd_scene format=3 uid="uid://kj216sjok5cf"]
 
 [ext_resource type="Script" uid="uid://d1jf31acyup3j" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.gd" id="1_ag7yd"]
-[ext_resource type="PackedScene" uid="uid://bm5qw3nrjpinp" path="res://entities/enemies/generic_enemy/enemy.tscn" id="2_2dj2j"]
+[ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="2_0pg3y"]
+[ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/generic_enemy/death_fx.tscn" id="2_q6h5m"]
 [ext_resource type="Texture2D" uid="uid://cqs0nykimcnae" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_1.png" id="3_d7f3t"]
+[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="3_q6h5m"]
 [ext_resource type="Texture2D" uid="uid://uyy8my76tjws" path="res://entities/enemies/bone_throwing_enemy/sprites/ranged_skeleton_attack_2.png" id="4_jtfl1"]
+[ext_resource type="PackedScene" uid="uid://c8ctk6dq5i1cj" path="res://entities/enemies/bone_throwing_enemy/enemy_projectile.tscn" id="4_pvkd3"]
+[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav" id="5_fswiy"]
 [ext_resource type="Texture2D" uid="uid://dycbrnyj5uw5c" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_fuming.png" id="5_xm4or"]
 [ext_resource type="Texture2D" uid="uid://chjtw7q82je4m" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_sprite.png" id="6_mjatg"]
+[ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/generic_enemy/hurtbox.tscn" id="6_q26if"]
+[ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/generic_enemy/player_detector.tscn" id="7_1kihy"]
 [ext_resource type="Texture2D" uid="uid://b6q3pkmddipb4" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_1.png" id="7_stfca"]
+[ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://common/hud/graphics/health_bar_outline.png" id="8_ohora"]
 [ext_resource type="Texture2D" uid="uid://chp28l347e5xw" path="res://entities/enemies/bone_throwing_enemy/sprites/skeleton_walking_2.png" id="8_ym131"]
+[ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://common/hud/graphics/health_bar_upper.png" id="9_lutnc"]
+[ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="10_21mc7"]
+[ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="11_86w2q"]
+[ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="12_x4fqr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 54)
@@ -109,33 +120,88 @@ _data = {
 &"walk": SubResource("Animation_0pg3y")
 }
 
-[node name="BoneThrowingEnemy" type="Node2D" unique_id=741859620]
-script = ExtResource("1_ag7yd")
-
-[node name="Enemy" parent="." unique_id=866390931 node_paths=PackedStringArray("sprite", "animation_player") instance=ExtResource("2_2dj2j")]
+[node name="BoneThrowingEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "_damage_bar", "_health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
+texture_filter = 1
+collision_layer = 32
 collision_mask = 23
+script = ExtResource("1_ag7yd")
+_hit_sound_player = NodePath("HitSoundPlayer")
+_movement_timer = NodePath("MovementTimer")
+_damage_bar = NodePath("HealthBar/DamageBar")
+_health_bar = NodePath("HealthBar")
 sprite = NodePath("Sprite")
 animation_player = NodePath("AnimationPlayer")
-chase_speed = 90.0
-thinking_time = 0.75
+death_fx = ExtResource("2_q6h5m")
+enemy_attack = NodePath("Attack")
+metadata/_custom_type_script = "uid://0ssyew3arbs4"
 
-[node name="TerrainCollider" parent="Enemy" index="0" unique_id=1823550111]
+[node name="TerrainCollider" type="CollisionShape2D" parent="." unique_id=1823550111]
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
 
-[node name="Attack" parent="Enemy" index="1" unique_id=1333510336]
+[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("_player_detector", "sound_effect") instance=ExtResource("2_0pg3y")]
+script = ExtResource("3_q6h5m")
+_player_detector = NodePath("../PlayerDetector")
 attack_range = 500.0
+projectile_scene = ExtResource("4_pvkd3")
+sound_effect = NodePath("AttackSound")
 
-[node name="CollisionShape2D" parent="Enemy/EnemyHurtbox" parent_id_path=PackedInt32Array(866390931, 158738090) index="0" unique_id=1907080711]
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="Attack" unique_id=1975072100]
+stream = ExtResource("5_fswiy")
+
+[node name="EnemyHurtbox" parent="." unique_id=158738090 instance=ExtResource("6_q26if")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=1907080711]
+position = Vector2(0, -1.75)
 shape = SubResource("RectangleShape2D_x31un")
 
-[node name="HealthBar" parent="Enemy" index="4" unique_id=359505061]
-theme = SubResource("Theme_2ghy8")
+[node name="PlayerDetector" parent="." unique_id=1002238468 instance=ExtResource("7_1kihy")]
+unique_name_in_owner = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy" unique_id=1807147521]
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=359505061]
+texture_filter = 1
+offset_left = -30.0
+offset_top = -81.0
+offset_right = 62.0
+offset_bottom = -49.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+theme = SubResource("Theme_2ghy8")
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_over = ExtResource("8_ohora")
+texture_progress = ExtResource("9_lutnc")
+
+[node name="DamageBar" type="TextureProgressBar" parent="HealthBar" unique_id=359505060]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_under = ExtResource("10_21mc7")
+texture_progress = ExtResource("11_86w2q")
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1820633921]
+stream = ExtResource("12_x4fqr")
+
+[node name="MovementTimer" type="Timer" parent="." unique_id=1275786346]
+unique_name_in_owner = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1807147521]
 libraries/ = SubResource("AnimationLibrary_q6h5m")
 autoplay = &"idle"
 
-[node name="Sprite" type="Sprite2D" parent="Enemy" unique_id=305601532]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=305601532]
 scale = Vector2(3, 3)
 
-[editable path="Enemy"]
+[connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
+[connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]

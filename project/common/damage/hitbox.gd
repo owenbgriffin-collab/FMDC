@@ -8,12 +8,6 @@ signal hitbox_hit
 var damage: int
 
 
-func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-
-
-# Hit functions split up to resolve warning "_on_area_entered not connected".
-
 func _on_area_entered(area: Area2D):
 	if area is Hurtbox:
 		hitbox_hit.emit()
