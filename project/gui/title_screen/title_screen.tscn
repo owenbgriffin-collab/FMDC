@@ -40,7 +40,7 @@ credits_scene = ExtResource("5_1n1mm")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1391809115]
 texture_filter = 1
-position = Vector2(320, 288)
+position = Vector2(323, 288)
 texture = ExtResource("1_puy4s")
 
 [node name="PlayButton" type="Button" parent="." unique_id=587407409]
@@ -53,19 +53,41 @@ text = "PLAY"
 
 [node name="CreditsButton" type="Button" parent="." unique_id=321910797]
 offset_left = 184.0
-offset_top = 371.0
+offset_top = 416.0
 offset_right = 457.0
-offset_bottom = 408.0
+offset_bottom = 453.0
 theme = SubResource("Theme_jk5xl")
 text = "CREDITS"
 
 [node name="ExitButton" type="Button" parent="." unique_id=945002327]
 offset_left = 181.0
-offset_top = 423.0
+offset_top = 467.0
 offset_right = 454.0
-offset_bottom = 460.0
+offset_bottom = 504.0
 theme = SubResource("Theme_jk5xl")
 text = "EXIT"
+
+[node name="HelpButton" type="Button" parent="." unique_id=1155062068]
+offset_left = 181.0
+offset_top = 368.0
+offset_right = 454.0
+offset_bottom = 405.0
+theme = SubResource("Theme_jk5xl")
+text = "HOW TO PLAY"
+
+[node name="ControlsWindow" type="Window" parent="HelpButton" unique_id=1578240150]
+oversampling_override = 1.0
+position = Vector2i(150, 231)
+size = Vector2i(350, 200)
+visible = false
+
+[node name="ControlsLabel" type="Label" parent="HelpButton/ControlsWindow" unique_id=1551775071]
+offset_right = 40.0
+offset_bottom = 37.0
+text = "How to play!
+- WASD to move
+- Use mouse to aim
+- LMB to fire"
 
 [node name="Copyright" type="Label" parent="." unique_id=1514791129]
 editor_description = "This is meant to help sell the idea of this being a game from the early 90s, similar to what Inscryption does. It should be obvious this is not real."
@@ -79,3 +101,5 @@ label_settings = SubResource("LabelSettings_jk5xl")
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="close_requested" from="HelpButton/ControlsWindow" to="." method="_on_window_close_requested"]
