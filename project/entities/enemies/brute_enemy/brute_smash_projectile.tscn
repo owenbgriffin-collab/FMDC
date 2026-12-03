@@ -10,7 +10,6 @@ size = Vector2(43, 90)
 [node name="SwordSwingProjectile" type="Node2D" unique_id=874353972]
 top_level = true
 script = ExtResource("1_7tntr")
-damage = 2
 max_range = 100.0
 
 [node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_ef5ty")]

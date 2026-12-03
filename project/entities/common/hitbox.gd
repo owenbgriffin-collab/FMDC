@@ -9,7 +9,7 @@ signal hitbox_hit
 # (instead of only knowing the hitbox.)
 @export var source: Node
 
-@export var damage: int
+@export var damage := 1
 
 
 func _ready() -> void:
