@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SceneHolder" format=3 uid="uid://bkn7vosoac7n0"]
+
+[ext_resource type="Script" uid="uid://bwxu53n7bxa17" path="res://world/rooms/shared/scene_holder.gd" id="1_16ewt"]
+
+[resource]
+script = ExtResource("1_16ewt")
+path = "uid://ccd4ul1quta38"
+metadata/_custom_type_script = "uid://bwxu53n7bxa17"
