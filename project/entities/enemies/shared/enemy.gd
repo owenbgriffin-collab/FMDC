@@ -2,8 +2,6 @@
 class_name Enemy
 extends CharacterBody2D
 
-signal projectile_fired(projectile: Node2D)
-
 const TIME_HIT := 0.25 # seconds stunned after hit
 
 @export var _hit_sound_player: AudioStreamPlayer2D
@@ -75,10 +73,6 @@ func _on_hit(damage_amount: float, source: Node) -> void:
 ## The timer is never on unless it is actively being detected in that state.
 func _on_wander_timer_timeout() -> void:
 	pass
-
-
-func _on_projectile_fired(projectile: Node2D):
-	projectile_fired.emit(projectile)
 
 # ------- STATE MACHINE ------- #
 

@@ -17,11 +17,6 @@ func _ready() -> void:
 	add_child(projectile_pool)
 
 
-## Seperate projectile from attack.
-func _on_projectile_fired(projectile: Node2D):
-	projectile.reparent(self)
-
-
 func place_player_at_room_transition_zone(room_transition_zone_id: String) -> void:
 	player.global_position = _find_room_transition_zone(room_transition_zone_id) \
 			.emerge_pos \
