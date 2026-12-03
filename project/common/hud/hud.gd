@@ -13,6 +13,10 @@ var _damage_tween: Tween
 @onready var _health_bar: TextureProgressBar = %HealthBar
 
 
+func _ready() -> void:
+	visible = true
+
+
 func _on_player_assigned():
 	_player.player_health_changed.connect(_on_player_health_changed)
 	_health_bar.value = _player.health
