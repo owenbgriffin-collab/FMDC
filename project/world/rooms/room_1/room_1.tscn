@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="6_6jv4k"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="6_eynut"]
 [ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
-[ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://world/rooms/room_2/win_area.tscn" id="7_6jv4k"]
 [ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="7_wocfu"]
 [ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="8_0etqa"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="11_lbavr"]
@@ -34,8 +33,10 @@ sources/1 = SubResource("TileSetAtlasSource_ttp18")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(217, 156)
 
-[node name="Room1" type="Node2D" unique_id=1568520222]
+[node name="Room1" type="Node2D" unique_id=1311687209 node_paths=PackedStringArray("player")]
 script = ExtResource("1_p6f22")
+player = NodePath("Player")
+metadata/_custom_type_script = "uid://0ak4j36mpv74"
 
 [node name="Bg" type="Parallax2D" parent="." unique_id=324490763]
 scroll_offset = Vector2(155, 179)
@@ -159,7 +160,7 @@ id = "east"
 emerge_pos = NodePath("EmergePos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone" unique_id=83945490]
-position = Vector2(425, 56)
+position = Vector2(75, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
 
 [node name="EmergePos" type="Marker2D" parent="RoomTransitionZone" unique_id=2067066055]
@@ -188,7 +189,3 @@ position = Vector2(-426, 174)
 
 [node name="BoneThrowingEnemy2" parent="Enemies" unique_id=1939556856 instance=ExtResource("6_eynut")]
 position = Vector2(312, -347)
-
-[node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("7_6jv4k")]
-position = Vector2(605, -257)
-rotation = 1.5707964
