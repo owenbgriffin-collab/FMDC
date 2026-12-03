@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ccd4ul1quta38"]
 
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_d3q8t"]
+[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/rooms/shared/dungeon_theme.ogg" id="2_17xfn"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="2_lipux"]
 [ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://gui/hud/hud.tscn" id="3_17xfn"]
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="4_mig6k"]
@@ -152,9 +153,10 @@ physics_layer_0/collision_mask = 254
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_er60p")
 sources/1 = SubResource("TileSetAtlasSource_ttp18")
 
-[node name="RoomTemplate" type="Node2D" unique_id=1311687209 node_paths=PackedStringArray("player")]
+[node name="Room3" type="Node2D" unique_id=1311687209 node_paths=PackedStringArray("player")]
 script = ExtResource("1_d3q8t")
 player = NodePath("Player")
+dungeon_theme = ExtResource("2_17xfn")
 metadata/_custom_type_script = "uid://0ak4j36mpv74"
 
 [node name="Bg" type="Parallax2D" parent="." unique_id=324490763]
