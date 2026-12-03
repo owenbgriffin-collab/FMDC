@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://v7axkaevcbwh"]
+
+[ext_resource type="Script" uid="uid://dwre1ug7uojhr" path="res://entities/player/attack/ShockAttack/shock_projectile.gd" id="1_8nidt"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_j2nn2"]
+[ext_resource type="Texture2D" uid="uid://bf8f5a0cuem20" path="res://entities/player/attack/ShockAttack/shock_projectile.png" id="3_8nidt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5dc3"]
+size = Vector2(8, 16)
+
+[node name="ShockProjectile" type="Node2D" unique_id=874353972]
+top_level = true
+script = ExtResource("1_8nidt")
+travel_speed = null
+damage = 0
+max_range = 250.0
+
+[node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_j2nn2")]
+position = Vector2(0, 0.17000008)
+collision_layer = 4
+collision_mask = 33
+source = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2143092375]
+position = Vector2(0, -0.17000008)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_j5dc3")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1385918173]
+texture_filter = 1
+position = Vector2(-2.3841858e-07, 0.16999984)
+scale = Vector2(3, 2.78)
+texture = ExtResource("3_8nidt")
+
+[connection signal="hitbox_hit" from="Hitbox" to="." method="_on_hitbox_hitbox_hit"]

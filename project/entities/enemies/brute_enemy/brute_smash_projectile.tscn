@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b8dtjr5l83wan"]
+
+[ext_resource type="Script" uid="uid://ckjenbji44omi" path="res://common/damage/projectile.gd" id="1_7tntr"]
+[ext_resource type="PackedScene" uid="uid://bntv1qnxl1tig" path="res://common/damage/hitbox.tscn" id="2_ef5ty"]
+[ext_resource type="Texture2D" uid="uid://cfol5a04dt8tq" path="res://entities/enemies/sword_enemy/sprites/sword_swing.png" id="3_xru4o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdqh"]
+size = Vector2(43, 90)
+
+[node name="SwordSwingProjectile" type="Node2D" unique_id=874353972]
+top_level = true
+script = ExtResource("1_7tntr")
+damage = 2
+max_range = 100.0
+
+[node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_ef5ty")]
+collision_layer = 8
+collision_mask = 17
+source = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=652818588]
+position = Vector2(-6.5, -3)
+shape = SubResource("RectangleShape2D_wmdqh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=870500201]
+texture_filter = 1
+position = Vector2(1.5, 0.5)
+scale = Vector2(6, 6)
+texture = ExtResource("3_xru4o")
+
+[connection signal="hitbox_hit" from="Hitbox" to="." method="_on_hitbox_hitbox_hit"]

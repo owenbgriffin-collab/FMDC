@@ -150,10 +150,10 @@ metadata/_custom_type_script = "uid://0ssyew3arbs4"
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
 
-[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("_player_detector", "sound_effect") instance=ExtResource("2_ehyf7")]
+[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("player_detector", "sound_effect") instance=ExtResource("2_ehyf7")]
 script = ExtResource("3_jjbb8")
-_player_detector = NodePath("../PlayerDetector")
-attack_range = 500.0
+player_detector = NodePath("../PlayerDetector")
+begin_attack_range = 500.0
 projectile_scene = ExtResource("9_qsyxs")
 sound_effect = NodePath("AttackSound")
 

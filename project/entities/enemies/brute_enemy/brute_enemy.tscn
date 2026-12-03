@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://cwhykuovel73e" path="res://entities/enemies/brute_enemy/brute_enemy.gd" id="1_uuct6"]
 [ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/generic_enemy/death_fx.tscn" id="2_e281c"]
 [ext_resource type="Texture2D" uid="uid://dyeb1pg8h2m4v" path="res://entities/enemies/brute_enemy/sprites/brute_sprite.png" id="2_s65n1"]
-[ext_resource type="PackedScene" uid="uid://dkpi7knpa5c60" path="res://entities/enemies/sword_enemy/sword_swing_projectile.tscn" id="3_fjwoq"]
 [ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="3_qqhok"]
 [ext_resource type="Texture2D" uid="uid://dkrx6xity1uun" path="res://entities/enemies/brute_enemy/sprites/brute_attack_1.png" id="3_rlxp8"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="4_ae4fq"]
 [ext_resource type="Texture2D" uid="uid://c5mta23nbsbmy" path="res://entities/enemies/brute_enemy/sprites/brute_attack_2.png" id="4_qpt51"]
+[ext_resource type="PackedScene" uid="uid://b8dtjr5l83wan" path="res://entities/enemies/brute_enemy/brute_smash_projectile.tscn" id="5_e281c"]
 [ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav" id="6_stoya"]
 [ext_resource type="Texture2D" uid="uid://bkiak1nur1f1w" path="res://entities/enemies/brute_enemy/sprites/brute_walk_1.png" id="6_uel73"]
 [ext_resource type="Texture2D" uid="uid://5k56dacfxfbv" path="res://entities/enemies/brute_enemy/sprites/brute_walk_2.png" id="7_fjwoq"]
@@ -158,10 +158,12 @@ metadata/_custom_type_script = "uid://0ssyew3arbs4"
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_8lgx1")
 
-[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("_player_detector", "sound_effect") instance=ExtResource("3_qqhok")]
+[node name="Attack" parent="." unique_id=1333510336 node_paths=PackedStringArray("player_detector", "sound_effect") instance=ExtResource("3_qqhok")]
 script = ExtResource("4_ae4fq")
-_player_detector = NodePath("../PlayerDetector")
-projectile_scene = ExtResource("3_fjwoq")
+player_detector = NodePath("../PlayerDetector")
+begin_attack_range = 100.0
+_attack_time = 0.6
+projectile_scene = ExtResource("5_e281c")
 sound_effect = NodePath("AttackSound")
 
 [node name="AttackSound" type="AudioStreamPlayer2D" parent="Attack" unique_id=1975072100]

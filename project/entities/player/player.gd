@@ -33,6 +33,7 @@ var _state := State.new(self):
 @warning_ignore_start("unused_private_class_variable")
 @onready var _long_range_attack: Node2D = %LongRangeAttack
 @onready var _shotgun_attack: Node2D = %ShotgunAttack
+@onready var _shock_attack: Node2D = %ShockAttack
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 @onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
 @onready var _input_reader: InputReader = %InputReader
@@ -94,17 +95,21 @@ class State extends RefCounted:
 class LocomotionState extends State:
 	func process(_delta: float) -> void:
 		var _player_input = _player._input_reader
-
+		
+		# Attacking inputs
 		if _player_input.get_long_range_attack_input():
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._long_range_attack)
 			return
-
 		if _player_input.get_shotgun_attack_input():
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._shotgun_attack)
 			return
-
+		if _player_input.get_shock_attack_input():
+			_player._state = AttackingState.new(_player)
+			_player._state.do_attack(_player._shock_attack)
+			return
+		
 		if _player_input.get_roll_input():
 			#_player.state = RollingState.new(_player)
 			return

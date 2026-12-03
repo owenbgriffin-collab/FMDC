@@ -10,7 +10,6 @@ signal projectile_fired(projectile: Node2D)
 signal attack_finished
 
 @export var _attack_time: float = 0.75
-@export var attack_range : float = 100.0
 @export var projectile_scene: PackedScene
 @export var sound_effect: AudioStreamPlayer2D
 @export var offset_angle: float = 0.0

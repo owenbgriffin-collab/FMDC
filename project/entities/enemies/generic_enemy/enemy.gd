@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 signal projectile_fired(projectile: Node2D)
 
-const TIME_HIT := 0.25 # seconds on fire
+const TIME_HIT := 0.25 # seconds stunned after hit
 
 @export var _hit_sound_player: AudioStreamPlayer2D
 @export var _movement_timer: Timer
