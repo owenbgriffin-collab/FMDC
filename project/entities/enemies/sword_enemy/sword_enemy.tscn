@@ -147,7 +147,7 @@ size = Vector2(52, 54)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x31un"]
 size = Vector2(50, 52.5)
 
-[node name="SwordEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "health_bar", "sprite", "animation_player", "enemy_attack") groups=["enemies"]]
+[node name="SwordEnemy" type="CharacterBody2D" unique_id=866390931 node_paths=PackedStringArray("_hit_sound_player", "_movement_timer", "health_bar", "sprite", "animation_player", "enemy_attack")]
 texture_filter = 1
 collision_layer = 32
 collision_mask = 5
