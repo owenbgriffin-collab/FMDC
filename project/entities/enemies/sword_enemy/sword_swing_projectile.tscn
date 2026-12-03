@@ -14,7 +14,7 @@ max_range = 50.0
 
 [node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_oy07v")]
 collision_layer = 8
-collision_mask = 16
+collision_mask = 17
 source = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=652818588]

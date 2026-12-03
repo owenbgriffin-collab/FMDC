@@ -8,8 +8,7 @@ top_level = true
 script = ExtResource("1_5m3u4")
 
 [node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_5m3u4")]
-collision_layer = 8
-collision_mask = 16
+collision_mask = 49
 source = NodePath("..")
 
 [connection signal="hitbox_hit" from="Hitbox" to="." method="_on_hitbox_hitbox_hit"]

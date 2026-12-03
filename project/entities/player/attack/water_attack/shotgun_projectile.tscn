@@ -13,8 +13,8 @@ script = ExtResource("2_oy34q")
 
 [node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("2_5vukr")]
 position = Vector2(0, 0.17000008)
-collision_layer = 8
-collision_mask = 16
+collision_layer = 4
+collision_mask = 33
 source = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2143092375]
