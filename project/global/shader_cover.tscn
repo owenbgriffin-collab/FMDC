@@ -27,6 +27,7 @@ shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.5
 
 [node name="ShaderCover" type="CanvasLayer" unique_id=1760346280]
+layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1225072896]
 material = SubResource("ShaderMaterial_u2d4l")
