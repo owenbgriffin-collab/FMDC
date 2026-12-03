@@ -1,7 +1,5 @@
 extends Node2D
 
-signal exit_requested
-
 
 func _on_exit_button_pressed() -> void:
-	exit_requested.emit()
+	SceneSwitcher.change_scene_to_file("res://title/title_screen/title_screen.tscn")

@@ -11,14 +11,21 @@ config_version=5
 [application]
 
 config/name="Full Metal Dungeon Crawler"
-run/main_scene="uid://cu7er5an8nv07"
+run/main_scene="uid://df0kux77cvg6u"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=300
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout=""
+
 [autoload]
 
 DebugMenu="*uid://cggqb75a8w8r"
+SceneSwitcher="*uid://bdf6smtayln07"
+Sound="*uid://d3oaes4q6lore"
+ShaderCover="*uid://fx5s2ea61tmc"
 
 [display]
 

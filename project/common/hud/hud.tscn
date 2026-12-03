@@ -1,135 +1,24 @@
 [gd_scene format=3 uid="uid://b7w4oons8lhcf"]
 
 [ext_resource type="Script" uid="uid://bttq7ad3x4f8t" path="res://common/hud/hud.gd" id="1_37p78"]
-[ext_resource type="Shader" uid="uid://mmnjlrrrsg7a" path="res://entities/player/effects/item.gdshader" id="2_64ctp"]
 [ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://common/hud/graphics/health_bar_upper.png" id="3_health"]
 [ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="4_health_bg"]
 [ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="5_damage"]
 [ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://common/hud/graphics/health_bar_outline.png" id="6_outline"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8sq4i"]
-shader = ExtResource("2_64ctp")
+[node name="Hud" type="CanvasLayer" unique_id=622907265 groups=["hud"]]
+layer = 0
+script = ExtResource("1_37p78")
 
-[node name="Hud" type="Control" unique_id=1193888292]
+[node name="Hud" type="Control" parent="." unique_id=1193888292]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_37p78")
 
-[node name="HelpButton" type="Button" parent="." unique_id=1763923603]
-visible = false
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 228.0
-offset_top = -569.0
-offset_right = 364.0
-offset_bottom = -538.0
-grow_vertical = 0
-text = "How to play"
-
-[node name="HelpWindow" type="ColorRect" parent="." unique_id=1271642168]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 145.0
-offset_top = 6.0
-offset_right = 446.0
-offset_bottom = 66.0
-color = Color(0.18072194, 0.18072197, 0.18072197, 1)
-
-[node name="Label" type="Label" parent="HelpWindow" unique_id=578121335]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 3.0
-offset_right = 239.0
-offset_bottom = 52.0
-text = "- WASD or arrow keys to move
-- Aim & fire with mouse"
-
-[node name="CloseHelpButton" type="Button" parent="HelpWindow" unique_id=219755237]
-layout_mode = 0
-offset_left = 269.0
-offset_top = 1.0
-offset_right = 300.0
-offset_bottom = 32.0
-text = "X"
-
-[node name="LoseScreen" type="ColorRect" parent="." unique_id=1228534021]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="LoseScreen" unique_id=1007547397]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = -46.5
-offset_right = 44.0
-offset_bottom = 46.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="LoseScreen/VBoxContainer" unique_id=240978155]
-layout_mode = 2
-text = "YOU LOSE!"
-
-[node name="Retry" type="Button" parent="LoseScreen/VBoxContainer" unique_id=1422704975]
-layout_mode = 2
-text = "Play Again"
-
-[node name="Quit" type="Button" parent="LoseScreen/VBoxContainer" unique_id=1228860561]
-layout_mode = 2
-text = "Quit"
-
-[node name="WinScreen" type="ColorRect" parent="." unique_id=459858418]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0.5841753, 0.16828871, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="WinScreen" unique_id=1760692445]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = -46.5
-offset_right = 44.0
-offset_bottom = 46.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="WinScreen/VBoxContainer" unique_id=969712045]
-layout_mode = 2
-text = "YOU WIN!"
-
-[node name="Quit" type="Button" parent="WinScreen/VBoxContainer" unique_id=1383213600]
-layout_mode = 2
-text = "Quit"
-
-[node name="UIBox" type="ColorRect" parent="." unique_id=1003561588]
+[node name="UIBox" type="ColorRect" parent="Hud" unique_id=1003561588]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = -9.1552734e-05
@@ -137,52 +26,7 @@ offset_right = 637.0
 offset_bottom = 40.99991
 color = Color(0.972549, 0.972549, 0.65882355, 1)
 
-[node name="Inventory" type="ColorRect" parent="." unique_id=73632455]
-visible = false
-layout_mode = 0
-offset_left = -2.0
-offset_top = 518.0
-offset_right = 640.0
-offset_bottom = 577.0
-color = Color(0.3799868, 0.58437884, 0.22312774, 1)
-
-[node name="Item1" type="ColorRect" parent="Inventory" unique_id=326311116]
-visible = false
-material = SubResource("ShaderMaterial_8sq4i")
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.88600004
-anchor_bottom = 0.869
-offset_left = 230.0
-offset_top = 51.0
-offset_right = -995.166
-offset_bottom = -117.224
-
-[node name="Item2" type="ColorRect" parent="Inventory" unique_id=1355055873]
-visible = false
-material = SubResource("ShaderMaterial_8sq4i")
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.88600004
-anchor_bottom = 0.869
-offset_left = 362.0
-offset_top = 51.0
-offset_right = -863.166
-offset_bottom = -117.224
-
-[node name="Item3" type="ColorRect" parent="Inventory" unique_id=770635147]
-visible = false
-material = SubResource("ShaderMaterial_8sq4i")
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.88600004
-anchor_bottom = 0.869
-offset_left = 504.0
-offset_top = 51.0
-offset_right = -721.166
-offset_bottom = -117.224
-
-[node name="DamageBar" type="TextureProgressBar" parent="." unique_id=1477726201]
+[node name="DamageBar" type="TextureProgressBar" parent="Hud" unique_id=1477726201]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -198,7 +42,7 @@ value = 3.0
 texture_under = ExtResource("4_health_bg")
 texture_progress = ExtResource("5_damage")
 
-[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1119423025]
+[node name="HealthBar" type="TextureProgressBar" parent="Hud" unique_id=1119423025]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -213,9 +57,3 @@ step = 0.01
 value = 3.0
 texture_over = ExtResource("6_outline")
 texture_progress = ExtResource("3_health")
-
-[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
-[connection signal="pressed" from="HelpWindow/CloseHelpButton" to="." method="_on_close_help_button_pressed"]
-[connection signal="pressed" from="LoseScreen/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="LoseScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="WinScreen/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

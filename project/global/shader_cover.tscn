@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://dt6g76f67fwev"]
+[gd_scene format=3 uid="uid://fx5s2ea61tmc"]
 
-[ext_resource type="Shader" uid="uid://curad31jq0k0b" path="res://common/shaders/vhs.gdshader" id="1_s3gco"]
+[ext_resource type="Shader" uid="uid://curad31jq0k0b" path="res://global/vhs.gdshader" id="1_3rxht"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u2d4l"]
-shader = ExtResource("1_s3gco")
+shader = ExtResource("1_3rxht")
 shader_parameter/overlay = false
 shader_parameter/scanlines_opacity = 0.13600000646
 shader_parameter/scanlines_width = 0.0290000013775
@@ -26,7 +26,9 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.5
 
-[node name="ColorRect" type="ColorRect" unique_id=1225072896]
+[node name="ShaderCover" type="CanvasLayer" unique_id=1760346280]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1225072896]
 material = SubResource("ShaderMaterial_u2d4l")
 anchors_preset = 15
 anchor_right = 1.0

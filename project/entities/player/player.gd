@@ -3,8 +3,6 @@ class_name Player
 extends CharacterBody2D
 
 # Signals sent to HUD
-signal lost
-signal died
 signal player_health_changed(new_health: int)
 
 const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
@@ -37,9 +35,9 @@ var _state := State.new(self):
 @onready var _shotgun_attack: Node2D = %ShotgunAttack
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 @onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
-@onready var _input_reader : InputReader = %InputReader 
-@onready var _sprite : Sprite2D = $Sprite
-@onready var _animation : AnimationPlayer = $Sprite/AnimationPlayer
+@onready var _input_reader: InputReader = %InputReader
+@onready var _sprite: Sprite2D = $Sprite
+@onready var _animation: AnimationPlayer = $Sprite/AnimationPlayer
 @warning_ignore_restore("unused_private_class_variable")
 
 
@@ -53,7 +51,7 @@ func _physics_process(_delta: float) -> void:
 	if _state.has_method("process"):
 		_state.process(_delta)
 	move_and_slide()
-	
+
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var body := collision.get_collider()
@@ -68,15 +66,9 @@ func _on_hit(damage_amount: int) -> void:
 		_state._on_hit(damage_amount)
 
 
-## Sends lost signal to HUD.
 func _lost() -> void:
 	await get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
-	lost.emit()
-	queue_free() # Prevent multiple calls of lost signal
-
-
-func _emit_died() -> void:
-	died.emit()
+	SceneSwitcher.change_scene_to_file("res://common/hud/lose_screen.tscn")
 
 
 ## Helper for Attack and Hurt states.
@@ -86,10 +78,11 @@ func _stop_movement() -> void:
 
 # --------------- STATE MACHINE --------------- #
 
+
 class State extends RefCounted:
 	var _player: Player
-	
-	
+
+
 	func _init(player: Player):
 		_player = player
 
@@ -111,11 +104,11 @@ class LocomotionState extends State:
 			_player._state = AttackingState.new(_player)
 			_player._state.do_attack(_player._shotgun_attack)
 			return
-		
+
 		if _player_input.get_roll_input():
 			#_player.state = RollingState.new(_player)
 			return
-		
+
 		# WASD movement
 		var direction: Vector2 = _player._input_reader.get_walk_direction()
 		if direction:
@@ -123,7 +116,7 @@ class LocomotionState extends State:
 		else: # No input
 			_player.velocity.x = move_toward(_player.velocity.x, 0, _player.speed)
 			_player.velocity.y = move_toward(_player.velocity.y, 0, _player.speed)
-		
+
 		if _player.velocity.y > 0: # [W]
 			_player._animation.play("walk_f")
 		elif _player.velocity.y < 0: # [S]
@@ -138,8 +131,8 @@ class LocomotionState extends State:
 			# Different from no input since no input
 			# stop is not instantatious
 			_player._animation.pause()
-	
-	
+
+
 	func _on_hit(damage_amount: int) -> void:
 		_player._state = HurtState.new(_player)
 		_player._state._give_damage_amount(damage_amount)
@@ -164,7 +157,7 @@ class AttackingState extends State:
 				_player._animation.play("shoot_f")
 			else:
 				_player._animation.play("shoot_b")
-		
+
 		_player._stop_movement()
 		attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
 		attack.attack()
@@ -181,20 +174,20 @@ class HurtState extends State:
 	const _HIT_COLOR := Color("a90000ff")
 	const _HEALTHY_COLOR := Color("ffffff")
 	const _STUN_TIME: float = 0.25
-	
+
 	var _damage_amount: int
-	
-	
+
+
 	## Previous state gives incoming projectile damage.
 	func _give_damage_amount(damage_amount: int) -> void:
 		_damage_amount = damage_amount
 		_take_damage()
-	
-	
+
+
 	## Subtracts health and finds outcome of attack.
 	func _take_damage() -> void:
 		_player._stop_movement()
-		
+
 		# Stay >=0 to ensure HUD displays properly.
 		# HUD detects changes from signal with health var.
 		_player.health = max(_player.health - _damage_amount, 0)
@@ -204,14 +197,15 @@ class HurtState extends State:
 			_end_hit()
 		else: # Only connection to Death state
 			_player._state = DeathState.new(_player)
-	
+
+
 	## Visual and auditory representation of attack.
 	func _show_hit():
 		_player.modulate = _HIT_COLOR
 		_player.velocity = Vector2.ZERO
 		_player._hit_sound_player.play()
-	
-	
+
+
 	func _end_hit():
 		_player.modulate = Color("ffffff")
 		_player._state = LocomotionState.new(_player)
@@ -223,10 +217,10 @@ class HurtState extends State:
 class DeathState extends State:
 	const _DEATH_COLOR := Color("000000ff")
 	const SECONDS_WAIT_AFTER_DEATH := 2.5
-	
-	
+
+
 	func on_enter() -> void:
-		_player._emit_died()
+		Sound.play_song(load("res://world/music/death_theme.ogg"))
 		_player._animation.play("death")
 		_player._death_sound_player.play()
 		await _player.get_tree().create_timer(SECONDS_WAIT_AFTER_DEATH).timeout
