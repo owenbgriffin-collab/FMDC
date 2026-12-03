@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://crjc02867xlly" path="res://entities/player/input_reader.gd" id="2_psowp"]
 [ext_resource type="AudioStream" uid="uid://ypxbtiv81beo" path="res://gui/lose_screen/death_theme.ogg" id="3_ghoj8"]
 [ext_resource type="PackedScene" uid="uid://c718xagr6gudk" path="res://entities/player/attack/fire_attack/long_range_projectile.tscn" id="4_jnjyq"]
+[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://gui/hud/hud.tscn" id="4_t1t22"]
 [ext_resource type="Texture2D" uid="uid://dcdoe13tgx08g" path="res://entities/player/sprites/walk_anim3.png" id="4_xgwla"]
 [ext_resource type="Texture2D" uid="uid://c5fi3x3rglduk" path="res://entities/player/sprites/walk_anim4.png" id="5_bi5m7"]
 [ext_resource type="PackedScene" uid="uid://bqvbbs7inroh6" path="res://entities/player/hurtbox.tscn" id="5_gnkmh"]
@@ -315,6 +316,9 @@ health = 5
 death_theme = ExtResource("3_ghoj8")
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
 
+[node name="Hud" parent="." unique_id=622907265 node_paths=PackedStringArray("_player") instance=ExtResource("4_t1t22")]
+_player = NodePath("..")
+
 [node name="InputReader" type="Node" parent="." unique_id=681356039]
 unique_name_in_owner = true
 script = ExtResource("2_psowp")
@@ -376,7 +380,5 @@ stream = ExtResource("10_psowp")
 [node name="DeathSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1185844863]
 unique_name_in_owner = true
 stream = ExtResource("11_45urx")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=118549237]
 
 [connection signal="hit_by_something" from="PlayerHurtbox" to="." method="_on_hit"]

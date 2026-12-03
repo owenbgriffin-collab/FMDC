@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="7_wocfu"]
 [ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="8_0etqa"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="11_lbavr"]
-[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://gui/hud/hud.tscn" id="12_uji85"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_er60p"]
 
@@ -131,9 +130,6 @@ metadata/_edit_lock_ = true
 [node name="Player" parent="." unique_id=1768207621 instance=ExtResource("11_lbavr")]
 position = Vector2(-398, 434)
 death_theme = null
-
-[node name="Hud" parent="." unique_id=1193888292 node_paths=PackedStringArray("_player") instance=ExtResource("12_uji85")]
-_player = NodePath("../Player")
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1759984893]
 texture_filter = 1

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_xxshv"]
 [ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/rooms/shared/dungeon_theme.ogg" id="2_6j4nh"]
-[ext_resource type="PackedScene" uid="uid://b7w4oons8lhcf" path="res://gui/hud/hud.tscn" id="2_d1vvo"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/areas/room_transition_zone.tscn" id="2_wuvbf"]
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="3_13qvk"]
 [ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://world/rooms/room_1/room_1.tres" id="3_bylct"]
@@ -110,9 +109,6 @@ offset_top = -667.0
 offset_right = 2544.0
 offset_bottom = 576.0
 color = Color(0.07762883, 0.07762881, 0.07762881, 1)
-
-[node name="Hud" parent="." unique_id=622907265 node_paths=PackedStringArray("_player") instance=ExtResource("2_d1vvo")]
-_player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1768207621 instance=ExtResource("3_ligtn")]
 position = Vector2(-520, 397)

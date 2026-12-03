@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://gui/hud/damage_bar.png" id="5_damage"]
 [ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://gui/hud/health_bar_outline.png" id="6_outline"]
 
-[node name="Hud" type="CanvasLayer" unique_id=622907265 groups=["hud"]]
+[node name="Hud" type="CanvasLayer" unique_id=622907265]
 layer = 0
 script = ExtResource("1_37p78")
 
