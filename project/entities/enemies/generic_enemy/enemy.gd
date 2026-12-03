@@ -73,7 +73,7 @@ func _on_hit(damage_amount: float) -> void:
 		queue_free()
 	else:
 		animation_player.play("hit")
-		await get_tree().create_timer(TIME_HIT).timeout
+		_state = HitState.new(self)
 
 
 func _update_health_bars() -> void:
@@ -179,4 +179,14 @@ class AttackState extends State:
 
 
 	func _on_attack_finished():
+		_enemy._state = ChaseState.new(_enemy)
+
+
+class HitState extends State:
+	
+	
+	func on_enter():
+		_enemy.velocity.x = 0.0
+		_enemy.velocity.y = 0.0
+		await _enemy.get_tree().create_timer(_enemy.TIME_HIT).timeout
 		_enemy._state = ChaseState.new(_enemy)
