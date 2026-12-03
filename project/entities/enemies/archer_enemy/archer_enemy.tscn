@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="10_7yent"]
 [ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="11_02sbt"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="12_a53bt"]
+[ext_resource type="Texture2D" uid="uid://ccdwieq8vys5g" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_sopping.png" id="18_w7wlx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 54)
@@ -27,7 +28,7 @@ size = Vector2(52, 54)
 size = Vector2(50, 52.5)
 
 [sub_resource type="Animation" id="Animation_cb8yv"]
-length = 0.001
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -38,7 +39,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [null]
+"values": [ExtResource("5_vwult")]
 }
 
 [sub_resource type="Animation" id="Animation_0cbtt"]
@@ -88,6 +89,22 @@ tracks/0/keys = {
 "values": [ExtResource("5_qsyxs")]
 }
 
+[sub_resource type="Animation" id="Animation_ny0ha"]
+resource_name = "sopping"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("18_w7wlx")]
+}
+
 [sub_resource type="Animation" id="Animation_4dggd"]
 resource_name = "walk"
 loop_mode = 1
@@ -108,8 +125,9 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_cb8yv"),
 &"attack": SubResource("Animation_0cbtt"),
-&"hit": SubResource("Animation_qsyxs"),
+&"fuming": SubResource("Animation_qsyxs"),
 &"idle": SubResource("Animation_qj7b0"),
+&"sopping": SubResource("Animation_ny0ha"),
 &"walk": SubResource("Animation_4dggd")
 }
 
@@ -195,6 +213,7 @@ autoplay = &"walk"
 [node name="Sprite" type="Sprite2D" parent="." unique_id=652726002]
 texture_filter = 1
 scale = Vector2(3, 3)
+texture = ExtResource("5_vwult")
 
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]

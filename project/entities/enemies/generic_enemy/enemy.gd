@@ -60,7 +60,6 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_hit(damage_amount: float, source: Node) -> void:
-	print(self, ": i just got hit by ", source, "!")
 	health -= damage_amount
 	_health_bar.visible = true
 	_damage_bar.visible = true
@@ -73,7 +72,10 @@ func _on_hit(damage_amount: float, source: Node) -> void:
 		fx.global_position = global_position
 		queue_free()
 	else:
-		animation_player.play("hit")
+		if source is WaterProjectile:
+			animation_player.play("sopping")
+		elif source is FireProjectile:
+			animation_player.play("fuming")
 		_state = HitState.new(self)
 
 

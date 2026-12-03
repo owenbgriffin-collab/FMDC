@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ouitcrd24bs3" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_fuming.png" id="4_a8fu5"]
 [ext_resource type="Texture2D" uid="uid://b7d0f18ljecpj" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_walk_1.png" id="5_nejea"]
 [ext_resource type="Texture2D" uid="uid://d2idbuyxqtyep" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_walk_2.png" id="6_qhwf2"]
+[ext_resource type="Texture2D" uid="uid://dbswu7guhco78" path="res://entities/enemies/sword_enemy/sprites/sword_skeleton_sopping.png" id="7_yg4ih"]
 [ext_resource type="PackedScene" uid="uid://dkpi7knpa5c60" path="res://entities/enemies/sword_enemy/sword_swing_projectile.tscn" id="9_nejea"]
 [ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="9_yg4ih"]
 [ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="10_4tye3"]
@@ -21,7 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="19_d3x11"]
 
 [sub_resource type="Animation" id="Animation_hjyhq"]
-length = 0.001
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -32,7 +33,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [null]
+"values": [ExtResource("4_a8fu5")]
 }
 
 [sub_resource type="Animation" id="Animation_sdh7o"]
@@ -82,6 +83,22 @@ tracks/0/keys = {
 "values": [ExtResource("4_6xuel")]
 }
 
+[sub_resource type="Animation" id="Animation_4tye3"]
+resource_name = "sopping"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_yg4ih")]
+}
+
 [sub_resource type="Animation" id="Animation_4qvr1"]
 resource_name = "walk"
 length = 0.8
@@ -103,8 +120,9 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_hjyhq"),
 &"attack": SubResource("Animation_sdh7o"),
-&"hit": SubResource("Animation_6xuel"),
+&"fuming": SubResource("Animation_6xuel"),
 &"idle": SubResource("Animation_tlygf"),
+&"sopping": SubResource("Animation_4tye3"),
 &"walk": SubResource("Animation_4qvr1")
 }
 
@@ -205,6 +223,7 @@ autostart = true
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1769722046]
 scale = Vector2(3, 3)
+texture = ExtResource("4_a8fu5")
 
 [connection signal="hit_by_something" from="EnemyHurtbox" to="." method="_on_hit"]
 [connection signal="timeout" from="MovementTimer" to="." method="_on_wander_timer_timeout"]

@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="11_8x4qc"]
 [ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="12_0wiq1"]
 [ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="13_q186f"]
+[ext_resource type="Texture2D" uid="uid://bku8eb3seasqb" path="res://entities/enemies/brute_enemy/sprites/brute_sopping.png" id="17_e281c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(52, 54)
@@ -64,7 +65,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_qpt51"]
 resource_name = "hit"
-length = 0.4
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -93,6 +94,22 @@ tracks/0/keys = {
 "values": [ExtResource("2_s65n1")]
 }
 
+[sub_resource type="Animation" id="Animation_qqhok"]
+resource_name = "sopping"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("17_e281c")]
+}
+
 [sub_resource type="Animation" id="Animation_fjwoq"]
 resource_name = "walk"
 loop_mode = 1
@@ -113,8 +130,9 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_8f4rd"),
 &"attack": SubResource("Animation_rlxp8"),
-&"hit": SubResource("Animation_qpt51"),
+&"fuming": SubResource("Animation_qpt51"),
 &"idle": SubResource("Animation_uel73"),
+&"sopping": SubResource("Animation_qqhok"),
 &"walk": SubResource("Animation_fjwoq")
 }
 
