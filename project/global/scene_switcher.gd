@@ -6,7 +6,7 @@ func change_scene_to_file(path: String):
 
 
 func change_scene_to_holder(scene_holder: SceneHolder):
-	get_tree().change_scene_to_file(scene_holder.path)
+	get_tree().call_deferred("change_scene_to_file", scene_holder.path)
 
 
 func change_scene_to_room(scene_holder: SceneHolder, id_to_move_to: String = ""):
