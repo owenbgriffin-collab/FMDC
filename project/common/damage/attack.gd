@@ -13,6 +13,7 @@ signal attack_finished
 @export var attack_range : float = 100.0
 @export var projectile_scene: PackedScene
 @export var sound_effect: AudioStreamPlayer2D
+@export var offset_angle: float = 0.0
 
 
 func _ready() -> void:
@@ -32,7 +33,7 @@ func attack():
 	var _projectile: Node2D = projectile_scene.instantiate()
 	add_child(_projectile)
 	_projectile.global_position = global_position
-	_projectile.rotation = _fire_angle
+	_projectile.rotation = _fire_angle + deg_to_rad(offset_angle)
 	projectile_fired.emit(_projectile)
 	_wait_attack_time()
 

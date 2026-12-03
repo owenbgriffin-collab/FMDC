@@ -31,7 +31,8 @@ var _state := State.new(self):
 # Vars used by state objects.
 # Analyzer doesn't know that.
 @warning_ignore_start("unused_private_class_variable")
-@onready var _player_attack: Node2D = %PlayerAttack
+@onready var _long_range_attack: Node2D = %LongRangeAttack
+@onready var _shotgun_attack: Node2D = %ShotgunAttack
 @onready var _hit_sound_player: AudioStreamPlayer2D = %HitSoundPlayer
 @onready var _death_sound_player: AudioStreamPlayer2D = %DeathSoundPlayer
 @onready var _input_reader: InputReader = %InputReader
@@ -93,9 +94,15 @@ class State extends RefCounted:
 class LocomotionState extends State:
 	func process(_delta: float) -> void:
 		var _player_input = _player._input_reader
-
-		if _player_input.get_attack_input():
+		
+		if _player_input.get_long_range_attack_input():
 			_player._state = AttackingState.new(_player)
+			_player._state.do_attack(_player._long_range_attack)
+			return
+		
+		if _player_input.get_shotgun_attack_input():
+			_player._state = AttackingState.new(_player)
+			_player._state.do_attack(_player._shotgun_attack)
 			return
 
 		if _player_input.get_roll_input():
@@ -135,10 +142,11 @@ class LocomotionState extends State:
 ## Entered from and returns to LocomotionState.
 ## Can go to HurtState.
 class AttackingState extends State:
-	func on_enter() -> void:
+	
+	
+	func do_attack(attack: Node2D) -> void:
 		var mouse_pos: Vector2 = _player.get_global_mouse_position()
 		var aim_dir: Vector2 = mouse_pos - _player.global_position
-
 		if abs(aim_dir.x) > abs(aim_dir.y):
 			if aim_dir.x > 0:
 				_player._animation.play("shoot_r")
@@ -151,10 +159,9 @@ class AttackingState extends State:
 				_player._animation.play("shoot_b")
 
 		_player._stop_movement()
-		_player._player_attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
-		_player._player_attack.attack()
-
-
+		attack.attack_finished.connect(_on_attack_finished, CONNECT_ONE_SHOT)
+		attack.attack()
+	
 	func _on_attack_finished() -> void:
 		_player._state = LocomotionState.new(_player)
 

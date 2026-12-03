@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c5djdxtgxs2ye"]
+
+[ext_resource type="Script" uid="uid://tlvsnghmq7s1" path="res://entities/player/attack/water_attack/shotgun_attack.gd" id="1_yn5sh"]
+[ext_resource type="PackedScene" uid="uid://cd1wpkf74sqh6" path="res://entities/player/attack/water_attack/shotgun_shell.tscn" id="2_7nn07"]
+
+[node name="ShotgunAttack" type="Node2D" unique_id=226088519]
+script = ExtResource("1_yn5sh")
+
+[node name="ShotgunShellUp" parent="." unique_id=1333510336 instance=ExtResource("2_7nn07")]
+unique_name_in_owner = true
+offset_angle = 30.0
+
+[node name="ShotgunShellStraight" parent="." unique_id=581777499 instance=ExtResource("2_7nn07")]
+unique_name_in_owner = true
+
+[node name="ShotgunShellDown" parent="." unique_id=817729679 instance=ExtResource("2_7nn07")]
+unique_name_in_owner = true
+offset_angle = -30.0

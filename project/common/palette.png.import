@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyhybk5ia13j6"
-path="res://.godot/imported/fire_projectile.png-dbd564d891849fe20ad1dcdce47d2c95.ctex"
+uid="uid://dvpo601ccg4dw"
+path="res://.godot/imported/palette.png-2626e5cdbf2065f53da7b3893c68c17a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/player/attack/fire_projectile.png"
-dest_files=["res://.godot/imported/fire_projectile.png-dbd564d891849fe20ad1dcdce47d2c95.ctex"]
+source_file="res://common/palette.png"
+dest_files=["res://.godot/imported/palette.png-2626e5cdbf2065f53da7b3893c68c17a.ctex"]
 
 [params]
 
