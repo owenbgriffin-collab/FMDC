@@ -36,6 +36,7 @@ size = Vector2(217, 156)
 [node name="Room1" type="Node2D" unique_id=1311687209 node_paths=PackedStringArray("player")]
 script = ExtResource("1_p6f22")
 player = NodePath("Player")
+dungeon_theme = "uid://dw1afitq71bb"
 metadata/_custom_type_script = "uid://0ak4j36mpv74"
 
 [node name="Bg" type="Parallax2D" parent="." unique_id=324490763]

@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://dm7wcr386ckqp" path="res://title/title_screen/title_screen.svg" id="1_puy4s"]
 [ext_resource type="Script" uid="uid://p2js8x1igsnc" path="res://title/title_screen/title_screen.gd" id="1_rgemh"]
+[ext_resource type="AudioStream" uid="uid://2mi3pneccc86" path="res://global/ost/main_theme.ogg" id="2_614fh"]
+[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://entities/enemies/shared/sound_effects/enemy_death.wav" id="3_5sqnr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgemh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -29,6 +31,10 @@ font_color = Color(0.63866097, 0.638661, 0.63866097, 1)
 
 [node name="TitleScreen" type="Node2D" unique_id=5945598]
 script = ExtResource("1_rgemh")
+menu_music = ExtResource("2_614fh")
+start_sound = ExtResource("3_5sqnr")
+first_room = "uid://c4nxt5cx1v50n"
+credits_scene = "uid://dihmai6gc1fb6"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1391809115]
 texture_filter = 1

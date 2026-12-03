@@ -2,11 +2,13 @@
 class_name Room extends Node2D
 
 @export var player: Player
+@export_file("*.ogg") var dungeon_theme: String
+
 @onready var _enemies: Node2D = %Enemies
 
 
 func _ready() -> void:
-	Sound.play_song(load("res://world/music/dungeon_theme.ogg"))
+	Sound.play_song(load(dungeon_theme))
 	for _enemy in _enemies.get_children():
 		_enemy.projectile_fired.connect(_on_projectile_fired)
 
