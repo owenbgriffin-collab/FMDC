@@ -308,6 +308,7 @@ size = Vector2(56, 56)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ykyjo")
+health = 5
 death_theme = "uid://ypxbtiv81beo"
 metadata/_custom_type_script = "uid://ddyfko7nmftln"
 
