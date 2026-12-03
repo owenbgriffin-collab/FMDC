@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v8od1n7t5vtd"
-path="res://.godot/imported/palette.png-d856c922a66047950b8cb0cc7a9eeeb7.ctex"
+uid="uid://cx3xbm2kemh6"
+path="res://.godot/imported/sword_skeleton_frazzled.png-38568d165f7c978648c262f80c63302f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://palette.png"
-dest_files=["res://.godot/imported/palette.png-d856c922a66047950b8cb0cc7a9eeeb7.ctex"]
+source_file="res://entities/enemies/sword_enemy/sprites/sword_skeleton_frazzled.png"
+dest_files=["res://.godot/imported/sword_skeleton_frazzled.png-38568d165f7c978648c262f80c63302f.ctex"]
 
 [params]
 

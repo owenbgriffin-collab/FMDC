@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://pgge6n0gapky"
-path="res://.godot/imported/enemy_shoot.wav-4b03e5480f58186969ea3f72a159e780.sample"
+path="res://.godot/imported/enemy_shoot.wav-0999911edf059e6ab5325d86f8d21242.sample"
 
 [deps]
 
-source_file="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav"
-dest_files=["res://.godot/imported/enemy_shoot.wav-4b03e5480f58186969ea3f72a159e780.sample"]
+source_file="res://entities/enemies/shared/sound_effects/enemy_shoot.wav"
+dest_files=["res://.godot/imported/enemy_shoot.wav-0999911edf059e6ab5325d86f8d21242.sample"]
 
 [params]
 

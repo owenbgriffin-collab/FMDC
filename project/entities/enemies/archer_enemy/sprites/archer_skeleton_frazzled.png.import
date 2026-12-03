@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf8f5a0cuem20"
-path="res://.godot/imported/shock_projectile.png-af88c47f417f348a6ce94f5b4eb8ac29.ctex"
+uid="uid://dr4dbtn05nj40"
+path="res://.godot/imported/archer_skeleton_frazzled.png-54264ae53ae93aae116fdda1ab671292.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/player/attack/ShockAttack/shock_projectile.png"
-dest_files=["res://.godot/imported/shock_projectile.png-af88c47f417f348a6ce94f5b4eb8ac29.ctex"]
+source_file="res://entities/enemies/archer_enemy/sprites/archer_skeleton_frazzled.png"
+dest_files=["res://.godot/imported/archer_skeleton_frazzled.png-54264ae53ae93aae116fdda1ab671292.ctex"]
 
 [params]
 

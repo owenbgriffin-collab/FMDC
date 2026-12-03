@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8hseehq3dclw"]
 
-[ext_resource type="Script" uid="uid://cecqviexdlo1u" path="res://entities/enemies/generic_enemy/death_fx.gd" id="1_xx7fw"]
-[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://entities/enemies/generic_enemy/sound_effects/enemy_death.wav" id="2_48evr"]
+[ext_resource type="Script" uid="uid://cecqviexdlo1u" path="res://entities/enemies/shared/death_fx.gd" id="1_xx7fw"]
+[ext_resource type="AudioStream" uid="uid://cmfooybyvg7da" path="res://entities/enemies/shared/sound_effects/enemy_death.wav" id="2_48evr"]
 [ext_resource type="Texture2D" uid="uid://crg0t7k8bn21s" path="res://entities/enemies/bone_throwing_enemy/sprites/bone_projectile.png" id="3_op6s1"]
 
 [sub_resource type="Curve" id="Curve_fu44p"]

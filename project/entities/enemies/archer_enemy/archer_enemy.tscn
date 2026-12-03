@@ -2,23 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dobx6mbmxg8wy" path="res://entities/enemies/archer_enemy/archer_enemy.gd" id="1_8s00x"]
 [ext_resource type="PackedScene" uid="uid://crmxnb6f8tbb1" path="res://common/damage/attack.tscn" id="2_ehyf7"]
-[ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/generic_enemy/death_fx.tscn" id="2_jjbb8"]
-[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/generic_enemy/enemy_attack.gd" id="3_jjbb8"]
+[ext_resource type="PackedScene" uid="uid://c8hseehq3dclw" path="res://entities/enemies/shared/death_fx.tscn" id="2_jjbb8"]
+[ext_resource type="Script" uid="uid://bnrxbs03e87d0" path="res://entities/enemies/shared/enemy_attack.gd" id="3_jjbb8"]
 [ext_resource type="Texture2D" uid="uid://ct57dak1fdjt" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_shooting_1.png" id="3_v66mo"]
 [ext_resource type="Texture2D" uid="uid://bckassg51mq6w" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_shooting_2.png" id="4_vwult"]
 [ext_resource type="Texture2D" uid="uid://3spa5eb7owgr" path="res://entities/enemies/archer_enemy/sprites/heavy_ranged_skeleton.png" id="5_qsyxs"]
 [ext_resource type="Texture2D" uid="uid://k0uk34j5mnle" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_fuming.png" id="5_vwult"]
-[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/generic_enemy/sound_effects/enemy_shoot.wav" id="5_w7wlx"]
-[ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/generic_enemy/hurtbox.tscn" id="6_ny0ha"]
+[ext_resource type="AudioStream" uid="uid://pgge6n0gapky" path="res://entities/enemies/shared/sound_effects/enemy_shoot.wav" id="5_w7wlx"]
+[ext_resource type="PackedScene" uid="uid://clqxjl3ar6gin" path="res://entities/enemies/shared/hurtbox.tscn" id="6_ny0ha"]
 [ext_resource type="Texture2D" uid="uid://dsw17q3i08xy6" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_walk_1.png" id="6_wqreh"]
-[ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/generic_enemy/player_detector.tscn" id="7_6ie78"]
+[ext_resource type="PackedScene" uid="uid://dwwi8xhch2fob" path="res://entities/enemies/shared/player_detector.tscn" id="7_6ie78"]
 [ext_resource type="Texture2D" uid="uid://b0uvgqdsiqxxr" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_walk_2.png" id="7_sres1"]
 [ext_resource type="Texture2D" uid="uid://b4abwidcs0b6y" path="res://common/hud/graphics/health_bar_outline.png" id="8_vfgms"]
 [ext_resource type="Texture2D" uid="uid://qov4h8h7vpi0" path="res://common/hud/graphics/health_bar_upper.png" id="9_ax452"]
 [ext_resource type="PackedScene" uid="uid://clitctbov0eun" path="res://entities/enemies/archer_enemy/arrow_projectile.tscn" id="9_qsyxs"]
 [ext_resource type="Texture2D" uid="uid://cvdi0l72rccbp" path="res://common/hud/graphics/health_bar_bg.png" id="10_7yent"]
 [ext_resource type="Texture2D" uid="uid://bdr31r0scx33o" path="res://common/hud/graphics/damage_bar.png" id="11_02sbt"]
-[ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/generic_enemy/sound_effects/fire_hit.wav" id="12_a53bt"]
+[ext_resource type="AudioStream" uid="uid://bp6fvauwhs43k" path="res://entities/enemies/shared/sound_effects/fire_hit.wav" id="12_a53bt"]
+[ext_resource type="Texture2D" uid="uid://dr4dbtn05nj40" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_frazzled.png" id="17_ny0ha"]
 [ext_resource type="Texture2D" uid="uid://ccdwieq8vys5g" path="res://entities/enemies/archer_enemy/sprites/archer_skeleton_sopping.png" id="18_w7wlx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
@@ -56,6 +57,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [ExtResource("3_v66mo"), ExtResource("4_vwult")]
+}
+
+[sub_resource type="Animation" id="Animation_6ie78"]
+resource_name = "frazzled"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("17_ny0ha")]
 }
 
 [sub_resource type="Animation" id="Animation_qsyxs"]
@@ -125,6 +142,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_cb8yv"),
 &"attack": SubResource("Animation_0cbtt"),
+&"frazzled": SubResource("Animation_6ie78"),
 &"fuming": SubResource("Animation_qsyxs"),
 &"idle": SubResource("Animation_qj7b0"),
 &"sopping": SubResource("Animation_ny0ha"),
