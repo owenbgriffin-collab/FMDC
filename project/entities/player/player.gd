@@ -167,6 +167,11 @@ class AttackingState extends State:
 		_player._state = LocomotionState.new(_player)
 
 
+	func _on_hit(damage_amount: int) -> void:
+		_player._state = HurtState.new(_player)
+		_player._state._give_damage_amount(damage_amount)
+
+
 ## Takes damage and applies hit effects.
 ## Can be accessed by Locomotion or Attack States.
 ## Accesses DeathState.
