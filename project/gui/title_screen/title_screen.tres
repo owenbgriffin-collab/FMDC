@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_clbv0")
-path = "res://title/title_screen/title_screen.tscn"
+path = "uid://df0kux77cvg6u"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"

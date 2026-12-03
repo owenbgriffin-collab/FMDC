@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_ui1bw")
-path = "res://common/hud/win_screen.tscn"
+path = "uid://dm7s21gxc5jjp"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"

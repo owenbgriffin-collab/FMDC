@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_f5kdr")
-path = "res://title/credits/credits.tscn"
+path = "uid://dihmai6gc1fb6"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"

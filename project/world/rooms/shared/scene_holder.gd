@@ -12,4 +12,4 @@ class_name SceneHolder extends Resource
 # Instead, create it in the FileSystem and drag it from the FileSystem dock into the slot.
 # ⚠️ ⚠️ ⚠️
 
-@export_file_path("*.tscn") var path: String
+@export_file("*.tscn") var path: String

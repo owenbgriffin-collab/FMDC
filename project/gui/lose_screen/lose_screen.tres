@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_ben4l")
-path = "res://common/hud/lose_screen.tscn"
+path = "uid://bxplnua3qajgd"
 metadata/_custom_type_script = "uid://bwxu53n7bxa17"
