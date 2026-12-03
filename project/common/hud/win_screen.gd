@@ -1,11 +1,11 @@
 extends ColorRect
 
-@export_file("*.ogg") var victory_theme: String
+@export var victory_theme: AudioStream
 @export var _title_screen: SceneHolder
 
 
 func _ready() -> void:
-	Sound.play_song(load(victory_theme))
+	Sound.play_song(victory_theme)
 
 
 func _on_quit_pressed() -> void:

@@ -21,7 +21,7 @@ const SECONDS_WAIT_AFTER_DEATH := 1.0 # Allows player to see their death.
 			health = new_health
 			player_health_changed.emit(new_health)
 
-@export_file("*.ogg") var death_theme: String
+@export var death_theme: AudioStream
 
 ## State in state machine.
 ## Can be locomotion, attack, hurt, or death.

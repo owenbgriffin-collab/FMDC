@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dm7s21gxc5jjp"]
 
 [ext_resource type="Script" uid="uid://5icqn2n6qgph" path="res://common/hud/win_screen.gd" id="1_1cde2"]
+[ext_resource type="AudioStream" uid="uid://cipoiwwtcj25p" path="res://global/ost/victory_theme.ogg" id="2_miqfi"]
 [ext_resource type="Resource" uid="uid://cxe71l32v3fk1" path="res://title/title_screen/title_screen.tres" id="2_v3ibp"]
 
 [node name="WinScreen" type="ColorRect" unique_id=803231040]
@@ -11,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.5841753, 0.16828871, 1)
 script = ExtResource("1_1cde2")
-victory_theme = "uid://cipoiwwtcj25p"
+victory_theme = ExtResource("2_miqfi")
 _title_screen = ExtResource("2_v3ibp")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2033508007]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="1_2otyv"]
 [ext_resource type="Script" uid="uid://0ak4j36mpv74" path="res://world/rooms/shared/room.gd" id="1_p6f22"]
+[ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://global/ost/dungeon_theme.ogg" id="2_uji85"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="3_31r0r"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/rooms/room_switcher/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="6_6jv4k"]
@@ -36,7 +37,7 @@ size = Vector2(217, 156)
 [node name="Room1" type="Node2D" unique_id=1311687209 node_paths=PackedStringArray("player")]
 script = ExtResource("1_p6f22")
 player = NodePath("Player")
-dungeon_theme = "uid://dw1afitq71bb"
+dungeon_theme = ExtResource("2_uji85")
 metadata/_custom_type_script = "uid://0ak4j36mpv74"
 
 [node name="Bg" type="Parallax2D" parent="." unique_id=324490763]
@@ -129,6 +130,7 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1768207621 instance=ExtResource("11_lbavr")]
 position = Vector2(-398, 434)
+death_theme = null
 
 [node name="Hud" parent="." unique_id=1193888292 node_paths=PackedStringArray("_player") instance=ExtResource("12_uji85")]
 _player = NodePath("../Player")
