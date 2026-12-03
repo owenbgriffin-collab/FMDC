@@ -12,7 +12,9 @@ rotation = -3.1415925
 scale = Vector2(62.806637, 115.98796)
 mesh = SubResource("PrismMesh_kc0ek")
 
-[node name="Hitbox" parent="." unique_id=90236532 instance=ExtResource("1_ipc3j")]
+[node name="Hitbox" parent="." unique_id=90236532 node_paths=PackedStringArray("source") instance=ExtResource("1_ipc3j")]
+source = NodePath("..")
+damage = 1
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=355233150]
 polygon = PackedVector2Array(31, 0, 0, -115, -31, 0)
