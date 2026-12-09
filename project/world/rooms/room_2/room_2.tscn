@@ -4,14 +4,19 @@
 [ext_resource type="AudioStream" uid="uid://dw1afitq71bb" path="res://world/rooms/shared/dungeon_theme.ogg" id="2_6j4nh"]
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/areas/room_transition_zone.tscn" id="2_wuvbf"]
 [ext_resource type="Texture2D" uid="uid://byf0wrjxjti00" path="res://world/rooms/shared/gray_floor.png" id="3_13qvk"]
-[ext_resource type="Resource" uid="uid://o75w4q7wtxvi" path="res://world/rooms/room_1/room_1.tres" id="3_bylct"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="3_ligtn"]
 [ext_resource type="PackedScene" uid="uid://bi7ivg7palr6a" path="res://world/objects/box/breakable_box.tscn" id="4_13qvk"]
+[ext_resource type="Script" uid="uid://bwxu53n7bxa17" path="res://world/rooms/shared/scene_holder.gd" id="5_o51ih"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="9_o51ih"]
-[ext_resource type="PackedScene" uid="uid://b2xy1o5vgwxsh" path="res://world/areas/win_area.tscn" id="9_t3ehk"]
 [ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="10_6j4nh"]
 [ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="11_8orrn"]
 [ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="12_nrbnj"]
+[ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="12_o51ih"]
+
+[sub_resource type="Resource" id="Resource_6j4nh"]
+script = ExtResource("5_o51ih")
+path = "uid://c4nxt5cx1v50n"
+metadata/_custom_type_script = "uid://bwxu53n7bxa17"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(249, 162)
@@ -27,6 +32,9 @@ tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_qgqlj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6j4nh"]
+size = Vector2(217, 156)
 
 [node name="Room2" type="Node2D" unique_id=760684461 node_paths=PackedStringArray("player")]
 script = ExtResource("1_xxshv")
@@ -115,8 +123,8 @@ position = Vector2(-520, 397)
 
 [node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos") instance=ExtResource("2_wuvbf")]
 position = Vector2(-601, 407)
-_room_to_move_to = ExtResource("3_bylct")
-_id_to_move_to = "east"
+_room_to_move_to = SubResource("Resource_6j4nh")
+_id_to_move_to = "west"
 id = "west"
 emerge_pos = NodePath("EmergePos")
 
@@ -170,10 +178,6 @@ position = Vector2(254, -324)
 [node name="BreakableBox12" parent="Boxes" unique_id=595051039 instance=ExtResource("4_13qvk")]
 position = Vector2(338, -391)
 
-[node name="WinArea" parent="." unique_id=1903614177 instance=ExtResource("9_t3ehk")]
-position = Vector2(264, 553)
-collision_mask = 2
-
 [node name="BoneThrowingEnemy" parent="." unique_id=866390931 instance=ExtResource("9_o51ih")]
 position = Vector2(69, -213)
 
@@ -206,3 +210,18 @@ position = Vector2(499, 259)
 
 [node name="BoneThrowingEnemy3" parent="." unique_id=1649542953 instance=ExtResource("9_o51ih")]
 position = Vector2(269, 439)
+
+[node name="RoomTransitionZone2" parent="." unique_id=851846350 node_paths=PackedStringArray("emerge_pos") instance=ExtResource("2_wuvbf")]
+position = Vector2(265, 560)
+rotation = 1.5707964
+_room_to_move_to = ExtResource("12_o51ih")
+_id_to_move_to = "west"
+id = "north"
+emerge_pos = NodePath("EmergePos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTransitionZone2" unique_id=1787657082]
+position = Vector2(75, -2)
+shape = SubResource("RectangleShape2D_6j4nh")
+
+[node name="EmergePos" type="Marker2D" parent="RoomTransitionZone2" unique_id=1376997898]
+position = Vector2(-73, 0)

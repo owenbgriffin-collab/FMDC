@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2jgexnl48m27" path="res://world/areas/room_transition_zone.tscn" id="5_1j48i"]
 [ext_resource type="PackedScene" uid="uid://ccfjah70v4jfd" path="res://entities/enemies/brute_enemy/brute_enemy.tscn" id="6_6jv4k"]
 [ext_resource type="PackedScene" uid="uid://kj216sjok5cf" path="res://entities/enemies/bone_throwing_enemy/bone_throwing_enemy.tscn" id="6_eynut"]
-[ext_resource type="Resource" uid="uid://b1m56vpaens16" path="res://world/rooms/room_2/room_2.tres" id="6_ttp18"]
+[ext_resource type="Script" uid="uid://bwxu53n7bxa17" path="res://world/rooms/shared/scene_holder.gd" id="6_lbavr"]
 [ext_resource type="PackedScene" uid="uid://dyfj1k2vkoe4k" path="res://entities/enemies/sword_enemy/sword_enemy.tscn" id="7_wocfu"]
 [ext_resource type="PackedScene" uid="uid://clm85ugimd5n1" path="res://entities/enemies/archer_enemy/archer_enemy.tscn" id="8_0etqa"]
 [ext_resource type="PackedScene" uid="uid://c7myx32h4ufoj" path="res://entities/player/player.tscn" id="11_lbavr"]
@@ -29,6 +29,11 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 254
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_er60p")
 sources/1 = SubResource("TileSetAtlasSource_ttp18")
+
+[sub_resource type="Resource" id="Resource_uji85"]
+script = ExtResource("6_lbavr")
+path = "uid://cvrfunckca3hp"
+metadata/_custom_type_script = "uid://bwxu53n7bxa17"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgx1"]
 size = Vector2(217, 156)
@@ -138,7 +143,7 @@ tile_set = SubResource("TileSet_8lgx1")
 
 [node name="RoomTransitionZone" parent="." unique_id=1493960095 node_paths=PackedStringArray("emerge_pos") instance=ExtResource("5_1j48i")]
 position = Vector2(620, -260)
-_room_to_move_to = ExtResource("6_ttp18")
+_room_to_move_to = SubResource("Resource_uji85")
 _id_to_move_to = "west"
 id = "east"
 emerge_pos = NodePath("EmergePos")
